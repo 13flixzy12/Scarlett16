@@ -30,7 +30,7 @@ filing an issue.
 - **Search first:** `gh issue list -R 13flixzy12/Scarlett16 --state all --search "<keywords>"` before filing. Append to a matching issue instead of opening a duplicate.
 - **Required fields:** Scarlett16 version or commit, cache state (fresh or from which version), GPU + driver, OS, profile (Series S / Series X), changed `options.ini` values or `LARP_*` variables, and the files `logs\old\play-*.log` and `data\7952987A\crashes.log`.
 - **Diagnostics are the player's to publish:** an agent posts a log or settings file only with the player's explicit approval for that file and that issue; redact paths and names first.
-- **A crash first goes through `docs/troubleshooting-and-crashes.md`:** the offsets there depend on the game build, not on the fork.
+- **A crash first goes through `docs/troubleshooting-and-crashes.md`:** the offsets there depend on the game build, not on the project that runs it.
 
 ## 3. Pull Requests
 - **One purpose per PR:** every file and line serves the stated fix or feature; one focused change keeps `git bisect` clean.

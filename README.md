@@ -7,7 +7,7 @@
   <img alt="Windows 10 / 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-B01FC4?style=for-the-badge&logo=windows&logoColor=white">
   <img alt="GPU: GTX 16 and RTX" src="https://img.shields.io/badge/GPU-GTX%2016%20%C2%B7%20RTX-F01F5A?style=for-the-badge&logo=nvidia&logoColor=white">
   <img alt="English and Polish" src="https://img.shields.io/badge/UI-EN%20%C2%B7%20PL-FF3B2F?style=for-the-badge">
-  <a href="https://github.com/larpcity/larp"><img alt="Fork of LarpCity" src="https://img.shields.io/badge/fork%20of-LarpCity-C070FF?style=for-the-badge&logo=github&logoColor=white"></a>
+  <a href="https://github.com/larpcity/larp"><img alt="Based on LarpCity" src="https://img.shields.io/badge/based%20on-LarpCity-C070FF?style=for-the-badge&logo=github&logoColor=white"></a>
 </p>
 
 <p align="center"><b>English</b> &nbsp;·&nbsp; <a href="README.pl.md">Polski</a></p>

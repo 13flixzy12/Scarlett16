@@ -1,6 +1,6 @@
 # Troubleshooting, Exit Codes & Crash Address Self-Diagnosis
 
-> This guide comes from LarpCity and applies to Scarlett16 too: the crash offsets depend on the game build, not on the fork.
+> This guide comes from LarpCity and applies to Scarlett16 too: the crash offsets depend on the game build, not on the project that runs it.
 > In the Scarlett16 package, read `Larp\` as the package folder, `bin\larp.exe` as `engine\larp.exe` and `series-s.cmd` as `scarlett16.cmd`.
 > `larp.exe zip-logs` does not exist here: attach `logs\old\play-*.log` and `data\7952987A\crashes.log` instead.
 

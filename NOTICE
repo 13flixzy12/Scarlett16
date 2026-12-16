@@ -6,11 +6,11 @@ version (see LICENSE). It is a modified version of the works below, which carry 
 changes made in this repository are in its git history.
 
 Based on
-- LarpCity (github.com/larpcity/larp) and its contributors, GPL-3.0-or-later: the fork this repository
-  belongs to; docs/agents/ and docs/troubleshooting-and-crashes.md come from it.
+- LarpCity (github.com/larpcity/larp) and its contributors, GPL-3.0-or-later: the engine this project is
+  based on; docs/agents/ and docs/troubleshooting-and-crashes.md come from it.
 - larp by CNF (src_3, 67a25de), GPL-3.0-or-later: the original engine.
 - VODKA by skuza-oss and contributors (github.com/skuza-oss/vodka), GPL-3.0-or-later: the engine base.
-- AURA by nogueiraaaabb (github.com/nogueiraaaabb/aura), GPL-3.0: the GTX 16 tuning and player package scripts this fork starts from.
+- AURA by nogueiraaaabb (github.com/nogueiraaaabb/aura), GPL-3.0: the GTX 16 tuning and player package scripts this project starts from.
 
 Ports credited where they land in the code: Darner (tyr0nsur), clancy-larp (ka1qux), Larp-Fall,
 iPixzl/larp, VI-Ultrawide by outcome (crates/larp-ultrawide/CREDITS.txt) and the LarpCity pull requests
