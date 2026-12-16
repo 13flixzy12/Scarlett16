@@ -137,7 +137,7 @@ Rejected: writing a blob while iterating a `HashMap`.
 
 ## Gates
 
-A workaround for one vendor or for Wine is gated (`CONTRIBUTING.md` Rule 2);
+A workaround for one vendor or for Wine is gated (AGENTS.md, "GTX 16 first");
 a change that is correct and no slower everywhere ships everywhere. A gate
 tests the property that causes the problem, read where larp can read it:
 `on_wine()` and `is_amd()` are for problems caused by Wine or by the vendor
