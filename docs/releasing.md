@@ -18,9 +18,6 @@ Scarlett16 is before 1.0, so the first number stays 0.
 A `Cache: FULL` change always takes a new `0.X`, so a player knows from the number that the first start after
 updating compiles the shaders again.
 
-Numbers already published stay as they are. (0.2.2 brought new controls and the native mode and would be 0.3.0
-under these rules.)
-
 ## Test releases
 
 A test release is a GitHub pre-release. The app's Update asks GitHub for its latest release, which is never a

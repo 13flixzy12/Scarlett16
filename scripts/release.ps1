@@ -86,7 +86,7 @@ $branch = (Invoke-Git rev-parse --abbrev-ref HEAD).Trim()
 if ($branch -ne 'main') { throw "Releases are made from main, not $branch." }
 if (Invoke-Git diff --cached --name-only) { throw 'Something is staged: commit it or unstage it first.' }
 
-# Scarlett16's own releases are the tags on GitHub: the local clone also holds LarpCity's (v1.x).
+# The releases are the tags on GitHub (origin): a local tag that was never pushed does not count.
 $remoteTags = @(Invoke-Git ls-remote --tags origin | ForEach-Object { ($_ -split '\s+')[1] -replace '^refs/tags/', '' } | Where-Object { $_ -notmatch '\^\{\}$' })
 $tags = @($remoteTags | ForEach-Object { Get-Key $_ } | Where-Object { $_ })
 $finals = @($tags | Where-Object { $_.Test -eq [int]::MaxValue } | Sort-Object Core)
