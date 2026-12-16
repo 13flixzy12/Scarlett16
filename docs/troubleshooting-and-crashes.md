@@ -3,6 +3,7 @@
 > This guide comes from LarpCity and applies to Scarlett16 too: the crash offsets depend on the game build, not on the project that runs it.
 > In the Scarlett16 package, read `Larp\` as the package folder, `bin\larp.exe` as `engine\larp.exe` and `series-s.cmd` as `scarlett16.cmd`.
 > `larp.exe zip-logs` does not exist here: attach `logs\old\play-*.log` and `data\7952987A\crashes.log` instead.
+> Where this guide says `set LARP_X=0` or `$env:LARP_X = ...`, add the line `LARP_X = 0` to `options.ini` instead: the app clears variables set in a shell before it starts the game.
 
 Use this guide to diagnose any startup error, exit code, or mid-game crash in seconds using `Larp\logs\play.log` and `Larp\data\7952987A\crashes.log`.
 
@@ -176,7 +177,7 @@ Match the **`+0x...`** offset after `dll` to the table below:
 
 ### Green/Red Fringes Along Water Edges or Colored Blocks in Focus (Shared Alias Pool)
 - **Cause:** On cards whose DXGI local budget is under 10 GiB (under 16 GiB with Wine/Proton), on UMA hosts (APUs), and on NVIDIA cards with a budget from 10 GiB to under 16 GiB on native Windows when the render targets would take over 25 % of that budget, larp automatically enables shared memory for the render-target alias pool (`LARP_ALIAS_SHARE`) to save ~1–1.5 GiB of VRAM. Discarded render targets read without a fresh write could sample leftover data from other pool members, causing green/red fringes along water/object edges ([#5320](https://github.com/larpcity/larp/issues/5320)) or green/yellow blocks in Focus on Series S ([#4307](https://github.com/larpcity/larp/pull/4307)). Such targets are now given zeros first.
-- **Workaround:** If such artifacts still appear, set `LARP_ALIAS_SHARE=0` (in `launch.ps1` / `user.env` or your shell) to give each alias-pool target its own backing memory.
+- **Workaround:** If such artifacts still appear, set `LARP_ALIAS_SHARE=0` (a line in `options.ini`) to give each alias-pool target its own backing memory.
 
 ### `+0x2219650` — Crashes During Boot Screens
 
