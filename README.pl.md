@@ -169,6 +169,7 @@ Wszystko jest w pliku `options.ini` obok `scarlett16.cmd`; menu Ustawienia zapis
 | `pipeline_workers` | `auto` (8 przy 16 GB RAM, 12 przy większej) albo liczba | `auto` |
 | `check_updates` | `yes`: przy każdym starcie pytaj w tle GitHuba o nowszą wersję i proponuj ją (sama niczego nie pobiera); `no` | `yes` |
 | `own_window` | `yes`: własny profil Windows Terminal (bez marginesu i paska przewijania); `no`: zostaje w oknie, z którego startuje | `yes` |
+| `LARP_...` | Zmienna silnika do testów, po jednej w linii (`LARP_ALIAS_SHARE = 0`), ważniejsza od wartości aplikacji. Ustawiona w konsoli nie dochodzi do gry. Ekran gry i zapisany log je wymieniają. | brak |
 
 Najważniejsze ustawienia obrazu są też w **Ustawieniach gry**; wszystkie, razem z detalami, są w menu gry pod **F10**.
 

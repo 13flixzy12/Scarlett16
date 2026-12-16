@@ -28,8 +28,11 @@ $script:Defaults = [ordered]@{
     own_window        = 'yes'
     check_updates     = 'yes'
 }
+# A LARP_... line is an engine variable for the game (Invoke-Game), set after the app's own: variables from the
+# shell never reach the game, as Invoke-Game clears them.
 function Read-Options {
     $opt = @{}
+    $engineEnv = [ordered]@{}
     foreach ($k in $script:Defaults.Keys) { $opt[$k] = $script:Defaults[$k] }
     if (Test-Path -LiteralPath $ini) {
         foreach ($line in [IO.File]::ReadAllLines($ini)) {
@@ -37,10 +40,12 @@ function Read-Options {
             if (-not $t) { continue }
             $k, $v = $t -split '=', 2 | ForEach-Object { $_.Trim() }
             if ($null -eq $v -or -not $k) { continue }
+            if ($k -match '^LARP_[A-Za-z0-9_]+$') { $engineEnv[$k.ToUpperInvariant()] = $v; continue }
             $k = $k.ToLowerInvariant()
             if ($opt.ContainsKey($k)) { $opt[$k] = $v }
         }
     }
+    $script:EngineEnv = $engineEnv
     $script:Opt = $opt
     $l = $opt['launcher_language'].ToLowerInvariant()
     if ($l -eq 'auto') { $l = if ((Get-Culture).TwoLetterISOLanguageName -eq 'pl') { 'pl' } else { 'en' } }
@@ -656,6 +661,8 @@ function Invoke-Game([switch]$Intro) {
     $env:LARP_COMPILE_RAM_LOW_MB = '1024'
     # Disk read cache capped at 20 GB
     $env:LARP_DSTORAGE_CACHE_GB = '20'
+    # The player's own engine variables from options.ini, over the values above.
+    $own = @(foreach ($k in $script:EngineEnv.Keys) { Set-Item -LiteralPath "env:$k" -Value $script:EngineEnv[$k]; "$k=$($script:EngineEnv[$k])" })
 
     $logs = Join-Path $here 'logs'
     $old = Join-Path $logs 'old'
@@ -681,6 +688,7 @@ function Invoke-Game([switch]$Intro) {
         @{ Label = (T 'Workers' 'Wątki'); Value = $workers },
         @{ Label = (T 'Language' 'Język'); Value = $o['game_language'] }
     )
+    if ($own.Count) { $rows += @{ Label = 'options.ini'; Value = ($own -join ' '); State = 'warn' } }
     Push-Location -LiteralPath $engine
     try {
         $proc = Start-Process -FilePath $exe -ArgumentList $args_ -NoNewWindow -PassThru -RedirectStandardOutput $log -RedirectStandardError $errLog
@@ -703,7 +711,8 @@ function Invoke-Game([switch]$Intro) {
         $errText = Read-Shared $errLog
         if ($null -ne $errText) { $errText = $errText -replace "\x1b\[[0-9;]*m", '' }
         $saved = Join-Path $old ("play-full-" + (Get-Date -Format 'yyyyMMdd-HHmmss') + '.log')
-        [IO.File]::WriteAllText($saved, ([string]$outText + "`r`n===== stderr =====`r`n" + [string]$errText), (New-Object Text.UTF8Encoding($false)))
+        $head = if ($own.Count) { "options.ini engine variables: $($own -join ' ')`r`n" } else { '' }
+        [IO.File]::WriteAllText($saved, ($head + [string]$outText + "`r`n===== stderr =====`r`n" + [string]$errText), (New-Object Text.UTF8Encoding($false)))
         if ($null -ne $errText) { Remove-Item -LiteralPath $errLog -ErrorAction SilentlyContinue }
     } catch { }
     # Remembered for the menu's "last run" line.

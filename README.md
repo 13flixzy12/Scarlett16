@@ -170,6 +170,7 @@ Everything lives in `options.ini` beside `scarlett16.cmd`; the Settings menu wri
 | `pipeline_workers` | `auto` (8 with 16 GB RAM, 12 with more), or a number | `auto` |
 | `check_updates` | `yes`: at every start, ask GitHub in the background whether a newer version is out and offer it (nothing is downloaded by itself); `no` | `yes` |
 | `own_window` | `yes`: open in Scarlett16's own Windows Terminal profile (no margin, no scrollbar); `no`: stay in the window it starts from | `yes` |
+| `LARP_...` | An engine variable for testing, one a line (`LARP_ALIAS_SHARE = 0`), over the app's own value. Set in a shell, it does not reach the game. The game screen and the saved log list them. | none |
 
 The main picture settings are also in **Game settings**; every one of them, detail included, is in the game's **F10** menu.
 

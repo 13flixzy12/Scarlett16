@@ -3,6 +3,10 @@
 ## Unreleased
 
 ### Added
+- Engine variables in `options.ini`: a `LARP_...` line (`LARP_ALIAS_SHARE = 0`) reaches the game over the app's
+  own value, and the game screen and the saved log list it. Variables set in a shell never did, as the app clears
+  them before it starts the game, so the troubleshooting guide's tests had no place to go. `Cache: NONE` (a variable
+  can change the cache's key itself, as it does from any other place).
 - The version in the game: the F9 panel's title shows it beside the name, and each log starts with it and the
   build (`scarlett16      0.3.0 (...)`), so a bug report names the exact build. `Cache: NONE`.
 - Test releases (`0.3.0-test.1`): published on GitHub as pre-releases, which Update in the app never offers, so
