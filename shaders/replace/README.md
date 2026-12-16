@@ -268,6 +268,17 @@ reflection stripped). A container compiled without
 validation (`-Vd`, digest zero) is accepted: the layer sets the digest native D3D12 checks and says so in the
 log line.
 
+## Neutral stubs (`neutral/`)
+
+A file in `neutral/` takes a program's place only when its switch is on, over whatever this folder has for the
+program; it compiles into `target/shader-replace/neutral/` as the files here do. One so far:
+
+- `3592426e3e9142d8.compute.hlsl`, Primary_GatherVBuffer_WithFar, with `LARP_SOFT_RT_PRIMARY_GATHER_NEUTRAL=1`.
+  With ray tracing in software every walk of the program misses, and its miss path writes the sky; the stub
+  writes the program's invalid-surface encoding instead, with no walks and no structure views. The log says
+  `LARP_SOFT_RT_PRIMARY_GATHER_NEUTRAL: the neutral stub replaces ...` at the start and, once, that the program
+  was dispatched in the scene, with `replaced=true`.
+
 ## What the log says
 
 - `shader replacements` with the folder, the usable files, those with declared structure views, those with an

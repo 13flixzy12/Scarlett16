@@ -420,6 +420,27 @@ fn read(dir: &Path) -> Result<HashMap<ReplacementKey, File>, String> {
             "LARP_SOFT_RT: replacements that trace host structures are not used (the translation's walks run)"
         );
     }
+    if primary_gather_neutral() {
+        let path = dir.join("neutral").join(format!("{PRIMARY_GATHER_HASH}.compute.dxil"));
+        match load(&path) {
+            Ok((key, file)) => {
+                files.insert(key, file);
+                tracing::warn!(
+                    file = %path.display(),
+                    soft_rt = larp_shader::soft_rt(),
+                    soft_rt_miss = larp_shader::soft_rt_miss(),
+                    "LARP_SOFT_RT_PRIMARY_GATHER_NEUTRAL: the neutral stub replaces Primary_GatherVBuffer_WithFar"
+                );
+            }
+            Err(why) => {
+                refused += 1;
+                tracing::error!(
+                    file = %path.display(),
+                    "LARP_SOFT_RT_PRIMARY_GATHER_NEUTRAL: the neutral stub is not used: {why}"
+                );
+            }
+        }
+    }
     REFUSED.fetch_add(refused, Relaxed);
     tracing::info!(
         folder = %dir.display(),
@@ -430,6 +451,20 @@ fn read(dir: &Path) -> Result<HashMap<ReplacementKey, File>, String> {
         "shader replacements: folder read"
     );
     Ok(files)
+}
+
+/// Primary_GatherVBuffer_WithFar, the program [`primary_gather_neutral`] replaces.
+pub(crate) const PRIMARY_GATHER_HASH: &str = "3592426e3e9142d8";
+
+/// `LARP_SOFT_RT_PRIMARY_GATHER_NEUTRAL` (a switch, `larp_core::switch::on`): with ray
+/// tracing in software the program's walks all miss, and its miss path writes the sky (the
+/// farthest distance, white albedo, full white radiance): white grain on windows, doors and
+/// furniture, and a haze indoors. On, the folder's `neutral/<hash>.compute.dxil` takes the
+/// program's place: no walks, the program's own invalid-surface encoding written instead
+/// (`shaders/replace/neutral/`). Off by default. Read once.
+pub(crate) fn primary_gather_neutral() -> bool {
+    static ON: OnceLock<bool> = OnceLock::new();
+    *ON.get_or_init(|| larp_core::switch::on("LARP_SOFT_RT_PRIMARY_GATHER_NEUTRAL"))
 }
 
 /// The (hash, stage name, stage) a file of the folder is for, by its name:

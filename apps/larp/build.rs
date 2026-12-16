@@ -8,7 +8,9 @@
 //! that is missing or older than the source or than any include (`*.hlsli`,
 //! `*.h` under `shaders/`); and a `.views` or `.interface` file beside a
 //! source is copied beside the output. A file that fails, or is misnamed,
-//! fails the build.
+//! fails the build. `shaders/replace/neutral/` compiles the same way into
+//! `target/shader-replace/neutral/`: stubs a switch puts in place of a
+//! program (`crates/larp-gpu/src/shader_replace.rs`).
 //!
 //! The compiler is dxc: the one `DXC` names, else on a Windows host the
 //! newest of the Windows Kits, else `dxc` on the path. Flags: `-O3` (dxc's
@@ -157,12 +159,21 @@ fn replacements() {
     println!("cargo:rerun-if-changed={}", shaders.display());
     println!("cargo:rerun-if-changed={}", out.display());
     println!("cargo:rerun-if-env-changed=DXC");
-    let Ok(entries) = std::fs::read_dir(&sources) else {
+    if !sources.is_dir() {
         return;
-    };
-    let mut files: Vec<PathBuf> = entries.flatten().map(|e| e.path()).collect();
-    files.sort();
-    std::fs::create_dir_all(&out).unwrap_or_else(|e| panic!("{}: {e}", out.display()));
+    }
+    // The folder's files, and those of `neutral/`, the stubs a switch puts in place of a replacement
+    // (`crates/larp-gpu/src/shader_replace.rs`), each with the folder its output goes to.
+    let mut files: Vec<(PathBuf, PathBuf)> = Vec::new();
+    for (from, to) in [(sources.clone(), out.clone()), (sources.join("neutral"), out.join("neutral"))] {
+        let Ok(entries) = std::fs::read_dir(&from) else {
+            continue;
+        };
+        let mut here: Vec<PathBuf> = entries.flatten().map(|e| e.path()).filter(|p| p.is_file()).collect();
+        here.sort();
+        std::fs::create_dir_all(&to).unwrap_or_else(|e| panic!("{}: {e}", to.display()));
+        files.extend(here.into_iter().map(|p| (p, to.clone())));
+    }
     // Debug, release and cross-target builds share this output, even with
     // separate Cargo target directories. Serialize the freshness check and
     // publication so another build cannot rename the same DXC staging file.
@@ -174,7 +185,7 @@ fn replacements() {
     newest_include(&shaders, &mut include);
     let mut jobs = Vec::new();
     let mut failed: Vec<String> = Vec::new();
-    for path in &files {
+    for (path, out) in &files {
         let (Some(name), Some(kind)) =
             (path.file_stem().and_then(|s| s.to_str()), path.extension().and_then(|e| e.to_str()))
         else {

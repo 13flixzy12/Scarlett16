@@ -891,6 +891,29 @@ fn skipped_shader(shaders: &[Arc<Shader>]) -> Option<&str> {
         .map(|shader| shader.hash.as_str())
 }
 
+/// Says once, when `LARP_SOFT_RT_PRIMARY_GATHER_NEUTRAL` is on, that a dispatch ran
+/// Primary_GatherVBuffer_WithFar in the scene, and whether its replacement was in place
+/// (`shader_replace::primary_gather_neutral`).
+pub(crate) fn note_primary_gather_neutral_dispatch(p: &host::HostPipeline, kind: &'static str) {
+    static SAID: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+    if !crate::shader_replace::primary_gather_neutral() || SAID.load(std::sync::atomic::Ordering::Relaxed) {
+        return;
+    }
+    let Some(stage) = p.stages.first() else {
+        return;
+    };
+    if stage.shader.hash != crate::shader_replace::PRIMARY_GATHER_HASH
+        || SAID.swap(true, std::sync::atomic::Ordering::Relaxed)
+    {
+        return;
+    }
+    tracing::warn!(
+        kind,
+        replaced = stage.shader.translated().is_some_and(|t| t.replaced),
+        "LARP_SOFT_RT_PRIMARY_GATHER_NEUTRAL: Primary_GatherVBuffer_WithFar dispatched in the scene"
+    );
+}
+
 pub(crate) fn is_skipped(this: This) -> bool {
     !this.is_null() && skipped_shader(&pipeline(this).shaders).is_some()
 }
