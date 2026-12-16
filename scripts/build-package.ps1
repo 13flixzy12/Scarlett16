@@ -65,7 +65,20 @@ $profileArgs = if ($Dev) { @() } else { @('--release', '--target', $triple) }
 $env:SCARLETT16_BUILD_ID = $buildId
 $env:SCARLETT16_VERSION = $Version
 $oldFlags = $env:RUSTFLAGS
-if (-not $Dev) { $env:RUSTFLAGS = '-C target-cpu=x86-64-v3' }
+$oldEncoded = $env:CARGO_ENCODED_RUSTFLAGS
+$oldCFlags = ${env:CFLAGS_x86_64_pc_windows_msvc}
+# A published build carries no path of the PC that built it (its user name, its folders): the source tree and
+# Cargo's home become short names in panic locations, the C sources' __FILE__ strings lose the tree's prefix,
+# and the exe names its PDB by file name only. Checked on the built exe below.
+$cargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { Join-Path $env:USERPROFILE '.cargo' }
+if (-not $Dev) {
+    # Encoded flags (0x1F between them) keep a path with spaces in one piece.
+    $env:CARGO_ENCODED_RUSTFLAGS = @('-C', 'target-cpu=x86-64-v3', "--remap-path-prefix=$repo=scarlett16",
+        "--remap-path-prefix=$cargoHome=cargo", '-C', 'link-arg=/PDBALTPATH:%_PDB%') -join [char]0x1F
+    Remove-Item Env:RUSTFLAGS -ErrorAction SilentlyContinue
+    # The cc crate splits CFLAGS at spaces, so a tree path with one cannot be passed (the check below then fails).
+    if ($repo -notmatch '\s') { ${env:CFLAGS_x86_64_pc_windows_msvc} = "/d1trimfile:$repo\" }
+}
 try {
     Push-Location -LiteralPath $repo
     # Windows PowerShell turns a native program's redirected stderr (cargo's progress) into errors.
@@ -78,11 +91,19 @@ try {
     Remove-Item Env:SCARLETT16_BUILD_ID -ErrorAction SilentlyContinue
     Remove-Item Env:SCARLETT16_VERSION -ErrorAction SilentlyContinue
     $env:RUSTFLAGS = $oldFlags
+    $env:CARGO_ENCODED_RUSTFLAGS = $oldEncoded
+    ${env:CFLAGS_x86_64_pc_windows_msvc} = $oldCFlags
 }
 $exe = if ($Dev) { Join-Path $repo 'target\debug\larp.exe' } else { Join-Path $repo "target\$triple\release\larp.exe" }
 $marker = "SCARLETT16-BUILD-ID:$buildId;"
 if (-not ([Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($exe)).Contains($marker))) {
     throw "$exe does not carry ${marker} (a stale build was found)"
+}
+if (-not $Dev) {
+    $text = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($exe))
+    foreach ($path in @($repo, $cargoHome, $env:USERPROFILE)) {
+        if ($text.IndexOf($path, [StringComparison]::OrdinalIgnoreCase) -ge 0) { throw "$exe holds the build PC's path $path" }
+    }
 }
 $shaders = Join-Path $repo 'target\shader-replace'
 if (-not (Test-Path -LiteralPath $shaders)) { throw "No compiled shader replacements in $shaders (apps\larp\build.rs makes them)" }
