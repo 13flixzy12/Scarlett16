@@ -199,7 +199,8 @@ i Windows SDK; jego `dxc.exe` kompiluje shadery zastępcze (inny wskażesz zmien
 `scripts\get-runtimes.ps1` i sprawdza każdy plik z przypiętym SHA-256; `-SkipRuntimes` je pomija.
 
 Zgłoszenia błędów: dołącz `logs\old\play-*.log` i `data\7952987A\crashes.log`, nigdy plików gry ani zapisów.
-Zasady dla kontrybutorów są w [AGENTS.md](AGENTS.md), sprawy bezpieczeństwa w [SECURITY.md](SECURITY.md).
+Jak pomóc: [CONTRIBUTING.md](CONTRIBUTING.md); zasady dla kontrybutorów są w [AGENTS.md](AGENTS.md), sprawy
+bezpieczeństwa w [SECURITY.md](SECURITY.md).
 
 ## Licencja i podziękowania
 

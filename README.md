@@ -212,8 +212,8 @@ docs/                 the crash guide, agent and contributor rules, README graph
 
 ## Contributing and security
 
-Read [AGENTS.md](AGENTS.md) before changing code: it links the rules for unsafe code, hot paths, concurrency, shaders
-and tests. Bug reports need the files `logs\old\play-*.log` and `data\7952987A\crashes.log`; never attach game files
+Start with [CONTRIBUTING.md](CONTRIBUTING.md), and read [AGENTS.md](AGENTS.md) before changing code: it links the
+rules for unsafe code, hot paths, concurrency, shaders and tests. Bug reports need the files `logs\old\play-*.log` and `data\7952987A\crashes.log`; never attach game files
 or saves. Security issues go through [SECURITY.md](SECURITY.md), not public issues.
 
 ## Credits and license
