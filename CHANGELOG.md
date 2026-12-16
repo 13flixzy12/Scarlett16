@@ -23,7 +23,8 @@
   wrong-textured particles, such as flashing smoke) or wait for each other forever in a loop (a GPU hang). 14 of
   them now run two console lanes on each host thread, in the console's order; the decal resolve that cannot is
   left to its replacement shader, with its own interface. From VODKA 0.7.1, after LarpCity #6131 and #6509.
-  `Cache: FULL`: the first start translates every shader again. on 6-core / 12-thread CPUs (Ryzen 5 3600 and 5500, i7-10750H and the like):
+  `Cache: FULL`: the first start translates every shader again.
+- Streaming stalls on 6-core / 12-thread CPUs (Ryzen 5 3600 and 5500, i7-10750H and the like):
   the engine unpacked the game's data with only 2 threads on CPUs with 9 to 12 logical processors, so a burst of
   1500-3700 requests waited in the queue (70 ms at the median, up to 1.6 s). They now get 4, as builds before the
   move to this engine had: 18 ms at the median and 0.9 s at worst on a Ryzen 5 3600 with a GTX 1660 SUPER, the
