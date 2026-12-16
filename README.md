@@ -12,7 +12,7 @@
 
 <p align="center"><b>English</b> &nbsp;·&nbsp; <a href="README.pl.md">Polski</a></p>
 
-**Scarlett16** runs the Xbox Series version of a game natively on Windows, from a copy you supply. developed for **NVIDIA GTX 16** cards: software ray tracing for cards
+**Scarlett16** runs the Xbox Series version of a game natively on Windows, from a copy you supply. Developed for **NVIDIA GTX 16** cards: software ray tracing for cards
 without RT cores, light indoors without RT, streaming budgets for 6 GB of VRAM and pipeline compilation that fits in
 16 GB of RAM. You start it from a full-window terminal app in **English or Polish**, which also sets everything up:
 it checks your game files, sets the console profile, resolution, upscaler and frame generation before the game

@@ -12,7 +12,7 @@
 
 <p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <b>Polski</b></p>
 
-**Scarlett16** uruchamia wersję gry z Xbox Series natywnie na Windowsie, z Twojej własnej kopii. rozwijany pod karty **NVIDIA GTX 16**: programowy ray tracing dla kart
+**Scarlett16** uruchamia wersję gry z Xbox Series natywnie na Windowsie, z Twojej własnej kopii. Rozwijany pod karty **NVIDIA GTX 16**: programowy ray tracing dla kart
 bez rdzeni RT, światło we wnętrzach bez RT, budżety streamingu pod 6 GB VRAM i kompilacja pipeline'ów, która mieści się
 w 16 GB RAM. Grę odpalasz z pełnoekranowej aplikacji w terminalu, **po polsku albo po angielsku**, która przy okazji
 wszystko konfiguruje: sprawdza pliki gry, ustawia profil konsoli, rozdzielczość, skalowanie i generowanie klatek
