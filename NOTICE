@@ -6,7 +6,7 @@ version (see LICENSE). It is a modified version of the works below, which carry 
 changes made in this repository are in its git history.
 
 Based on
-- LarpCity (github.com/larpcity/larp) and its contributors, GPL-3.0-or-later: the engine this project is
+- LarpCity (git.larpcity.xyz/larpcity/larp) and its contributors, GPL-3.0-or-later: the engine this project is
   based on; docs/agents/ and docs/troubleshooting-and-crashes.md come from it.
 - larp by CNF (src_3, 67a25de), GPL-3.0-or-later: the original engine.
 - VODKA by skuza-oss and contributors (github.com/skuza-oss/vodka), GPL-3.0-or-later: the engine base.

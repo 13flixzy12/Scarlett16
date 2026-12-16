@@ -34,7 +34,7 @@ check them against pinned SHA-256 hashes; a way around that check is in scope.
 
 Out of scope: game files and saves, third-party launchers, repacks, mods, anti-cheat or DRM bypasses, and anything
 that needs a pirated or modified game copy. Bugs in LarpCity itself go to
-[github.com/larpcity/larp](https://github.com/larpcity/larp/security/advisories).
+[git.larpcity.xyz/larpcity/larp](https://git.larpcity.xyz/larpcity/larp).
 
 ## Verifying a download
 

@@ -7,7 +7,7 @@
   <img alt="Windows 10 / 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-B01FC4?style=for-the-badge&logo=windows&logoColor=white">
   <img alt="GPU: GTX 16 and RTX" src="https://img.shields.io/badge/GPU-GTX%2016%20%C2%B7%20RTX-F01F5A?style=for-the-badge&logo=nvidia&logoColor=white">
   <img alt="English and Polish" src="https://img.shields.io/badge/UI-EN%20%C2%B7%20PL-FF3B2F?style=for-the-badge">
-  <a href="https://github.com/larpcity/larp"><img alt="Based on LarpCity" src="https://img.shields.io/badge/based%20on-LarpCity-C070FF?style=for-the-badge&logo=github&logoColor=white"></a>
+  <a href="https://git.larpcity.xyz/larpcity/larp"><img alt="Based on LarpCity" src="https://img.shields.io/badge/based%20on-LarpCity-C070FF?style=for-the-badge&logo=forgejo&logoColor=white"></a>
 </p>
 
 <p align="center"><b>English</b> &nbsp;·&nbsp; <a href="README.pl.md">Polski</a></p>
@@ -220,7 +220,7 @@ or saves. Security issues go through [SECURITY.md](SECURITY.md), not public issu
 ## Credits and license
 
 Scarlett16 is licensed under the [GNU GPL v3.0 or later](LICENSE). It stands on the work of the projects listed in
-[NOTICE](NOTICE), first of all [LarpCity](https://github.com/larpcity/larp) and its contributors, and of the
+[NOTICE](NOTICE), first of all [LarpCity](https://git.larpcity.xyz/larpcity/larp) and its contributors, and of the
 contributors named in the git history. Third-party libraries keep their own licences.
 
 <p align="center"><img src="docs/assets/logo.svg" alt="Scarlett16" width="420"></p>
