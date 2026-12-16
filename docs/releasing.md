@@ -1,0 +1,57 @@
+# Releasing
+
+<p align="center"><img src="assets/versioning.svg" alt="Version numbers: 0.X.0, 0.X.Y and 0.X.Y-test.N" width="100%"></p>
+
+How Scarlett16 is numbered and released. `scripts/release.ps1` does the steps and refuses a number that does not
+follow these rules.
+
+## The number
+
+Scarlett16 is before 1.0, so the first number stays 0.
+
+| Number | When | Example |
+|---|---|---|
+| `0.X.0` | Anything new or different: a feature, a changed default or behaviour, a new `options.ini` key or F10 setting, a change to what the package holds, and every `Cache: FULL` change | 0.2.2 → 0.3.0 |
+| `0.X.Y` | Fixes only: the changelog has only `### Fixed`, and no `Cache: FULL` | 0.3.0 → 0.3.1 |
+| `0.X.Y-test.N` | A test release of what will become `0.X.Y` | 0.3.0-test.1, 0.3.0-test.2 |
+
+A `Cache: FULL` change always takes a new `0.X`, so a player knows from the number that the first start after
+updating compiles the shaders again.
+
+Numbers already published stay as they are. (0.2.2 brought new controls and the native mode and would be 0.3.0
+under these rules.)
+
+## Test releases
+
+A test release is a GitHub pre-release. The app's Update asks GitHub for its latest release, which is never a
+pre-release, so a test release reaches only the players who download it themselves. A player on a test version is
+offered the release that follows it (0.3.0-test.2 → 0.3.0).
+
+A test release is built from the current commit with its number written into the package only: nothing is
+committed, and `$script:AppVersion` in the repository stays the last release's.
+
+## Releases
+
+A release comes after a test release was played and measured:
+
+1. Make one or more test releases (`.\scripts\release.ps1 -Version 0.X.Y-test.N`) and play them.
+2. Measure the frame rate as the README's Performance section describes and add the version's row to its table
+   (README.md and README.pl.md). A release without a measurement needs `-Unmeasured` and says so in its notes.
+3. Run `.\scripts\release.ps1 -Version 0.X.Y -Summary '<what it brings>'`. It turns the changelog's
+   `## Unreleased` into `## 0.X.Y — <date>`, sets `$script:AppVersion`, commits both as `Version 0.X.Y: …`, builds
+   the package from that commit and checks both zips: the number, the commit, the shipped `options.ini`, and
+   nothing of the building PC's (`cache\`, `data\`, `logs\`, `game-dir.txt`, `options.ini`, `engine\mfg\`).
+4. Read the notes it wrote (`target\package\release-notes-0.X.Y.md`) and replace them if needed (`-NotesFile`).
+5. Run it again with `-Publish`: it pushes `main` and the tag and creates the GitHub release with both zips and
+   their SHA-256 files.
+
+## The changelog
+
+Every change a player notices adds an entry under `## Unreleased` in `CHANGELOG.md`, in a section `### Added`,
+`### Changed`, `### Fixed` or `### Removed`, with its `Cache:` line. The release notes are made from that section.
+
+## The version a player sees
+
+The package's number is in the app's menu, in the F9 panel's title and in the first line of each log
+(`scarlett16      0.3.0 (<commit>-<build time>)`), so a bug report can name the exact build. A build made outside
+`scripts/build-package.ps1` says `dev`.

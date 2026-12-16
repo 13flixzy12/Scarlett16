@@ -1,0 +1,7 @@
+# e4a9f58e3acfcf7b.compute.hlsl (CS_ProjDecalResolve_Scalarized): on a host of 32-lane waves the program does not
+# translate (a group barrier in a loop each lane leaves on its own, and its lanes cannot be paired), so the
+# replacement takes the console layout's interface and these lines. From VODKA 0.7.1; they match what the
+# translation gave before: user data 8 Other(260), the stride table, immediate sampler s0.
+user 8 group-base                              # Other(260) at user-data dword 8: the first group in x
+strides                                        # t252 space1: the view heap's buffer strides
+sampler 0 00000092 00c00000 14500000 00000000  # s0

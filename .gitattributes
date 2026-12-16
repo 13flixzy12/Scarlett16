@@ -1,0 +1,10 @@
+# The translated shader cache hashes these sources verbatim (include_str!), line endings included.
+# Git stores and checks them out byte for byte, so cache keys stay stable across checkouts.
+crates/larp-shader/src/**/*.rs -text
+crates/larp-gpu/src/shader_cache.rs -text
+# The player package runs in cmd.exe and Windows PowerShell: CRLF in every checkout and in GitHub's zips.
+distro/**/*.cmd text eol=crlf
+distro/**/*.ps1 text eol=crlf
+distro/**/*.ini text eol=crlf
+distro/**/*.txt text eol=crlf
+scripts/*.ps1 text eol=crlf
