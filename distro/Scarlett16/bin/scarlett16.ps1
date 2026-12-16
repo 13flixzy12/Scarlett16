@@ -955,8 +955,15 @@ function Show-Update([string]$From, [switch]$Confirmed) {
             $job = Start-Job -ArgumentList $script:Repo, $script:ZipName -ScriptBlock {
                 param($Repo, $Name)
                 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
-                $r = Invoke-RestMethod -UseBasicParsing -TimeoutSec 20 -Uri "https://api.github.com/repos/$Repo/releases/latest" `
-                    -Headers @{ 'User-Agent' = 'Scarlett16-updater'; Accept = 'application/vnd.github+json' }
+                try {
+                    $r = Invoke-RestMethod -UseBasicParsing -TimeoutSec 20 -Uri "https://api.github.com/repos/$Repo/releases/latest" `
+                        -Headers @{ 'User-Agent' = 'Scarlett16-updater'; Accept = 'application/vnd.github+json' }
+                } catch {
+                    # GitHub's latest release is never a test release: while there are only those, it answers 404.
+                    $resp = $_.Exception.Response
+                    if ($resp -and [int]$resp.StatusCode -eq 404) { return [pscustomobject]@{ NoRelease = $true } }
+                    throw
+                }
                 $zip = @($r.assets | Where-Object { $_.name -eq $Name })[0]
                 $sha = @($r.assets | Where-Object { $_.name -eq "$Name.sha256" })[0]
                 [pscustomobject]@{ Tag = [string]$r.tag_name; ZipUrl = $zip.browser_download_url; Size = [long]$zip.size; ShaUrl = $sha.browser_download_url }
@@ -964,6 +971,12 @@ function Show-Update([string]$From, [switch]$Confirmed) {
             $latest = Wait-UiJob $job $title (T 'Asking GitHub for the newest version...' 'Sprawdzam na GitHubie najnowszą wersję...')
         } catch {
             Show-UiInfo -Title $title -Messages @(@{ State = 'err'; Text = (T 'GitHub did not answer: ' 'GitHub nie odpowiedział: ') + $_.Exception.Message }, @{ State = 'hint'; Text = "https://github.com/$($script:Repo)/releases" })
+            return
+        }
+        if ($latest.NoRelease) {
+            Show-UiInfo -Title $title -Rows @(@{ Label = (T 'This version' 'Ta wersja'); Value = $script:AppVersion; State = 'ok' }) -Messages @(
+                @{ State = 'info'; Text = (T 'There is no release on GitHub yet, only test versions. Update installs releases; a test version is downloaded from the releases page.' 'Na GitHubie nie ma jeszcze wydania, są tylko wersje testowe. Aktualizacja instaluje wydania; wersję testową pobiera się ze strony wydań.') },
+                @{ State = 'hint'; Text = "https://github.com/$($script:Repo)/releases" })
             return
         }
         $version = ([string]$latest.Tag) -replace '^v', ''

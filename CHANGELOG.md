@@ -14,6 +14,8 @@
   frame: corner brackets on the cards, a ruler under the logo and a readout line. `Cache: NONE`.
 
 ### Fixed
+- Update in the menu, while GitHub has only test releases, showed "GitHub did not answer: ... 404": it now says
+  there is no release yet and links the releases page, where test versions are downloaded. `Cache: NONE`.
 - Native mode with FSR or XeSS rendered 1920x1072 and stretched it to 1080 lines (the render size kept to
   16-line steps, which only scaled modes need): it now renders the output's own size, as native DLSS does.
   `Cache: NONE`.
