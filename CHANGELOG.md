@@ -18,6 +18,11 @@
   frame: corner brackets on the cards, a ruler under the logo and a readout line. `Cache: NONE`.
 
 ### Fixed
+- White grain on windows, window frames, doors, beds and furniture, and a haze inside houses and the bar: without
+  ray tracing hardware every ray of the game's primary light gather missed, and a miss wrote the sky's full white
+  light. The app turns on `LARP_SOFT_RT_PRIMARY_GATHER_NEUTRAL`, which writes "no surface" there instead.
+  By KevinVenancio (Blinqdoo), tested on a GTX 1660 SUPER. Bright halos around windows are a separate issue and
+  stay. `Cache: PARTIAL`: one compute pipeline is made again, and the pipeline list refreshes at the first start.
 - Update in the menu, while GitHub has only test releases, showed "GitHub did not answer: ... 404": it now says
   there is no release yet and links the releases page, where test versions are downloaded. `Cache: NONE`.
 - Native mode with FSR or XeSS rendered 1920x1072 and stretched it to 1080 lines (the render size kept to

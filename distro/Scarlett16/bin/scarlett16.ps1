@@ -648,6 +648,9 @@ function Invoke-Game([switch]$Intro) {
     # Software ray tracing (GTX 16 has no RT cores): a correct picture, no black/white patches.
     $env:LARP_SOFT_RT = '1'
     $env:LARP_SOFT_RT_MISS = '1'
+    # The primary light gather writes "no surface" where its rays miss, not the sky: no white grain on windows and
+    # furniture, no haze indoors.
+    $env:LARP_SOFT_RT_PRIMARY_GATHER_NEUTRAL = '1'
     # Interior light without RT
     $env:LARP_RDNA1_AMBIENT = '0.85'
     $env:LARP_RDNA1_AMBIENT_SHADE = '0.85,0.35'
