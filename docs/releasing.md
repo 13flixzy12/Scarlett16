@@ -38,9 +38,31 @@ A release comes after a test release was played and measured:
    `## Unreleased` into `## 0.X.Y — <date>`, sets `$script:AppVersion`, commits both as `Version 0.X.Y: …`, builds
    the package from that commit and checks both zips: the number, the commit, the shipped `options.ini`, and
    nothing of the building PC's (`cache\`, `data\`, `logs\`, `game-dir.txt`, `options.ini`, `engine\mfg\`).
-4. Read the notes it wrote (`target\package\release-notes-0.X.Y.md`) and replace them if needed (`-NotesFile`).
+4. Write the release notes for players ("Release notes" below) and pass them with `-NotesFile`: the notes the
+   script writes from the changelog (`target\package\release-notes-0.X.Y.md`) are only a starting point. A test
+   release gets the same notes.
 5. Run it again with `-Publish`: it pushes `main` and the tag and creates the GitHub release with both zips and
    their SHA-256 files.
+
+## Release notes
+
+The notes are for players, not a copy of the changelog, whose entries are for contributors. In this order:
+
+1. The banner: `docs/assets/banner.svg` at the release's tag.
+2. For a test release, that Update in the app does not offer it and how to get it.
+3. One sentence on what the release brings.
+4. An `[!IMPORTANT]` note: no game files are included, and the game build it needs.
+5. **What's new**: each change in a player's words, with a bold lead and what it fixes or brings. A `Cache: FULL`
+   change says that the first start translates every shader again.
+6. **Performance**: the measured row and the comparison with the previous release, or that a test release was not
+   measured and which figures are the latest.
+7. **Install**: a new install step by step, and updating by hand with the update zip.
+8. **Tested on**: the test PC, and for each change how it was checked; what was not checked yet, including whether
+   the package itself was started.
+9. **PL**: the same in Polish, shorter.
+10. **SHA-256** of both zips.
+
+The notes of 0.3.0-test.4 on GitHub follow this order.
 
 ## The changelog
 
