@@ -18,6 +18,10 @@
   frame: corner brackets on the cards, a ruler under the logo and a readout line. `Cache: NONE`.
 
 ### Fixed
+- The game closed a few seconds after it opened, with `0x80000003` at `+0x31f50` (a breakpoint of the game's own):
+  the loading picture bound its constants from a frame heap another thread had not laid out yet, which a start kept
+  busy by the pipelines lets happen. The bind now waits for the heap, 10 seconds at the longest. Seen 3 times on a
+  GTX 1660 SUPER. `Cache: NONE`.
 - White grain on windows, window frames, doors, beds and furniture, and a haze inside houses and the bar: without
   ray tracing hardware every ray of the game's primary light gather missed, and a miss wrote the sky's full white
   light. The app turns on `LARP_SOFT_RT_PRIMARY_GATHER_NEUTRAL`, which writes "no surface" there instead.
