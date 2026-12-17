@@ -25,6 +25,9 @@ use crate::object::This;
 use crate::pipeline::host::HostPipeline;
 use crate::tablefill::Described;
 
+// Darner's stand-ins for traced light (`crate::ambient`, `crate::mirror`).
+mod lighting;
+
 /// A root argument as the title set it.
 #[derive(Debug, Clone, Default)]
 enum Root {
@@ -3719,6 +3722,8 @@ impl State {
             // Its geometry stage or zero-GS expansion assumes rectangle lists.
             once!("rectangle pipeline: drawn with another topology");
         }
+        // A mirror's view without the title's rays (`lighting`, `crate::mirror`).
+        self.mirror_part(list, p);
         let p = self.quad_pipeline(p);
         if !self.bind(list, p, false) {
             return false;
@@ -4139,6 +4144,17 @@ impl State {
                         // (its instance array, from the same look-up, for `u<SLOT_INSTANCES + k>`)
                         arrays[k as usize] = Some(array);
                         // SAFETY: an open list; the structure lives while the list holds it.
+                        unsafe { self.sent.set(list, compute, param, Arg::Srv, gpu) };
+                        continue;
+                    }
+                    if srv && slot == larp_shader::emit::SLOT_VOXELS {
+                        // The voxel grid of the scene the shadow programs' walks march
+                        // (`crate::rtproxy`).
+                        let Some(gpu) = crate::rtproxy::voxels_address() else {
+                            once!("ray tracing proxies: a walk marches the voxel grid, which has no buffer: the program is left out");
+                            return false;
+                        };
+                        // SAFETY: an open list; the grid's buffers live as long as the process.
                         unsafe { self.sent.set(list, compute, param, Arg::Srv, gpu) };
                         continue;
                     }
@@ -4914,6 +4930,10 @@ impl State {
             once!("dispatch: dropped, with a graphics pipeline");
             return;
         }
+        if self.sky_miss_left_out(p) {
+            once!("reflections' miss program left out for opaque surfaces: ray tracing off (LARP_RAYMISS_KEEP=1 runs it)");
+            return;
+        }
         if !self.bind(list, p, true) {
             DROPPED.fetch_add(1, Ordering::Relaxed);
             return;
@@ -4964,178 +4984,11 @@ impl State {
         #[cfg(feature = "diagnostics")]
         self.note_views(list, true, None);
         inc_dispatched();
-        if let Some(role) = p.stages.first().and_then(|s| s.shader.ambient)
-            && crate::ambient_rdna1::on()
+        // The stand-ins for traced light after the title's programs they follow (`lighting`).
+        if let Some(role) = p.stages.first().and_then(|s| s.shader.lighting.ambient)
+            && ![x, y, z].contains(&0)
         {
-            let layer = if role == crate::ambient_rdna1::Role::Reflect { self.miss_layer(p) } else { u32::MAX };
-            let srvs = if role == crate::ambient_rdna1::Role::Reflect { Self::table_srvs(p) } else { Vec::new() };
-            self.add_indirect_light(list, role, layer, &srvs);
-        }
-    }
-
-    /// `CS_RayMiss`'s first root constant: which surfaces its rays are of
-    /// (`crate::ambient_rdna1::MISS_OPAQUE`, `MISS_ALPHA`; `u32::MAX`: not known).
-    fn miss_layer(&self, p: &HostPipeline) -> u32 {
-        p.stages
-            .first()
-            .and_then(|s| s.translated().used.iter().find(|u| u.root == RootType::Constants).map(|u| u.slot))
-            .and_then(|slot| match self.roots_ref(true).get(usize::from(slot)) {
-                Some(Root::Constants(c)) => c.first().copied(),
-                _ => None,
-            })
-            .unwrap_or(u32::MAX)
-    }
-
-    /// The shader views a program reads from its tables: root slot and place in
-    /// the table, in dwords.
-    fn table_srvs(p: &HostPipeline) -> Vec<(usize, u64)> {
-        p.stages
-            .first()
-            .map(|s| {
-                s.translated()
-                    .used
-                    .iter()
-                    .filter(|u| u.root == RootType::Table && u.kind == ResourceType::Srv)
-                    .map(|u| (usize::from(u.slot), u64::from(u.table_offset_dwords)))
-                    .collect()
-            })
-            .unwrap_or_default()
-    }
-
-    /// `layer`: [`Self::miss_layer`] for the reflections' program, else `u32::MAX`;
-    /// `srvs`: [`Self::table_srvs`] of it, where its depth is looked for after [`MISS_DEPTH`].
-    fn add_indirect_light(&mut self, list: &HostList, role: crate::ambient_rdna1::Role, layer: u32, srvs: &[(usize, u64)]) {
-        use crate::ambient_rdna1::{AIR, ALPHA, DEPTH, LIGHT, MISS_DEPTH, RADIANCE, REFLECT, Role, Views};
-        use crate::descriptor::View;
-        let heap_key = self.host_heaps[0];
-        if heap_key == 0 {
-            return;
-        }
-        let Some(views) = crate::descriptor::heap(heap_key as This).host() else { return };
-        // A depth-stencil texture's view of its stencil plane is no depth.
-        fn stencil_view(view: &View) -> bool {
-            matches!(view, View::Shader(_, Some(d)) if matches!(crate::resource::pc_format(d[0]), 22 | 47) || (d[1] == 4 && d[6] == 1))
-        }
-        // `placed`: a texture the title placed in memory itself is taken as the
-        // resource made for it, and a stencil plane's view is left out (the
-        // reflections' depth, as MiniXS looks for it).
-        let mut bind_view = |(slot, offset): (usize, u64), want_uav: bool, placed: bool| -> Option<(D3D12_RESOURCE_DESC, D3D12_GPU_DESCRIPTOR_HANDLE, ID3D12Resource)> {
-            let Some(&Root::Table(table)) = self.roots_ref(true).get(slot) else { return None };
-            let view = crate::descriptor::view(table + offset * 4)?;
-            if placed && stencil_view(&view) {
-                return None;
-            }
-            let view = if placed { crate::descriptor::host::placed_texture(&view).unwrap_or(view) } else { view };
-            let ok = match &view {
-                View::Unordered(..) => want_uav,
-                View::Shader(..) => !want_uav,
-                _ => false,
-            };
-            if !ok {
-                return None;
-            }
-            let index = self.single(heap_key, views)?;
-            let res = views.make_held(index, &view)?;
-            // SAFETY: live D3D12 resource returned by make_held.
-            let desc = unsafe { res.GetDesc() };
-            Some((desc, views.gpu_handle(index), res))
-        };
-        let at = match role {
-            Role::Resolve => LIGHT,
-            Role::Radiance => RADIANCE,
-            Role::Air => AIR,
-            Role::Reflect => REFLECT,
-            Role::Alpha => ALPHA,
-        };
-        let Some((of, image_handle, image_res)) = bind_view(at, true, false) else { return };
-        // R32_UINT (42) or R32_TYPELESS (39) for Resolve;
-        // R32G32B32A32_FLOAT (2), R16G16B16A16_FLOAT (10), or R11G11B10_FLOAT (26) for Reflect/Radiance/Air.
-        let fmt_ok = match role {
-            Role::Resolve => matches!(of.Format.0, 42 | 39),
-            Role::Reflect => matches!(of.Format.0, 2 | 10 | 26),
-            Role::Radiance | Role::Air | Role::Alpha => matches!(of.Format.0, 26 | 10),
-        };
-        let is_volume = of.Dimension == D3D12_RESOURCE_DIMENSION_TEXTURE3D;
-        if !fmt_ok || is_volume != matches!(role, Role::Air | Role::Alpha) || of.Width > 16384 || of.Height > 16384 {
-            static MISS: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
-            if MISS.fetch_add(1, Ordering::Relaxed) < 6 {
-                tracing::warn!(?role, format = of.Format.0, dim = of.Dimension.0, w = of.Width, h = of.Height, "RDNA1 ambient: image format/dim mismatch");
-            }
-            return;
-        }
-        let (depth_handle, depth_res, depth_size) = match role {
-            Role::Resolve => {
-                let Some((seen, h, r)) = bind_view(DEPTH, false, false) else {
-                    static DMISS: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
-                    if DMISS.fetch_add(1, Ordering::Relaxed) < 3 {
-                        tracing::warn!("RDNA1 ambient: depth view at (0, 464) not found");
-                    }
-                    return;
-                };
-                if (seen.Width, seen.Height) != (of.Width, of.Height) {
-                    return;
-                }
-                (Some(h), Some(r), [seen.Width as u32, seen.Height])
-            }
-            // The reflections' stand-in takes the depth the program is given: the
-            // picture's size, twice the image's (else the cap alone).
-            Role::Reflect if crate::ambient_rdna1::specular_for(layer) => {
-                // A 32-bit (or 24-bit) depth of the picture's size, twice the image's.
-                let fits = |d: &D3D12_RESOURCE_DESC| {
-                    d.Dimension == D3D12_RESOURCE_DIMENSION_TEXTURE2D
-                        && matches!(d.Format.0, 19 | 20 | 39 | 40 | 44 | 45)
-                        && d.Width.abs_diff(of.Width * 2) <= 1
-                        && u64::from(d.Height).abs_diff(u64::from(of.Height) * 2) <= 1
-                };
-                let mut seen_here = Vec::new();
-                let mut found = None;
-                for at in std::iter::once(MISS_DEPTH).chain(srvs.iter().copied().filter(|&at| at != MISS_DEPTH)) {
-                    let Some((d, h, r)) = bind_view(at, false, true) else { continue };
-                    if fits(&d) {
-                        found = Some((at, d, h, r));
-                        break;
-                    }
-                    seen_here.push((at, d.Width, d.Height, d.Format.0));
-                }
-                static SAID: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
-                match found {
-                    Some((at, d, h, r)) => {
-                        if SAID.fetch_or(1, Ordering::Relaxed) & 1 == 0 {
-                            tracing::info!(?at, w = d.Width, h = d.Height, format = d.Format.0, "RDNA1 ambient: the reflections' stand-in takes the depth here (said once)");
-                        }
-                        (Some(h), Some(r), [d.Width as u32, d.Height])
-                    }
-                    None => {
-                        if SAID.fetch_or(2, Ordering::Relaxed) & 2 == 0 {
-                            tracing::warn!(
-                                w = of.Width,
-                                h = of.Height,
-                                layer,
-                                srvs = srvs.len(),
-                                seen = ?seen_here,
-                                "RDNA1 ambient: no depth of twice the reflections' size among the program's views; their cap applies (said once)"
-                            );
-                        }
-                        (None, None, [0, 0])
-                    }
-                }
-            }
-            Role::Radiance | Role::Air | Role::Reflect | Role::Alpha => (None, None, [0, 0]),
-        };
-        let payload = Views {
-            image: image_handle,
-            depth: depth_handle,
-            depth_size,
-            size: [of.Width as u32, of.Height],
-            slices: u32::from(of.DepthOrArraySize),
-        };
-        if crate::ambient_rdna1::after(list, role, &payload) {
-            list.keep(&image_res);
-            if let Some(d) = depth_res {
-                list.keep(&d);
-            }
-            self.host_pipeline = 0;
-            self.host_roots[1] = 0;
+            self.after_lighting(list, p, role);
         }
     }
 
@@ -7993,6 +7846,10 @@ impl State {
             ));
             return false;
         }
+        if kind == DISPATCH && self.sky_miss_left_out(p) {
+            once!("reflections' miss program left out for opaque surfaces: ray tracing off (LARP_RAYMISS_KEEP=1 runs it)");
+            return false;
+        }
         let len = u64::from(stride) * u64::from(max.max(1));
         let Some(args) = self.memo.find(arguments, len, Asker::Indirect) else {
             why("arguments outside title buffers");
@@ -8198,15 +8055,12 @@ impl State {
         if kind == DISPATCH {
             inc_dispatched();
             crate::pipeline::note_primary_gather_neutral_dispatch(p, "indirect");
-            // Missed reflection rays run only through ExecuteIndirect: capped here so glossy
-            // floors indoors do not reflect full outdoor sky without RT (from Larp-Fall).
-            if let Some(role @ (crate::ambient_rdna1::Role::Reflect | crate::ambient_rdna1::Role::Alpha)) =
-                p.stages.first().and_then(|s| s.shader.ambient)
-                && crate::ambient_rdna1::on()
+            // The stand-in for reflections after the program that gives rays that found
+            // nothing the sky (`lighting`, `crate::ambient::Role::Miss`).
+            if let Some(role @ (crate::ambient::Role::Miss | crate::ambient::Role::Alpha)) =
+                p.stages.first().and_then(|s| s.shader.lighting.ambient)
             {
-                let layer = if role == crate::ambient_rdna1::Role::Reflect { self.miss_layer(p) } else { u32::MAX };
-                let srvs = if role == crate::ambient_rdna1::Role::Reflect { Self::table_srvs(p) } else { Vec::new() };
-                self.add_indirect_light(list, role, layer, &srvs);
+                self.after_lighting(list, p, role);
             }
         } else {
             inc_drawn();

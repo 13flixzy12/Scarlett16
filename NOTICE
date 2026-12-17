@@ -12,9 +12,9 @@ Based on
 - VODKA by skuza-oss and contributors (github.com/skuza-oss/vodka), GPL-3.0-or-later: the engine base.
 - AURA by nogueiraaaabb (github.com/nogueiraaaabb/aura), GPL-3.0: the GTX 16 tuning and player package scripts this project starts from.
 
-Ports credited where they land in the code: Darner (tyr0nsur), clancy-larp (ka1qux), KevinVenancio (Blinqdoo), Larp-Fall,
-iPixzl/larp, VI-Ultrawide by outcome (crates/larp-ultrawide/CREDITS.txt) and the LarpCity pull requests
-named in comments.
+Ports credited where they land in the code: Darner (tyr0nsur; TrustNo1, the light without ray tracing),
+clancy-larp (ka1qux), KevinVenancio (Blinqdoo), Larp-Fall, iPixzl/larp, VI-Ultrawide by outcome
+(crates/larp-ultrawide/CREDITS.txt) and the LarpCity pull requests named in comments.
 
 Third-party libraries keep their own licences: third-party/*/ and the licence files shipped with each
 downloaded runtime (scripts/get-runtimes.ps1).
