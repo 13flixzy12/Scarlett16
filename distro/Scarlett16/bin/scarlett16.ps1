@@ -651,10 +651,10 @@ function Invoke-Game([switch]$Intro) {
     # The primary light gather writes "no surface" where its rays miss, not the sky: no white grain on windows and
     # furniture, no haze indoors.
     $env:LARP_SOFT_RT_PRIMARY_GATHER_NEUTRAL = '1'
-    # Interior light without RT
-    $env:LARP_RDNA1_AMBIENT = '0.85'
-    $env:LARP_RDNA1_AMBIENT_SHADE = '0.85,0.35'
-    $env:LARP_RDNA1_AMBIENT_REFLECT = '1.0'
+    # Light without RT (crate::ambient, crate::mirror, crate::rtproxy): the indirect light, the fog cap and the
+    # mirrors follow the frame by themselves (their defaults); the sun's shadow rays march the voxel grid of the
+    # scene, so the sun and its haze stop at walls.
+    $env:LARP_SOFT_RT_VOXELS = '1'
     # Detail distance that follows the frame rate (15-19 fps target, between 0.6 and 0.8)
     $env:LARP_DYN_LOD = '15,19,0.6,0.8'
     # Streaming: crowds keep the game's own budget; kept texture levels 64 MB

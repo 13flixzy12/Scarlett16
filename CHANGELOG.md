@@ -14,6 +14,14 @@
   the numbers are in `docs/releasing.md`. `Cache: NONE`.
 
 ### Changed
+- Light without ray tracing, new: the indirect light is estimated from the frame itself (the light the visible
+  surfaces send out, averaged around each point), so it follows the hour, the room and its lamps; mirrors get the
+  room's light; and a voxel grid of the scene, made on the CPU from the structures the game describes (one
+  below-normal thread, a grid every 500 ms), stops the sun and its haze at walls and gives the shade of streets
+  the sky's light. It replaces the RDNA 1 ambient stand-in (`LARP_RDNA1_AMBIENT*`); the app turns on
+  `LARP_SOFT_RT_VOXELS`, the rest keeps its defaults (`LARP_AMBIENT` 0.8, `LARP_AMBIENT_SKY` 0.8). Ported from
+  Darner (TrustNo1), with the fixes since for dark streets, glowing characters and CPUs of up to 12 threads.
+  `Cache: FULL`: the shader translator changed, so the first start translates every shader again.
 - The terminal app is scarlet and violet (its gradients, logo and Windows Terminal profile) with a more technical
   frame: corner brackets on the cards, a ruler under the logo and a readout line. `Cache: NONE`.
 
