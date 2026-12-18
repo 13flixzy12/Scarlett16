@@ -312,11 +312,22 @@ fn make_ready() -> Option<Ready> {
     if !off() {
         tracing::info!(mb = size >> 20, "host ray tracing: on, the triangles' positions are copied into a pool");
     }
-    let dwords = COUNTS_DWORDS;
-    let (counts, data) = host.shared_buffer(crate::hostmem::Pool::RayTracing, u64::from(dwords) * 4)?;
+    let bytes = u64::from(COUNTS_DWORDS) * 4;
+    let place = counts_place(cfg!(feature = "diagnostics"), larp_core::switch::word("LARP_RT_COUNTS", &["host", "card"]));
+    tracing::info!(?place, "host ray tracing: the counts buffer's memory (LARP_RT_COUNTS=host keeps it in system memory)");
+    let (counts, data) = match place {
+        // A committed buffer starts zeroed (no CREATE_NOT_ZEROED), as the counts must.
+        CountsPlace::Card => (host.uav_buffer(crate::hostmem::Pool::RayTracing, bytes)?, std::ptr::null_mut::<u8>()),
+        CountsPlace::Host => {
+            let (counts, data) = host.shared_buffer(crate::hostmem::Pool::RayTracing, bytes)?;
+            // SAFETY: the mapping of a buffer of `bytes` bytes.
+            unsafe { std::ptr::write_bytes(data, 0, bytes as usize) };
+            (counts, data)
+        }
+    };
+    #[cfg(not(feature = "diagnostics"))]
+    let _ = data;
     crate::host::name(&counts, || "host ray tracing counts".into());
-    // SAFETY: the mapping of a buffer of that many bytes.
-    unsafe { std::ptr::write_bytes(data, 0, dwords as usize * 4) };
     let empty = make_empty(host, &device)?;
     // SAFETY: live buffers owned by `Ready` for the process lifetime.
     let empty_gpu = unsafe { empty.GetGPUVirtualAddress() };
@@ -384,6 +395,39 @@ const _: () = assert!(COUNT_DWORDS <= POSITION_COUNTS_AT);
 
 /// Dwords of the counts buffer.
 const COUNTS_DWORDS: u32 = POSITION_COUNTS_AT + POSITION_COUNTS;
+
+/// Where the counts buffer lives. Only a diagnostics build reads it on the CPU (the report's
+/// `counts_data`); elsewhere the shaders alone add to it, and in system memory every one of
+/// their atomics crosses the bus. `LARP_RT_COUNTS=host` puts it in system memory, to compare.
+/// Ported from Darner (TrustNo1), commit aff47653.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum CountsPlace {
+    /// Card memory (a device-local buffer), which the CPU never reads.
+    Card,
+    /// System memory the CPU maps (`Host::shared_buffer`).
+    Host,
+}
+
+/// The counts buffer's place: system memory where the CPU reads it (a diagnostics build) or
+/// where `LARP_RT_COUNTS` says `host`, else card memory.
+fn counts_place(diagnostics: bool, switch: Option<&str>) -> CountsPlace {
+    if diagnostics || switch == Some("host") { CountsPlace::Host } else { CountsPlace::Card }
+}
+
+#[cfg(test)]
+mod counts_place_tests {
+    use super::{CountsPlace, counts_place};
+
+    #[test]
+    fn release_counts_live_in_card_memory_unless_asked_for_or_read() {
+        assert_eq!(counts_place(false, None), CountsPlace::Card, "a release build, unset: card memory");
+        assert_eq!(counts_place(false, Some("card")), CountsPlace::Card, "asked for the card");
+        assert_eq!(counts_place(false, Some("host")), CountsPlace::Host, "LARP_RT_COUNTS=host");
+        // A diagnostics build reads the counts on the CPU, so they stay where it can.
+        assert_eq!(counts_place(true, None), CountsPlace::Host);
+        assert_eq!(counts_place(true, Some("card")), CountsPlace::Host);
+    }
+}
 
 // ---- the pool ----
 

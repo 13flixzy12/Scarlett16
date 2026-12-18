@@ -8,6 +8,9 @@
   take time from the game's and the frame's threads; on a six-core PC they took up to almost two processors in the
   first minutes in the world. `LARP_D3D_BG_IDLE=0` leaves them at their priority. Ported from Darner (TrustNo1).
   `Cache: NONE`.
+- The ray-tracing shaders' counters are kept in the card's memory instead of the PC's: only a diagnostics build reads
+  them, and in the PC's memory every count crossed the bus (Darner measured 1.6 ms of the card's time a frame at
+  2560x1440). `LARP_RT_COUNTS=host` puts them back, to compare. Ported from Darner (TrustNo1). `Cache: NONE`.
 
 ## 0.5.0 — 2026-12-18
 
