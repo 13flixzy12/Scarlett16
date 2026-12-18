@@ -2,7 +2,7 @@
   <title>Scarlett16</title>
   <defs>
     <linearGradient id="gL" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1944" y2="79.2" spreadMethod="repeat">
-      <stop offset="0.000" stop-color="#7A2CF5"/><stop offset="0.125" stop-color="#C070FF"/><stop offset="0.250" stop-color="#7A2CF5"/><stop offset="0.375" stop-color="#B01FC4"/><stop offset="0.500" stop-color="#F01F5A"/><stop offset="0.625" stop-color="#FF3B2F"/><stop offset="0.750" stop-color="#F01F5A"/><stop offset="0.875" stop-color="#B01FC4"/><stop offset="1.000" stop-color="#7A2CF5"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="-972 0" dur="9s" repeatCount="indefinite"/>
+      <stop offset="0.000" stop-color="#7A2CF5"/><stop offset="0.125" stop-color="#C070FF"/><stop offset="0.250" stop-color="#7A2CF5"/><stop offset="0.375" stop-color="#B01FC4"/><stop offset="0.500" stop-color="#F01F5A"/><stop offset="0.625" stop-color="#FF3B2F"/><stop offset="0.750" stop-color="#F01F5A"/><stop offset="0.875" stop-color="#B01FC4"/><stop offset="1.000" stop-color="#7A2CF5"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="-1944 -79.2" dur="18s" repeatCount="indefinite"/>
     </linearGradient>
     <linearGradient id="shineL" x1="0" x2="1">
       <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.5" stop-color="#fff" stop-opacity="0.65"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
