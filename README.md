@@ -73,7 +73,7 @@ makes into the console's system libraries. On a GTX 16 card the ray-traced passe
 
 ## Tuned for GTX 16
 
-<p align="center"><img src="docs/assets/features.svg" alt="Software ray tracing (2682 of 2682 compute programs translate), light indoors, 6 GB VRAM (1700 MB streaming budget), 16 GB RAM (8 compile workers), game file check (177 GB in 2 s), updates that keep it all, 11 game settings, live game screen, English and Polski" width="100%"></p>
+<p align="center"><img src="docs/assets/features.svg" alt="Software ray tracing (2682 of 2682 compute programs translate), light indoors, 6 GB VRAM (1700 MB streaming budget), 16 GB RAM (8 compile workers), game file check (208.6 GB in 5 s), updates that keep it all, 11 game settings, live game screen, English and Polski" width="100%"></p>
 
 ## Requirements
 
@@ -90,7 +90,7 @@ GTX 10xx and older cards have no mesh shaders and cannot start the game (exit 78
 
 ## Performance
 
-<p align="center"><img src="docs/assets/performance.svg" alt="Performance of 0.2.1: median 18.4 fps without frame generation, slowest tenth 15.2, lowest 11.8; how 907 five-second samples spread; GTX 1660 SUPER, 1920×1080 with FSR" width="100%"></p>
+<p align="center"><img src="docs/assets/performance.svg" alt="Performance of 0.5.0: median 15.8 fps without frame generation, slowest tenth 14.3, lowest 11.7; how 114 five-second samples spread; GTX 1660 SUPER, 1920×1080 with FSR quality" width="100%"></p>
 
 Measured on the PC above, with the settings below unless a row says otherwise. Each new release is compared with the
 one before it, on the same PC and with the same settings. The numbers are frames the game renders a second, without

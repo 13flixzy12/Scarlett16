@@ -72,7 +72,7 @@ bo karta nie ma rdzeni RT.
 
 ## Pod karty GTX 16
 
-<p align="center"><img src="docs/assets/features-pl.svg" alt="Programowy ray tracing (tłumaczy się 2682 z 2682 programów compute), światło we wnętrzach, 6 GB VRAM (budżet 1700 MB), 16 GB RAM (8 wątków kompilacji), sprawdzanie plików (177 GB w 2 s), aktualizacje bez strat, 11 ustawień gry, podgląd na żywo, English i Polski" width="100%"></p>
+<p align="center"><img src="docs/assets/features-pl.svg" alt="Programowy ray tracing (tłumaczy się 2682 z 2682 programów compute), światło we wnętrzach, 6 GB VRAM (budżet 1700 MB), 16 GB RAM (8 wątków kompilacji), sprawdzanie plików (208,6 GB w 5 s), aktualizacje bez strat, 11 ustawień gry, podgląd na żywo, English i Polski" width="100%"></p>
 
 ## Wymagania
 
@@ -89,7 +89,7 @@ Karty GTX 10xx i starsze nie mają mesh shaderów i nie uruchomią gry (kod 78).
 
 ## Wydajność
 
-<p align="center"><img src="docs/assets/performance-pl.svg" alt="Wydajność 0.2.1: mediana 18,4 FPS bez generowania klatek, najwolniejsze 10% 15,2, najniżej 11,8; rozkład 907 pomiarów 5-sekundowych; GTX 1660 SUPER, 1920×1080 z FSR" width="100%"></p>
+<p align="center"><img src="docs/assets/performance-pl.svg" alt="Wydajność 0.5.0: mediana 15,8 FPS bez generowania klatek, najwolniejsze 10% 14,3, minimum 11,7; rozkład 114 pomiarów co 5 sekund; GTX 1660 SUPER, 1920×1080 z FSR „quality”" width="100%"></p>
 
 Mierzone na komputerze z tabeli wyżej, z ustawieniami poniżej, chyba że wiersz mówi inaczej. Każde nowe wydanie
 porównuję z poprzednim, na tym samym komputerze i z tymi samymi ustawieniami. Liczby to klatki, które gra renderuje
