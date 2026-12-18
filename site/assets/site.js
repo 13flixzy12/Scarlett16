@@ -30,6 +30,29 @@
     })
     .catch(function () {});
 
+  // Downloads of every release's zips as GitHub counts them (the app's Update downloads its zip from there too);
+  // the checksum files are left out. Shown where the page asks, hidden if GitHub does not answer.
+  // Downloads from the repository the builds were first published in, which no longer exists: an estimate the
+  // maintainer gave (about 30 to 40), added to the total and named in its tooltip.
+  var EARLIER = 35;
+  function isZip(a) { return a.name.slice(-4) === ".zip"; }
+  function count(n) { return n.toLocaleString("en-GB"); }
+  if (document.querySelector("[data-downloads]")) {
+    fetch(API + "?per_page=100")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (releases) {
+        if (!releases) return;
+        var total = 0;
+        releases.forEach(function (rel) { rel.assets.filter(isZip).forEach(function (a) { total += a.download_count; }); });
+        document.querySelectorAll("[data-downloads]").forEach(function (e) {
+          e.textContent = count(total + EARLIER);
+          e.title = count(total) + " from GitHub + about " + EARLIER + " from an earlier repository";
+        });
+        document.querySelectorAll("[data-downloads-row]").forEach(function (e) { e.hidden = false; });
+      })
+      .catch(function () {});
+  }
+
   // A list filtered by what is typed: the wiki's pages, the exit codes.
   document.querySelectorAll("[data-filter]").forEach(function (input) {
     var items = document.querySelectorAll(input.getAttribute("data-filter"));
@@ -66,7 +89,8 @@
           rel.assets.forEach(function (a) {
             var link = el("a", { href: a.browser_download_url });
             link.appendChild(el("b", {}, a.name));
-            link.appendChild(el("span", {}, a.name.slice(-7) === ".sha256" ? "checksum" : mb(a.size)));
+            link.appendChild(el("span", {}, a.name.slice(-7) === ".sha256" ? "checksum"
+              : mb(a.size) + " · " + count(a.download_count) + (a.download_count === 1 ? " download" : " downloads")));
             body.appendChild(link);
           });
           var notes = el("a", { href: rel.html_url });
