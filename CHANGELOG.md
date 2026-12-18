@@ -12,6 +12,9 @@
   them, and in the PC's memory every count crossed the bus (Darner measured 1.6 ms of the card's time a frame at
   2560x1440). Only where the card runs ray tracing itself (ray-tracing tier 1.1, not GTX 16). `LARP_RT_COUNTS=host`
   puts them back, to compare. Ported from Darner (TrustNo1). `Cache: NONE`.
+- The audio DSP's reverb (convolution) runs with AVX2 and FMA where the processor has them: 1.5-1.7x faster a
+  block on a Ryzen 5 3600 (32 partitions 30.6 to 18.1 us, 64 partitions 42.2 to 27.4 us), the same sound as the plain
+  code. `LARP_DSP_SIMD=0` keeps the plain code. Ported from VODKA. `Cache: NONE`.
 
 ### Fixed
 - One NaN or infinite sample sent to the audio DSP's reverb no longer leaves the reverb silent or broken for the rest
