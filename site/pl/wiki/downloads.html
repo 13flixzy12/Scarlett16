@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pobieranie | Scarlett16</title>
+<meta name="description" content="Najnowsze wydanie, wcześniejsze wydania i jak sprawdzić pobrany plik.">
+<link rel="canonical" href="https://scarlett16.pages.dev/pl/wiki/downloads">
+<link rel="alternate" hreflang="en" href="https://scarlett16.pages.dev/wiki/downloads">
+<link rel="alternate" hreflang="pl" href="https://scarlett16.pages.dev/pl/wiki/downloads">
+<link rel="alternate" hreflang="x-default" href="https://scarlett16.pages.dev/wiki/downloads">
+<link rel="icon" href="../../assets/brand/mark-a.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="../"><img src="../../assets/brand/logo-a.svg" width="716" height="257" alt="Scarlett16"></a>
+    <nav aria-label="Główne">
+      <a href="./">Wiki</a>
+      <a href="downloads.html" aria-current="page">Pobieranie</a>
+      <a href="errors.html">Błędy</a>
+      <a class="code" href="https://github.com/13flixzy12/Scarlett16">Kod</a>
+      <a class="lang" href="../../wiki/downloads.html" hreflang="en" lang="en" title="English">EN</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <div class="crumbs"><a href="./">Wiki</a> / Pobieranie</div>
+    <h1>Pobieranie</h1>
+    <p>Najnowsze wydanie, wcześniejsze wydania i jak sprawdzić pobrany plik.</p>
+  </div>
+  <div class="doc">
+    <nav class="side" aria-label="Strony wiki">
+      <a href="index.html">Wiki</a>
+      <a href="downloads.html" aria-current="page">Pobieranie</a>
+      <a href="getting-started.html">Pierwsze kroki</a>
+      <a href="settings.html">Ustawienia</a>
+      <a href="performance.html">Wydajność</a>
+      <a href="errors.html">Błędy i crashe</a>
+      <a href="reporting-bugs.html">Zgłaszanie błędów</a>
+    </nav>
+    <div class="prose">
+<div class="hud wide callout"><div class="hud-title"><span>&#9670; NAJNOWSZE WYDANIE</span><span>v<span data-latest-version>0.5.0</span></span></div><div class="hud-body"><p><a class="btn go" href="https://github.com/13flixzy12/Scarlett16/releases/latest/download/Scarlett16-win64.zip">Scarlett16-win64.zip</a> &nbsp; <a class="btn" href="https://github.com/13flixzy12/Scarlett16/releases/latest/download/Scarlett16-update-win64.zip">Zip aktualizacji</a></p><p>Wydane <span data-latest-date>18 gru 2026</span>. <a data-latest-notes href="https://github.com/13flixzy12/Scarlett16/releases/latest">Co nowego w tym wydaniu</a>.</p></div></div>
+      <h2>Który zip</h2>
+      <table class="data">
+        <tr><th>Plik</th><th>Do czego</th></tr>
+        <tr><td><code>Scarlett16-win64.zip</code></td><td>Nowa instalacja: aplikacja, silnik i biblioteki grafiki (DLSS, FSR, XeSS, Streamline, Direct3D 12).</td></tr>
+        <tr><td><code>Scarlett16-update-win64.zip</code></td><td>Aktualizacja ręczna: sam program, bez bibliotek, które już masz. Aktualizacja w menu aplikacji robi to za Ciebie.</td></tr>
+        <tr><td><code>*.sha256</code></td><td>Suma kontrolna każdego zipa.</td></tr>
+      </table>
+      <h2>Jak sprawdzić pobrany plik</h2>
+      <p>Przy każdym zipie jest jego SHA-256; ta sama suma jest też w opisie wydania. W PowerShellu, w folderze, do którego pobrałeś plik:</p>
+      <pre><code>Get-FileHash .\Scarlett16-win64.zip -Algorithm SHA256</code></pre>
+      <p>Suma musi się zgadzać co do znaku z tą z wydania. Aktualizacja w aplikacji sprawdza ją sama, zanim cokolwiek zainstaluje.</p>
+      <h2>Wszystkie wydania</h2>
+      <p>Wydania oznaczone <span class="tag-test" style="margin:0">test</span> to wersje testowe: Aktualizacja w aplikacji ich nie proponuje.</p>
+      <div id="releases"><p>Lista wczytuje się z GitHuba. <a href="https://github.com/13flixzy12/Scarlett16/releases">Zobacz wszystkie wydania na GitHubie</a>.</p></div>
+      <p>Kod jest też na <a href="https://codeberg.org/13flixzy12/Scarlett16">Codebergu</a>; pliki do pobrania są tylko na GitHubie.</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <nav aria-label="Stopka">
+        <a href="https://github.com/13flixzy12/Scarlett16">GitHub</a>
+        <a href="https://codeberg.org/13flixzy12/Scarlett16">Lustro na Codebergu</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/issues">Zgłoszenia</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/blob/main/CHANGELOG.md">Lista zmian</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/blob/main/NOTICE">Podziękowania</a>
+      </nav>
+      <span>GPL-3.0-or-later</span>
+    </div>
+    <p>Scarlett16 powstał na bazie <a href="https://git.larpcity.xyz/larpcity/larp">LarpCity</a> i projektów wymienionych w pliku NOTICE. Nie zawiera plików, kodu ani zasobów gry, a projekt nie jest powiązany z twórcą ani wydawcą gry ani przez nich wspierany.</p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

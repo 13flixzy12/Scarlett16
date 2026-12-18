@@ -10,7 +10,7 @@
   <a href="https://git.larpcity.xyz/larpcity/larp"><img alt="Na bazie LarpCity" src="https://img.shields.io/badge/na%20bazie-LarpCity-C070FF?style=for-the-badge&logo=forgejo&logoColor=white"></a>
 </p>
 
-<p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <b>Polski</b> &nbsp;|&nbsp; <a href="https://github.com/13flixzy12/Scarlett16">GitHub</a> &nbsp;·&nbsp; <a href="https://codeberg.org/13flixzy12/Scarlett16">Codeberg</a></p>
+<p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <b>Polski</b> &nbsp;|&nbsp; <a href="https://github.com/13flixzy12/Scarlett16">GitHub</a> &nbsp;·&nbsp; <a href="https://codeberg.org/13flixzy12/Scarlett16">Codeberg</a> &nbsp;·&nbsp; <a href="https://scarlett16.pages.dev/">Strona</a></p>
 
 **Scarlett16** uruchamia wersję gry z Xbox Series natywnie na Windowsie, z Twojej własnej kopii. Rozwijany pod karty **NVIDIA GTX 16**: programowy ray tracing dla kart
 bez rdzeni RT, światło we wnętrzach bez RT, budżety streamingu pod 6 GB VRAM i kompilacja pipeline'ów, która mieści się

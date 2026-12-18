@@ -4,9 +4,23 @@
   "use strict";
   var REPO = "13flixzy12/Scarlett16";
   var API = "https://api.github.com/repos/" + REPO + "/releases";
+  // The page's language (the site is English, with Polish pages under /pl/).
+  var PL = document.documentElement.lang === "pl";
+  var LOCALE = PL ? "pl-PL" : "en-GB";
+  var TXT = PL
+    ? { github: "z GitHuba", earlier: "z wcześniejszego repozytorium", about: "około", checksum: "suma kontrolna",
+        one: "pobranie", few: "pobrania", many: "pobrań", notes: "Opis wydania" }
+    : { github: "from GitHub", earlier: "from an earlier repository", about: "about", checksum: "checksum",
+        one: "download", few: "downloads", many: "downloads", notes: "Release notes" };
+  function downloads(n) {
+    // Polish: 1 pobranie, 2-4 pobrania (not 12-14), else pobrań
+    if (n === 1) return TXT.one;
+    var t = n % 10, h = n % 100;
+    return t >= 2 && t <= 4 && !(h >= 12 && h <= 14) ? TXT.few : TXT.many;
+  }
 
   function date(iso) {
-    return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+    return new Date(iso).toLocaleDateString(LOCALE, { day: "numeric", month: "short", year: "numeric" });
   }
   function mb(bytes) {
     return (bytes / 1048576).toFixed(bytes < 104857600 ? 1 : 0) + " MB";
@@ -36,7 +50,7 @@
   // maintainer gave (about 30 to 40), added to the total and named in its tooltip.
   var EARLIER = 35;
   function isZip(a) { return a.name.slice(-4) === ".zip"; }
-  function count(n) { return n.toLocaleString("en-GB"); }
+  function count(n) { return n.toLocaleString(LOCALE); }
   if (document.querySelector("[data-downloads]")) {
     fetch(API + "?per_page=100")
       .then(function (r) { return r.ok ? r.json() : null; })
@@ -46,7 +60,7 @@
         releases.forEach(function (rel) { rel.assets.filter(isZip).forEach(function (a) { total += a.download_count; }); });
         document.querySelectorAll("[data-downloads]").forEach(function (e) {
           e.textContent = count(total + EARLIER);
-          e.title = count(total) + " from GitHub + about " + EARLIER + " from an earlier repository";
+          e.title = count(total) + " " + TXT.github + " + " + TXT.about + " " + EARLIER + " " + TXT.earlier;
         });
         document.querySelectorAll("[data-downloads-row]").forEach(function (e) { e.hidden = false; });
       })
@@ -89,12 +103,12 @@
           rel.assets.forEach(function (a) {
             var link = el("a", { href: a.browser_download_url });
             link.appendChild(el("b", {}, a.name));
-            link.appendChild(el("span", {}, a.name.slice(-7) === ".sha256" ? "checksum"
-              : mb(a.size) + " · " + count(a.download_count) + (a.download_count === 1 ? " download" : " downloads")));
+            link.appendChild(el("span", {}, a.name.slice(-7) === ".sha256" ? TXT.checksum
+              : mb(a.size) + " · " + count(a.download_count) + " " + downloads(a.download_count)));
             body.appendChild(link);
           });
           var notes = el("a", { href: rel.html_url });
-          notes.appendChild(el("b", {}, "Release notes"));
+          notes.appendChild(el("b", {}, TXT.notes));
           notes.appendChild(el("span", {}, "GitHub"));
           body.appendChild(notes);
           box.appendChild(body);

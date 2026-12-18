@@ -114,6 +114,18 @@ pre code { background: none; border: 0; padding: 0; white-space: pre; }
   border-bottom: 2px solid transparent;
 }
 .top nav a:hover { color: var(--text); }
+/* The language switch: the other language's code, in a small glass box at the menu's end. */
+.top nav a.lang {
+  font: 12px var(--display);
+  align-self: center;
+  margin-left: 8px;
+  padding: 4px 8px 3px;
+  border: 1px solid rgba(192, 112, 255, 0.45);
+  border-radius: 4px;
+  background: rgba(122, 44, 245, 0.12);
+  color: var(--text);
+}
+.top nav a.lang:hover { border-color: var(--neon); box-shadow: 0 0 10px rgba(255, 90, 120, 0.35); }
 .top nav a[aria-current="page"] { color: var(--neon); text-shadow: 0 0 10px rgba(255, 90, 120, 0.7); border-bottom-color: var(--neon-pink); }
 
 /* Buttons: the main one is a neon tube like the logo's script, the others glass with a chrome edge. */
@@ -351,6 +363,7 @@ table.data td code { white-space: nowrap; }
   .top nav { gap: 0; }
   .top nav a { padding: 8px 5px; font-size: 12px; }
   .top nav a.code { display: none; }
+  .top nav a.lang { margin-left: 4px; padding: 3px 6px 2px; font-size: 11px; }
   .scene { padding: 36px 16px 0; }
   .brand img { height: 34px; }
   .hud-row { font-size: 13px; }

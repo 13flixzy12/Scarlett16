@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ustawienia | Scarlett16</title>
+<meta name="description" content="Menu aplikacji, menu F10, panel F9 i plik options.ini.">
+<link rel="canonical" href="https://scarlett16.pages.dev/pl/wiki/settings">
+<link rel="alternate" hreflang="en" href="https://scarlett16.pages.dev/wiki/settings">
+<link rel="alternate" hreflang="pl" href="https://scarlett16.pages.dev/pl/wiki/settings">
+<link rel="alternate" hreflang="x-default" href="https://scarlett16.pages.dev/wiki/settings">
+<link rel="icon" href="../../assets/brand/mark-a.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="../"><img src="../../assets/brand/logo-a.svg" width="716" height="257" alt="Scarlett16"></a>
+    <nav aria-label="Główne">
+      <a href="./" aria-current="page">Wiki</a>
+      <a href="downloads.html">Pobieranie</a>
+      <a href="errors.html">Błędy</a>
+      <a class="code" href="https://github.com/13flixzy12/Scarlett16">Kod</a>
+      <a class="lang" href="../../wiki/settings.html" hreflang="en" lang="en" title="English">EN</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <div class="crumbs"><a href="./">Wiki</a> / Ustawienia</div>
+    <h1>Ustawienia</h1>
+    <p>Menu aplikacji, menu F10, panel F9 i plik options.ini.</p>
+  </div>
+  <div class="doc">
+    <nav class="side" aria-label="Strony wiki">
+      <a href="index.html">Wiki</a>
+      <a href="downloads.html">Pobieranie</a>
+      <a href="getting-started.html">Pierwsze kroki</a>
+      <a href="settings.html" aria-current="page">Ustawienia</a>
+      <a href="performance.html">Wydajność</a>
+      <a href="errors.html">Błędy i crashe</a>
+      <a href="reporting-bugs.html">Zgłaszanie błędów</a>
+    </nav>
+    <div class="prose">
+      <h2>W aplikacji</h2>
+      <table class="data">
+        <tr><th>Menu</th><th>Co robi</th></tr>
+        <tr><td>Graj</td><td>Uruchamia grę z programowym ray tracingiem.</td></tr>
+        <tr><td>Ustawienia gry</td><td>Profil konsoli, rozdzielczość, skalowanie i jego tryb, generowanie klatek, limit klatek, wyostrzanie, rozmycie ruchu i okno, zanim gra wystartuje.</td></tr>
+        <tr><td>Ustawienia</td><td>Język aplikacji, język gry, budżet streamingu i wątki kompilacji.</td></tr>
+        <tr><td>Aktualizacja</td><td>Instaluje nowsze wydanie; cache, ustawienia i zapisy zostają.</td></tr>
+        <tr><td>Sprawdź pliki gry</td><td>Sprawdza każde archiwum <code>.rpf</code> i bierze próbki z każdego pliku gry, szukając zer, które zostawia przerwane kopiowanie.</td></tr>
+        <tr><td>Narzędzia</td><td>Poprawka heapu shaderów NVIDIA, czyszczenie cache shaderów sterownika, Intel XeSS, folder z logami i <code>options.ini</code>.</td></tr>
+      </table>
+      <h2>W grze</h2>
+      <p><kbd>F10</kbd> otwiera menu ustawień ze wszystkimi ustawieniami obrazu, łącznie z detalami. <kbd>F9</kbd> pokazuje panel wydajności: liczbę klatek, czas klatki, rozdzielczość renderowania i 1% najniższych klatek. Kolejne naciśnięcie pokazuje pełny panel z wykresem klatek, obciążeniem karty i procesora, pamięcią i kompilowanymi pipeline’ami, a następne go chowa.</p>
+      <h2 id="options">options.ini</h2>
+      <p>Plik obok <code>scarlett16.cmd</code>. Menu Ustawienia zapisuje ten sam plik.</p>
+      <table class="data">
+        <tr><th>Klucz</th><th>Wartości</th></tr>
+        <tr><td><code>launcher_language</code></td><td><code>en</code>, <code>pl</code>, <code>auto</code></td></tr>
+        <tr><td><code>game_language</code></td><td><code>en-US</code>, <code>pl-PL</code> i inne albo <code>system</code></td></tr>
+        <tr><td><code>frame_rate</code></td><td><code>20</code>, <code>30</code>, <code>40</code>, <code>60</code> (domyślnie 60)</td></tr>
+        <tr><td><code>console</code></td><td><code>series-s</code> (testowany na kartach 6 GB), <code>series-x</code></td></tr>
+        <tr><td><code>stream_budget</code></td><td><code>auto</code> (1700 MB na kartach do 6 GB), <code>default</code> albo liczba MB</td></tr>
+        <tr><td><code>pipeline_workers</code></td><td><code>auto</code> (8 przy 16 GB RAM, 12 przy większym) albo liczba</td></tr>
+        <tr><td><code>check_updates</code></td><td><code>yes</code> albo <code>no</code></td></tr>
+        <tr><td><code>own_window</code></td><td><code>yes</code>: własne okno terminala aplikacji; <code>no</code>: okno, z którego ją uruchomiono</td></tr>
+        <tr><td><code>LARP_...</code></td><td>Zmienna silnika do testów, jedna w linii, np. <code>LARP_ALIAS_SHARE = 0</code>. Ekran gry i log je wypisują.</td></tr>
+      </table>
+<div class="hud wide callout"><div class="hud-title"><span>ZMIENNE SILNIKA</span><span></span></div><div class="hud-body"><p>Zmienne ustawione w konsoli nie docierają do gry: aplikacja czyści je przed startem. Wpisz je do options.ini, a po teście je usuń.</p></div></div>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <nav aria-label="Stopka">
+        <a href="https://github.com/13flixzy12/Scarlett16">GitHub</a>
+        <a href="https://codeberg.org/13flixzy12/Scarlett16">Lustro na Codebergu</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/issues">Zgłoszenia</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/blob/main/CHANGELOG.md">Lista zmian</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/blob/main/NOTICE">Podziękowania</a>
+      </nav>
+      <span>GPL-3.0-or-later</span>
+    </div>
+    <p>Scarlett16 powstał na bazie <a href="https://git.larpcity.xyz/larpcity/larp">LarpCity</a> i projektów wymienionych w pliku NOTICE. Nie zawiera plików, kodu ani zasobów gry, a projekt nie jest powiązany z twórcą ani wydawcą gry ani przez nich wspierany.</p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

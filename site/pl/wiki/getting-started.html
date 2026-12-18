@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pierwsze kroki | Scarlett16</title>
+<meta name="description" content="Czego potrzebuje Twój komputer i jak zainstalować, zaktualizować i usunąć Scarlett16.">
+<link rel="canonical" href="https://scarlett16.pages.dev/pl/wiki/getting-started">
+<link rel="alternate" hreflang="en" href="https://scarlett16.pages.dev/wiki/getting-started">
+<link rel="alternate" hreflang="pl" href="https://scarlett16.pages.dev/pl/wiki/getting-started">
+<link rel="alternate" hreflang="x-default" href="https://scarlett16.pages.dev/wiki/getting-started">
+<link rel="icon" href="../../assets/brand/mark-a.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="../"><img src="../../assets/brand/logo-a.svg" width="716" height="257" alt="Scarlett16"></a>
+    <nav aria-label="Główne">
+      <a href="./" aria-current="page">Wiki</a>
+      <a href="downloads.html">Pobieranie</a>
+      <a href="errors.html">Błędy</a>
+      <a class="code" href="https://github.com/13flixzy12/Scarlett16">Kod</a>
+      <a class="lang" href="../../wiki/getting-started.html" hreflang="en" lang="en" title="English">EN</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <div class="crumbs"><a href="./">Wiki</a> / Pierwsze kroki</div>
+    <h1>Pierwsze kroki</h1>
+    <p>Czego potrzebuje Twój komputer i jak zainstalować, zaktualizować i usunąć Scarlett16.</p>
+  </div>
+  <div class="doc">
+    <nav class="side" aria-label="Strony wiki">
+      <a href="index.html">Wiki</a>
+      <a href="downloads.html">Pobieranie</a>
+      <a href="getting-started.html" aria-current="page">Pierwsze kroki</a>
+      <a href="settings.html">Ustawienia</a>
+      <a href="performance.html">Wydajność</a>
+      <a href="errors.html">Błędy i crashe</a>
+      <a href="reporting-bugs.html">Zgłaszanie błędów</a>
+    </nav>
+    <div class="prose">
+      <h2>Czego potrzebuje Twój komputer</h2>
+      <table class="data">
+        <tr><th>Część</th><th>Wymagane</th></tr>
+        <tr><td>Karta graficzna</td><td>NVIDIA GTX 16xx albo dowolna RTX. GTX 10xx i starsze nie uruchomią gry (kod 78).</td></tr>
+        <tr><td>Procesor</td><td>x86-64 z AVX2</td></tr>
+        <tr><td>Pamięć</td><td>RAM i plik stronicowania razem 32 GB; lepiej 40 GB (<a href="performance.html#page-file">plik stronicowania</a>)</td></tr>
+        <tr><td>System</td><td>Windows 10 albo 11, 64-bitowy, aktualny sterownik NVIDIA</td></tr>
+        <tr><td>Gra</td><td>Twoja własna kopia, build <code>b99f876b</code> pliku <code>game_scarlett_master.exe</code></td></tr>
+        <tr><td>Dysk</td><td>Około 15 GB wolnego miejsca na dysku ze Scarlett16 na cache</td></tr>
+      </table>
+      <h2>Instalacja</h2>
+      <ol>
+        <li>Pobierz <code>Scarlett16-win64.zip</code> z <a href="downloads.html">Pobierania</a> i sprawdź jego SHA-256.</li>
+        <li>Rozpakuj go do własnego folderu, poza folderem gry, np. <code>C:\Gry\Scarlett16</code>.</li>
+        <li>Uruchom <code>scarlett16.cmd</code>. Pierwszy start otwiera konfigurację:
+          <ol>
+            <li>język aplikacji, English albo Polski,</li>
+            <li>język gry,</li>
+            <li>folder gry, którego archiwa <code>.rpf</code> są od razu sprawdzane,</li>
+            <li>ten komputer: karta, pamięć karty, sterownik, RAM i plik stronicowania oraz poprawka heapu shaderów NVIDIA dla kart 6–10 GB.</li>
+          </ol>
+        </li>
+        <li>Wybierz <b>Graj</b>.</li>
+      </ol>
+<div class="hud wide callout"><div class="hud-title"><span>PIERWSZY START</span><span>raz</span></div><div class="hud-body"><p>Przy pierwszym starcie shadery tłumaczą się, a pipeline’y kompilują pod Twoją kartę, jeden raz. U góry okna gry widać licznik, a sterowanie czeka, aż skończy. Nie zamykaj gry, gdy licznik działa.</p></div></div>
+      <h2>Aktualizacja</h2>
+      <p>Wybierz <b>Aktualizacja</b> w menu. Aplikacja pyta GitHuba o najnowsze wydanie, sprawdza jego SHA-256 i podmienia tylko pliki programu. Cache shaderów, ustawienia, zapisy, logi i folder gry zostają, więc nic nie kompiluje się od nowa. Gdy wyjdzie nowa wersja, przy starcie pojawi się okno z propozycją aktualizacji.</p>
+      <p>Ręcznie: pobierz <code>Scarlett16-update-win64.zip</code>, otwórz w nim folder <code>Scarlett16</code> i skopiuj całą zawartość do swojego folderu Scarlett16, podmieniając pliki.</p>
+      <h2>Przeniesienie albo usunięcie</h2>
+      <p>Wszystko jest w folderze Scarlett16. Zapisy i ustawienia gry są w <code>data\7952987A</code>: zachowaj ten folder, jeśli chcesz je mieć. Cache shaderów sterownika leży poza nim i potrafi mocno urosnąć; czyści go menu <b>Narzędzia</b>.</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <nav aria-label="Stopka">
+        <a href="https://github.com/13flixzy12/Scarlett16">GitHub</a>
+        <a href="https://codeberg.org/13flixzy12/Scarlett16">Lustro na Codebergu</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/issues">Zgłoszenia</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/blob/main/CHANGELOG.md">Lista zmian</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/blob/main/NOTICE">Podziękowania</a>
+      </nav>
+      <span>GPL-3.0-or-later</span>
+    </div>
+    <p>Scarlett16 powstał na bazie <a href="https://git.larpcity.xyz/larpcity/larp">LarpCity</a> i projektów wymienionych w pliku NOTICE. Nie zawiera plików, kodu ani zasobów gry, a projekt nie jest powiązany z twórcą ani wydawcą gry ani przez nich wspierany.</p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -6,6 +6,9 @@
 <title>Performance | Scarlett16</title>
 <meta name="description" content="The first start, the caches, memory, the page file and what to expect on a GTX 16.">
 <link rel="canonical" href="https://scarlett16.pages.dev/wiki/performance">
+<link rel="alternate" hreflang="en" href="https://scarlett16.pages.dev/wiki/performance">
+<link rel="alternate" hreflang="pl" href="https://scarlett16.pages.dev/pl/wiki/performance">
+<link rel="alternate" hreflang="x-default" href="https://scarlett16.pages.dev/wiki/performance">
 <link rel="icon" href="../assets/brand/mark-a.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
 </head>
@@ -19,6 +22,7 @@
       <a href="downloads.html">Downloads</a>
       <a href="errors.html">Errors</a>
       <a class="code" href="https://github.com/13flixzy12/Scarlett16">Code</a>
+      <a class="lang" href="../pl/wiki/performance.html" hreflang="pl" lang="pl" title="Polski">PL</a>
     </nav>
   </div>
 </header>
@@ -40,7 +44,7 @@
     </nav>
     <div class="prose">
       <h2>What to expect</h2>
-      <p>On a GTX 1660 SUPER with a Ryzen 5 3600, FSR quality (1280x720 rendered) and XeSS frame generation 2x, the game renders a median of about 16 frames a second, shown as about 30 with frame generation. The processor and the game, not the card, set that pace: the card works about 8 to 10 ms of each frame.</p>
+      <p>On a GTX 1660 SUPER with a Ryzen 5 3600, FSR quality (1280x720 rendered) and XeSS frame generation 2x, the game renders a median of about 15 frames a second over a long session, shown as about 30 with frame generation. Early in a session the processor and the game, not the card, set that pace: the card works about 7 ms of each frame. In sessions of an hour or more the card's memory can run over its budget and the card slows down; that is being looked into.</p>
       <h2>The first start and the caches</h2>
       <p>The first start translates every shader and compiles the pipelines for your card. Later starts read them from <code>cache\</code>, and an update keeps that folder, so only a release that changes the translator translates again; its notes say so. A new version refreshes the list of pipelines to load early, which takes about a minute, and compiles a few hundred more in the first minutes of play: short stutters then are expected.</p>
       <p>Keep about 15 GB free on the drive with Scarlett16: the caches grow with each new place.</p>
