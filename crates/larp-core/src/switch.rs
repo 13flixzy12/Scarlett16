@@ -30,6 +30,28 @@ fn value_on(name: &str, value: Option<&OsStr>) -> bool {
     }
 }
 
+/// Read the switch `name` that is on unless turned off: on when unset, off
+/// for an off word, on for an on word, and on with a warning for any other
+/// value. For a behaviour that ships on with a switch to leave it off. Each
+/// call reads the variable again, so a caller that needs a fixed answer
+/// caches it.
+pub fn default_on(name: &str) -> bool {
+    value_default_on(name, std::env::var_os(name).as_deref())
+}
+
+/// Read a default-on switch from a value already read, as [`default_on`]
+/// does; `name` is only for the warning.
+fn value_default_on(name: &str, value: Option<&OsStr>) -> bool {
+    match said(value) {
+        Said::Off => false,
+        Said::Unset | Said::On => true,
+        Said::Unknown(value) => {
+            tracing::warn!("{name}: {value:?} is not a switch word, read as on; use 1 or 0");
+            true
+        }
+    }
+}
+
 /// Read the word variable `name` from the environment: the one of `words`
 /// it is set to, `None` when unset or empty, and `None` with a warning for
 /// any other value (the caller decides what `None` means). Each call reads the variable again and warns again, so
@@ -78,7 +100,7 @@ fn said(value: Option<&OsStr>) -> Said<'_> {
 
 #[cfg(test)]
 mod tests {
-    use super::{Said, said, value_on, word_in};
+    use super::{Said, said, value_default_on, value_on, word_in};
     use std::ffi::OsStr;
 
     fn said_str(value: &str) -> Said<'_> {
@@ -127,6 +149,17 @@ mod tests {
         assert!(!on(None), "unset");
         assert!(!on(Some("0")), "\"0\", the documented off");
         assert!(!on(Some("")), "empty");
+        assert!(on(Some("1")), "\"1\"");
+        assert!(on(Some("garbage")), "an unknown word reads as on");
+    }
+
+    #[test]
+    fn default_on_reads_unset_as_on_and_only_off_words_as_off() {
+        let on = |value: Option<&str>| value_default_on("LARP_TEST", value.map(OsStr::new));
+        assert!(on(None), "unset: the default");
+        assert!(!on(Some("0")), "\"0\", the documented off");
+        assert!(!on(Some("off ")), "an off word with cmd's trailing space");
+        assert!(!on(Some("")), "empty is an off word");
         assert!(on(Some("1")), "\"1\"");
         assert!(on(Some("garbage")), "an unknown word reads as on");
     }

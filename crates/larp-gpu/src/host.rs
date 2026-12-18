@@ -1846,6 +1846,8 @@ fn create() -> windows::core::Result<Host> {
             );
         }
         tracing::info!("host device: D3D12 device made");
+        // The runtime's background compile threads go to idle priority (`LARP_D3D_BG_IDLE`).
+        crate::bgidle::start();
         // Before anything else has a static sampler (larpcity/larp #1858 + #3431).
         crate::pipeline::samplers::prime(&device);
         Ok(Host {

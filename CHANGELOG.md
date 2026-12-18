@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- The D3D12 runtime's background compile threads ("D3D Background Thread", where the card driver compiles shaders
+  again for minutes after pipelines were made or loaded) run at idle priority, so on a busy processor they no longer
+  take time from the game's and the frame's threads; on a six-core PC they took up to almost two processors in the
+  first minutes in the world. `LARP_D3D_BG_IDLE=0` leaves them at their priority. Ported from Darner (TrustNo1).
+  `Cache: NONE`.
+
 ## 0.5.0 — 2026-12-18
 
 ### Changed

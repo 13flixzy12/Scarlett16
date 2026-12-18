@@ -128,6 +128,7 @@ const RUNTIME_ONLY: &[&str] = &[
     "LARP_DLSS_KEEP_SR",
     "LARP_MMCSS_RELAY",
     "LARP_ALIAS_TILED",
+    "LARP_D3D_BG_IDLE",
     "LARP_LATEWARP_PATH",
 ];
 /// Nor do those with these prefixes.
