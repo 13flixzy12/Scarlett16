@@ -655,6 +655,12 @@ function Invoke-Game([switch]$Intro) {
     # mirrors follow the frame by themselves (their defaults); the sun's shadow rays march the voxel grid of the
     # scene, so the sun and its haze stop at walls.
     $env:LARP_SOFT_RT_VOXELS = '1'
+    # Reflections: rays that find nothing get the light around (no black or stale tiles on floors, counters and
+    # car paint, no sky indoors).
+    $env:LARP_AMBIENT_SPECULAR = '1'
+    $env:LARP_AMBIENT_SPECULAR_FILL = '1'
+    # No green or rainbow outline on plants near water (stale probe colours scrubbed).
+    $env:LARP_AMBIENT_CHROMA_SCRUB = '1'
     # Detail distance that follows the frame rate (15-19 fps target, between 0.6 and 0.8)
     $env:LARP_DYN_LOD = '15,19,0.6,0.8'
     # Streaming: crowds keep the game's own budget; kept texture levels 64 MB

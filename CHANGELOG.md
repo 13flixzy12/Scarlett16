@@ -19,11 +19,13 @@
   room's light; and a voxel grid of the scene, made on the CPU from the structures the game describes (one
   below-normal thread, a grid every 500 ms), stops the sun and its haze at walls and gives the shade of streets
   the sky's light. It replaces the RDNA 1 ambient stand-in (`LARP_RDNA1_AMBIENT*`); the app turns on
-  `LARP_SOFT_RT_VOXELS`, the rest keeps its defaults (`LARP_AMBIENT` 0.8, `LARP_AMBIENT_SKY` 0.8). Ported from
+  `LARP_SOFT_RT_VOXELS`, the reflection stand-in with its fill (`LARP_AMBIENT_SPECULAR`,
+  `LARP_AMBIENT_SPECULAR_FILL`: rays that find nothing reflect the light around) and the scrub of stale probe
+  colours on plants near water (`LARP_AMBIENT_CHROMA_SCRUB`); the rest keeps its defaults (`LARP_AMBIENT` 0.8,
+  `LARP_AMBIENT_SKY` 0.8). Ported from
   Darner (TrustNo1), with the fixes since for dark streets, glowing characters and CPUs of up to 12 threads,
-  and two later Darner fixes for red, green and yellow specks on floors, counters and car paint: the reflections'
-  miss image is cleared where its program is left out (`LARP_RAYMISS_CLEAR=0` turns it off), and the alias pool
-  is not shared under `LARP_SOFT_RT` (`LARP_ALIAS_SHARE=1` asks for it).
+  and a later Darner fix for red, green and yellow specks on floors, counters and car paint: the reflections'
+  miss image is cleared where its program is left out (`LARP_RAYMISS_CLEAR=0` turns it off).
   `Cache: FULL`: the shader translator changed, so the first start translates every shader again.
 - The terminal app is scarlet and violet (its gradients, logo and Windows Terminal profile) with a more technical
   frame: corner brackets on the cards, a ruler under the logo and a readout line. `Cache: NONE`.
