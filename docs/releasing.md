@@ -61,7 +61,9 @@ The notes are for players, not a copy of the changelog, whose entries are for co
 7. **Install**: a new install step by step, and updating by hand with the update zip.
 8. **Tested on**: the test PC, and for each change how it was checked; what was not checked yet, including whether
    the package itself was started.
-9. **PL**: the same in Polish, shorter.
+9. **PL**: the notes in Polish, written as a Polish speaker would say them, never word for word. The summary and
+   **Co nowego** are complete: every change of What's new with its bold lead and the same detail (what was wrong, what
+   it does now). Performance, install and tests may be shorter, with the same figures.
 10. **SHA-256** of both zips.
 
 The notes of 0.3.0-test.4 on GitHub follow this order.
