@@ -141,7 +141,7 @@ you have none). To update by hand, each release also has a small `Scarlett16-upd
 without the runtimes you already have; copy its `Scarlett16` folder's contents over yours. Coming from 0.1.0, which has
 no Update item, do that once.
 
-<p align="center"><img src="docs/assets/versioning.svg" alt="Version numbers: 0.X.0 for something new (and whenever the shaders compile again), 0.X.Y for fixes only, 0.X.Y-test.N for a test release that Update never offers; a test release is played and measured before the release; your version is in the menu, the F9 panel and the log" width="100%"></p>
+<p align="center"><img src="docs/assets/versioning.svg" alt="Version numbers: 0.X.0 for something new (and whenever the shaders compile again), 0.X.Y for fixes and improvements, 0.X.Y-test.N for a test release that Update never offers; a test release is played and measured before the release; your version is in the menu, the F9 panel and the log" width="100%"></p>
 
 **Test releases.** A version like `0.3.0-test.1` is a test release: marked *Pre-release* on the Releases page and
 never offered by Update. Download it by hand to try what comes next; when `0.3.0` is out, Update offers it. The

@@ -120,16 +120,17 @@ if (-not $resume -or $test) {
     if (-not $m.Success) { throw "CHANGELOG.md has no section for $Version." }
     $section = $m.Groups[1].Value.Trim()
 }
-# The number follows what changed: anything but fixes, and any FULL cache change, takes a new 0.X.
+# The number follows what changed: anything but changes and fixes (a new feature or setting), and any FULL cache
+# change, takes a new 0.X; changes and fixes alone may stay in the 0.X (docs\releasing.md).
 $kinds = @([regex]::Matches($section, '(?m)^### (\w+)') | ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique)
-$needsMinor = ($kinds | Where-Object { $_ -ne 'Fixed' }) -or ($section -match 'Cache: FULL')
+$needsMinor = ($kinds | Where-Object { $_ -notin 'Fixed', 'Changed' }) -or ($section -match 'Cache: FULL')
 if ($last -and -not $resume) {
     $sameMinor = $key.Core.Major -eq $last.Core.Major -and $key.Core.Minor -eq $last.Core.Minor
     if ($needsMinor -and $sameMinor) {
         $why = if ($section -match 'Cache: FULL') { 'a Cache: FULL change' } else { "sections $($kinds -join ', ')" }
         throw "The changes since $($last.Text) have ${why}: the number is $($key.Core.Major).$($key.Core.Minor + 1).0, not $($key.Core) (docs\releasing.md)."
     }
-    if (-not $needsMinor -and -not $sameMinor) { Write-Warning "Only fixes since $($last.Text): $($last.Core.Major).$($last.Core.Minor).$($last.Core.Build + 1) would do." }
+    if (-not $needsMinor -and -not $sameMinor) { Write-Warning "Only changes and fixes since $($last.Text): $($last.Core.Major).$($last.Core.Minor).$($last.Core.Build + 1) would do." }
 }
 if (-not $test -and -not $Unmeasured) {
     $readme = [IO.File]::ReadAllText((Join-Path $repo 'README.md'))

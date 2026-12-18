@@ -11,9 +11,9 @@ Scarlett16 is before 1.0, so the first number stays 0.
 
 | Number | When | Example |
 |---|---|---|
-| `0.X.0` | Anything new or different: a feature, a changed default or behaviour, a new `options.ini` key or F10 setting, a change to what the package holds, and every `Cache: FULL` change | 0.2.2 → 0.3.0 |
-| `0.X.Y` | Fixes only: the changelog has only `### Fixed`, and no `Cache: FULL` | 0.3.0 → 0.3.1 |
-| `0.X.Y-test.N` | A test release of what will become `0.X.Y` | 0.3.0-test.1, 0.3.0-test.2 |
+| `0.X.0` | Something new: a feature, a new `options.ini` key or F10 setting, a change to what the package holds, and every `Cache: FULL` change; the changelog has a section other than `### Changed` and `### Fixed` (such as `### Added`). Any release may take a new `0.X` when the change is larger | 0.2.2 → 0.3.0 |
+| `0.X.Y` | Fixes and improvements: a fix, more speed, a changed default or behaviour, with no new setting; the changelog has only `### Changed` and `### Fixed`, and no `Cache: FULL` | 0.3.0 → 0.3.1 |
+| `0.X.Y-test.N` | A test release of what will become `0.X.Y`. Each round of changes under test takes the next number (0.6.0-test.1, then 0.6.1-test.1); `N` counts the builds of one round | 0.3.0-test.1, 0.3.1-test.1 |
 
 A `Cache: FULL` change always takes a new `0.X`, so a player knows from the number that the first start after
 updating compiles the shaders again.

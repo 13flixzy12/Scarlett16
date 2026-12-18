@@ -140,7 +140,7 @@ tylko wtedy, gdy ich nie masz). Do ręcznej aktualizacji każde wydanie ma też 
 program, bez bibliotek, które już masz; skopiuj zawartość jego folderu `Scarlett16` na swój. Z wersji 0.1.0, która nie
 ma Aktualizacji, zrób tak jeden raz.
 
-<p align="center"><img src="docs/assets/versioning-pl.svg" alt="Numery wersji: 0.X.0 to coś nowego (i każda kompilacja shaderów od nowa), 0.X.Y same poprawki, 0.X.Y-test.N wydanie testowe, którego Aktualizacja nie proponuje; wydanie testowe jest przetestowane i zmierzone przed wydaniem; wersja jest w menu, w panelu F9 i w logu" width="100%"></p>
+<p align="center"><img src="docs/assets/versioning-pl.svg" alt="Numery wersji: 0.X.0 to coś nowego (i każda kompilacja shaderów od nowa), 0.X.Y poprawki i ulepszenia, 0.X.Y-test.N wydanie testowe, którego Aktualizacja nie proponuje; wydanie testowe jest przetestowane i zmierzone przed wydaniem; wersja jest w menu, w panelu F9 i w logu" width="100%"></p>
 
 **Wydania testowe.** Wersja taka jak `0.3.0-test.1` to wydanie testowe: na stronie Releases ma znacznik
 *Pre-release* i Aktualizacja nigdy go nie proponuje. Pobierz je ręcznie, żeby wypróbować to, co nadchodzi; gdy
