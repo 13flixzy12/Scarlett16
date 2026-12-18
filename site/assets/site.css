@@ -179,6 +179,9 @@ pre code { background: none; border: 0; padding: 0; white-space: pre; }
 .tagline-sub { color: var(--dim); margin: 0 auto 30px; max-width: 640px; text-wrap: balance; }
 .scene .btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
 .scene .hud { margin: 60px auto 0; }
+/* Every release's downloads, under the latest release's panel: they are not that release's alone. */
+.dl-count { margin: 14px auto 0; font-size: 14px; color: var(--dim); }
+.dl-count b { font: 15px var(--display); color: var(--text); text-shadow: 0 0 10px rgba(255, 90, 120, 0.5); }
 
 /* The HUD panel as glass: a tinted gradient title row, a glowing neon bar down the left, a chrome top edge. */
 .hud {
