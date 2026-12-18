@@ -1,0 +1,29 @@
+name: Idea or improvement
+description: Something Scarlett16 could do, or do better.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in English or Polish. Search the issues first: the idea may be there already.
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: What it should do, and how it would help you play.
+    validations:
+      required: true
+
+  - type: input
+    id: card
+    attributes:
+      label: Your graphics card
+      description: Helps to judge what a change does on the cards it is for.
+      placeholder: GTX 1660 SUPER 6 GB
+
+  - type: textarea
+    id: links
+    attributes:
+      label: Links
+      description: Another project, mod or LarpCity change that already does it, if you know one.

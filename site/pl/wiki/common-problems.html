@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typowe problemy | Scarlett16</title>
+<meta name="description" content="Sterowanie, które nie reaguje, szary ekran, ponowna kompilacja pipeline’ów, antywirus i inne.">
+<link rel="canonical" href="https://scarlett16.pages.dev/pl/wiki/common-problems">
+<link rel="alternate" hreflang="en" href="https://scarlett16.pages.dev/wiki/common-problems">
+<link rel="alternate" hreflang="pl" href="https://scarlett16.pages.dev/pl/wiki/common-problems">
+<link rel="alternate" hreflang="x-default" href="https://scarlett16.pages.dev/wiki/common-problems">
+<link rel="icon" href="../../assets/brand/mark-a.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="../"><img src="../../assets/brand/logo-a.svg" width="716" height="257" alt="Scarlett16"></a>
+    <nav aria-label="Główne">
+      <a href="./" aria-current="page">Wiki</a>
+      <a href="downloads.html">Pobieranie</a>
+      <a href="errors.html">Błędy</a>
+      <a class="code" href="https://github.com/13flixzy12/Scarlett16">Kod</a>
+      <a class="lang" href="../../wiki/common-problems.html" hreflang="en" lang="en" title="English">EN</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <div class="crumbs"><a href="./">Wiki</a> / Typowe problemy</div>
+    <h1>Typowe problemy</h1>
+    <p>Sterowanie, które nie reaguje, szary ekran, ponowna kompilacja pipeline’ów, antywirus i inne.</p>
+  </div>
+  <div class="doc">
+    <nav class="side" aria-label="Strony wiki">
+      <a href="index.html">Wiki</a>
+      <a href="downloads.html">Pobieranie</a>
+      <a href="getting-started.html">Pierwsze kroki</a>
+      <a href="settings.html">Ustawienia</a>
+      <a href="performance.html">Wydajność</a>
+      <a href="errors.html">Błędy i crashe</a>
+      <a href="common-problems.html" aria-current="page">Typowe problemy</a>
+      <a href="reporting-bugs.html">Zgłaszanie błędów</a>
+    </nav>
+    <div class="prose">
+      <h2 id="input">Sterowanie nie reaguje po starcie</h2>
+      <p>Sterowanie czeka, aż skompilują się pipeline’y z kolejki na starcie: u góry okna gry widać licznik. Poczekaj, aż skończy.</p>
+      <p>Jeśli pad dalej nie reaguje, zamknij <b>Steam</b> (Steam Input przejmuje pady) i <b>DS4Windows</b>. Nie są potrzebne: DualShock 4 i DualSense działają same, przez USB albo Bluetooth, razem z adaptacyjnymi spustami, podświetleniem i wibracjami DualSense.</p>
+      <h2 id="grey">Szary ekran po liczniku</h2>
+      <p>To nie zawieszenie: gra czeka na pierwszym ekranie na naciśnięcie Start. Naciśnij <kbd>Enter</kbd> albo <b>Start</b> lub <b>A</b> na padzie, a pojawi się menu. Jeśli ekran zostaje szary albo czarny przez kilka minut, z dźwiękiem, ale bez obrazu, <a href="reporting-bugs.html">zgłoś to</a> z logiem, zamiast kasować cache.</p>
+      <h2 id="first-person">Gra utknęła w widoku z pierwszej osoby</h2>
+      <p>To ustawienie, a nie zapis: naciśnij <kbd>F7</kbd> albo użyj opcji kamery w menu gry, żeby wrócić. Zwykle winne jest przypadkowe <kbd>F7</kbd>.</p>
+      <h2 id="recompile">Pipeline’y kompilują się przy każdym starcie</h2>
+      <p>Opis każdego wydania mówi, czy jego pierwszy start tłumaczy shadery od nowa. Jeśli ta sama wersja kompiluje za każdym razem:</p>
+      <ul>
+        <li>uruchamiasz ją z innego folderu niż wcześniej: cache leży w folderze Scarlett16, więc nie przełączaj się między dwiema kopiami;</li>
+        <li>coś kasuje <code>cache\</code>, np. czyszczenie antywirusa albo rozpakowanie aktualizacji z opcją „usuń dodatkowe pliki”;</li>
+        <li>przenosząc Scarlett16, zabierz ze sobą <code>cache\</code>, <code>data\</code>, <code>game-dir.txt</code> i <code>options.ini</code>.</li>
+      </ul>
+      <p>Kilkaset pipeline’ów kompilowanych w pierwszych minutach po aktualizacji, z krótkimi przycięciami, to normalne: zobacz <a href="performance.html">Wydajność</a>.</p>
+      <h2 id="antivirus">Antywirus zgłasza larp.exe</h2>
+      <p>To fałszywy alarm: <code>larp.exe</code> to niepodpisany program, który wczytuje plik wykonywalny gry z Xboxa i łata go w pamięci, a to wygląda podejrzanie dla ogólnych reguł. Całe jego źródło jest <a href="https://github.com/13flixzy12/Scarlett16">publiczne na licencji GPL-3.0</a>. Pobieraj Scarlett16 tylko z jego wydań i sprawdzaj SHA-256 (<a href="downloads.html">Pobieranie</a>); nigdy nie wyłączaj antywirusa dla pliku, który ktoś Ci przysłał.</p>
+      <h2 id="fringes">Zielone albo czerwone obwódki przy wodzie albo kolorowe bloki</h2>
+      <p>Na kartach poniżej 10 GB silnik pozwala buforom gry dzielić pamięć, co oszczędza około 1 GB. Jeśli pojawiają się kolorowe obwódki przy wodzie i krawędziach obiektów albo kolorowe bloki, dopisz na próbę <code>LARP_ALIAS_SHARE = 0</code> do <code>options.ini</code> (zobacz <a href="settings.html#options">options.ini</a>). Kosztuje to tę pamięć, więc na karcie 6 GB usuń tę linię, jeśli grze zacznie jej brakować.</p>
+      <h2 id="slower">Wolniej po godzinie lub dłużej</h2>
+      <p>W długich sesjach pamięć karty potrafi przekroczyć budżet i liczba klatek spada; w dwugodzinnym teście druga godzina była wolniejsza. To znany problem i jest sprawdzany. Programy, które w tym czasie używają karty, przyspieszają ten moment.</p>
+      <h2 id="memory">Gra zużywa dużo pamięci</h2>
+      <p>Windows wlicza do pamięci zadeklarowanej przez grę nie tylko RAM, ale też używaną przez nią pamięć karty, więc wychodzi mniej więcej RAM plus zajęta pamięć karty. Tak Windows liczy pamięć wideo; to nie wyciek. Daj miejsce plikowi stronicowania: zobacz <a href="performance.html#page-file">plik stronicowania</a>.</p>
+      <h2 id="blocky">Kanciaste cienie albo powierzchnie na starcie</h2>
+      <p>Jeśli bloki pojawiają się tylko wtedy, gdy pipeline’y jeszcze się kompilują, i znikają po minucie, to rozgrzewka, a nie ustawienie. Jeśli zostają, <a href="reporting-bugs.html">zgłoś to</a> z logiem i zrzutem ekranu.</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <nav aria-label="Stopka">
+        <a href="https://github.com/13flixzy12/Scarlett16">GitHub</a>
+        <a href="https://codeberg.org/13flixzy12/Scarlett16">Lustro na Codebergu</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/issues">Zgłoszenia</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/blob/main/CHANGELOG.md">Lista zmian</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/blob/main/NOTICE">Podziękowania</a>
+      </nav>
+      <span>GPL-3.0-or-later</span>
+    </div>
+    <p>Scarlett16 powstał na bazie <a href="https://git.larpcity.xyz/larpcity/larp">LarpCity</a> i projektów wymienionych w pliku NOTICE. Nie zawiera plików, kodu ani zasobów gry, a projekt nie jest powiązany z twórcą ani wydawcą gry ani przez nich wspierany.</p>
+  </div>
+</footer>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

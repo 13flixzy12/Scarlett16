@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Errors and crashes
+    url: https://scarlett16.pages.dev/wiki/errors
+    about: Look up the code the game closed with, or a crash offset, and its fix.
+  - name: Common problems
+    url: https://scarlett16.pages.dev/wiki/common-problems
+    about: Controls that don't respond, a grey screen, pipelines compiling again, the antivirus and more.
+  - name: A security problem
+    url: https://github.com/13flixzy12/Scarlett16/blob/main/SECURITY.md
+    about: Report it privately as SECURITY.md says, not in a public issue.

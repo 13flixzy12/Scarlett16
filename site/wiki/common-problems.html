@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Common problems | Scarlett16</title>
+<meta name="description" content="Controls that don&#x27;t respond, a grey screen, pipelines compiling again, the antivirus and more.">
+<link rel="canonical" href="https://scarlett16.pages.dev/wiki/common-problems">
+<link rel="alternate" hreflang="en" href="https://scarlett16.pages.dev/wiki/common-problems">
+<link rel="alternate" hreflang="pl" href="https://scarlett16.pages.dev/pl/wiki/common-problems">
+<link rel="alternate" hreflang="x-default" href="https://scarlett16.pages.dev/wiki/common-problems">
+<link rel="icon" href="../assets/brand/mark-a.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="../"><img src="../assets/brand/logo-a.svg" width="716" height="257" alt="Scarlett16"></a>
+    <nav aria-label="Main">
+      <a href="./" aria-current="page">Wiki</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="errors.html">Errors</a>
+      <a class="code" href="https://github.com/13flixzy12/Scarlett16">Code</a>
+      <a class="lang" href="../pl/wiki/common-problems.html" hreflang="pl" lang="pl" title="Polski">PL</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <div class="crumbs"><a href="./">Wiki</a> / Common problems</div>
+    <h1>Common problems</h1>
+    <p>Controls that don't respond, a grey screen, pipelines compiling again, the antivirus and more.</p>
+  </div>
+  <div class="doc">
+    <nav class="side" aria-label="Wiki pages">
+      <a href="index.html">Wiki</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="settings.html">Settings</a>
+      <a href="performance.html">Performance</a>
+      <a href="errors.html">Errors and crashes</a>
+      <a href="common-problems.html" aria-current="page">Common problems</a>
+      <a href="reporting-bugs.html">Reporting bugs</a>
+    </nav>
+    <div class="prose">
+      <h2 id="input">Controls don't respond after the start</h2>
+      <p>Input waits until the pipelines queued at the start are compiled: a counter shows at the top of the game window. Wait for it to finish.</p>
+      <p>If a pad still doesn't respond, close <b>Steam</b> (Steam Input takes pads over) and <b>DS4Windows</b>. They are not needed: the DualShock 4 and the DualSense work on their own, over USB or Bluetooth, with the DualSense's adaptive triggers, light bar and rumble.</p>
+      <h2 id="grey">A grey screen after the counter</h2>
+      <p>Not a hang: the game waits on its first screen for a Start press. Press <kbd>Enter</kbd>, or <b>Start</b> or <b>A</b> on a pad, and the menu appears. If the screen stays grey or black for minutes with sound but no picture, <a href="reporting-bugs.html">report it</a> with the log instead of deleting the cache.</p>
+      <h2 id="first-person">Stuck in first-person view</h2>
+      <p>It's a setting, not your save: press <kbd>F7</kbd>, or use the camera option in the game's menu, to switch back. An accidental <kbd>F7</kbd> is the usual cause.</p>
+      <h2 id="recompile">Pipelines compile again at every start</h2>
+      <p>Each release's notes say whether its first start translates the shaders again. If the same version compiles again every time:</p>
+      <ul>
+        <li>you start it from another folder than before: the cache lives in the Scarlett16 folder, so don't switch between two copies;</li>
+        <li>something deletes <code>cache\</code>, such as an antivirus clean-up or extracting an update with "delete extra files";</li>
+        <li>when you move Scarlett16, take <code>cache\</code>, <code>data\</code>, <code>game-dir.txt</code> and <code>options.ini</code> with it.</li>
+      </ul>
+      <p>A few hundred pipelines compiled in the first minutes after an update, with short stutters, are expected: see <a href="performance.html">Performance</a>.</p>
+      <h2 id="antivirus">The antivirus flags larp.exe</h2>
+      <p>A false positive: <code>larp.exe</code> is an unsigned program that loads the game's Xbox executable and patches it in memory, which looks suspicious to generic checks. Its whole source is <a href="https://github.com/13flixzy12/Scarlett16">public under GPL-3.0</a>. Download Scarlett16 only from its releases and check the SHA-256 (<a href="downloads.html">Downloads</a>); never turn the antivirus off for a file someone sent you.</p>
+      <h2 id="fringes">Green or red fringes along water, or coloured blocks</h2>
+      <p>On cards with less than 10 GB the engine lets the game's render targets share memory, which saves about 1 GB. If coloured fringes along water and object edges or coloured blocks appear, add <code>LARP_ALIAS_SHARE = 0</code> to <code>options.ini</code> for a test (see <a href="settings.html#options">options.ini</a>). It costs that memory back, so on a 6 GB card take it out again if the game runs short.</p>
+      <h2 id="slower">Slower after an hour or more</h2>
+      <p>In long sessions the card's memory can run over its budget, and the frame rate then drops; in a two-hour test the second hour was slower. This is known and being looked into. Programs that use the card at the same time make it come sooner.</p>
+      <h2 id="memory">The game uses a lot of memory</h2>
+      <p>Windows counts the card's memory the game uses in its commit as well as its RAM, so the game's commit is about RAM plus video memory in use. That is how Windows counts video memory, not a leak. Give the page file room: see <a href="performance.html#page-file">page file</a>.</p>
+      <h2 id="blocky">Blocky shadows or surfaces at the start</h2>
+      <p>If blocks appear only while the pipelines are still compiling and clear after a minute, that is the warm-up, not a setting. If they stay, <a href="reporting-bugs.html">report it</a> with the log and a screenshot.</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <nav aria-label="Footer">
+        <a href="https://github.com/13flixzy12/Scarlett16">GitHub</a>
+        <a href="https://codeberg.org/13flixzy12/Scarlett16">Codeberg mirror</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/issues">Issues</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/blob/main/NOTICE">Credits</a>
+      </nav>
+      <span>GPL-3.0-or-later</span>
+    </div>
+    <p>Scarlett16 is based on <a href="https://git.larpcity.xyz/larpcity/larp">LarpCity</a> and the projects credited in NOTICE. No game files, code or assets are included, and the project is not affiliated with or endorsed by the game's developer or publisher.</p>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

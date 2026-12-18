@@ -1,0 +1,145 @@
+name: Bug or crash
+description: The game crashed or closed with an error, something looks wrong, or it runs badly.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before you report, update to the newest release and look the problem up on the site's
+        [Errors and crashes](https://scarlett16.pages.dev/wiki/errors) and
+        [Common problems](https://scarlett16.pages.dev/wiki/common-problems) pages.
+
+        Write in English or Polish. Attach the logs of the run that failed, and never attach game files or saves.
+
+  - type: input
+    id: version
+    attributes:
+      label: Scarlett16 version
+      description: The F9 panel's title, the Update row in the app's menu, or the first line of the log shows it.
+      placeholder: "0.5.0"
+    validations:
+      required: true
+
+  - type: input
+    id: gpu
+    attributes:
+      label: Graphics card and its memory
+      placeholder: GTX 1660 SUPER 6 GB
+    validations:
+      required: true
+
+  - type: input
+    id: driver
+    attributes:
+      label: Graphics driver version
+      placeholder: "610.88"
+    validations:
+      required: true
+
+  - type: input
+    id: cpu-ram
+    attributes:
+      label: Processor, RAM and page file
+      description: The app's setup shows RAM and the page file together.
+      placeholder: Ryzen 5 3600, 16 GB RAM, 40 GB with the page file
+    validations:
+      required: true
+
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 24H2
+    validations:
+      required: true
+
+  - type: dropdown
+    id: console
+    attributes:
+      label: Console profile
+      options:
+        - Series S
+        - Series X
+    validations:
+      required: true
+
+  - type: input
+    id: settings
+    attributes:
+      label: Resolution, upscaler and frame generation
+      description: As set in the app's Game settings.
+      placeholder: 1920x1080, FSR quality, XeSS frame generation 2x
+    validations:
+      required: true
+
+  - type: input
+    id: options
+    attributes:
+      label: Changed options.ini values and LARP_ lines
+      description: Anything you changed from the defaults, such as stream_budget or an engine variable. Leave empty if nothing.
+      placeholder: stream_budget = 2000, LARP_ALIAS_SHARE = 0
+
+  - type: dropdown
+    id: when
+    attributes:
+      label: When does it happen?
+      options:
+        - In the Scarlett16 app, before the game starts
+        - While the pipelines compile at the first start
+        - Starting the game or on a loading screen
+        - On the title screen or in the game's menu
+        - Playing
+        - In a cutscene
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: exit
+    attributes:
+      label: Exit code and crash offset
+      description: The app shows both after the game closes. Leave empty if the game did not close.
+      placeholder: -2147483645 (0x80000003), +0x2279daa
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you expected, what happened instead, and any message word for word. A screenshot or a short video helps with a picture problem.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen again
+      placeholder: |
+        1. Load a save
+        2. Drive to the docks at night
+        3. It closes after about 10 minutes
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: |
+        **Drag the files into this box** and wait for the upload to finish (zip them if GitHub refuses one):
+        - the newest file in `logs\old\`, the log of the run that failed (**Tools**, **Open the logs folder**),
+        - `data\7952987A\crashes.log` if the game crashed.
+      placeholder: Drop the log files here
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before sending
+      options:
+        - label: I use the newest release, or I say above which version and why.
+          required: true
+        - label: I searched the open and closed issues for the same problem.
+          required: true
+        - label: I attached no game files, saves or keys.
+          required: true
