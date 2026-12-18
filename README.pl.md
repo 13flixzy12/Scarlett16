@@ -98,10 +98,12 @@ na sekundę, bez generowania klatek (ono podwaja to, co widać), ze średnich 5-
 
 | Wersja | Mediana | Najwolniejsze 10% | Najniżej | Granie | Co zmieniło się w wydajności |
 |---|---|---|---|---|---|
-| 0.2.1 | 18,4 FPS | 15,2 FPS | 11,8 FPS | 75 min w mieście, w dzień i w nocy | działają cienie od lamp (5 programów więcej) |
+| 0.4.0 | 15,6 FPS | 13,7 FPS | 9,8 FPS | 3,5 min w świecie gry, pierwszy start wersji | nowe światło bez ray tracingu (liczone z klatki, siatka wokseli na jednym wątku CPU) |
+| 0.2.1 | 18,4 FPS | 15,2 FPS | 11,8 FPS | 75 min w mieście, w dzień i w nocy; FSR „performance” (renderowanie 960×544) | działają cienie od lamp (5 programów więcej) |
 
-Ustawienia: profil Series S, wyjście 1920×1080, AMD FSR „performance” (renderowanie 960×544), generowanie klatek
-XeSS 2x, limit 60 klatek, niskie ustawienia jakości, programowy ray tracing.
+Ustawienia: profil Series S, wyjście 1920×1080, AMD FSR „quality” (renderowanie 1280×720), generowanie klatek
+XeSS 2x, limit 60 klatek, niskie ustawienia jakości, programowy ray tracing. Od 0.4.0 mierzę na FSR „quality”;
+0.2.1 było mierzone na FSR „performance”, więc jego wiersza nie da się porównać z kolejnymi.
 
 Wcześniejszych wersji nie mierzyłem w ten sposób: ich sesje były w innych miejscach, więc ich liczb nie da się
 porównać.

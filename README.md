@@ -99,10 +99,12 @@ in menus or loading screens.
 
 | Version | Median | Slowest tenth | Lowest | Play | What changed for speed |
 |---|---|---|---|---|---|
-| 0.2.1 | 18.4 fps | 15.2 fps | 11.8 fps | 75 min in the city, day and night | the lamps' shadow traces run (5 more programs) |
+| 0.4.0 | 15.6 fps | 13.7 fps | 9.8 fps | 3.5 min in the world, the first start of the build | the light without ray tracing is new (estimated from the frame, a voxel grid on one CPU thread) |
+| 0.2.1 | 18.4 fps | 15.2 fps | 11.8 fps | 75 min in the city, day and night; FSR performance (960×544 rendered) | the lamps' shadow traces run (5 more programs) |
 
-Settings: Series S profile, 1920×1080 output, AMD FSR performance (960×544 rendered), XeSS frame generation 2x,
-frame rate cap 60, low quality settings, software ray tracing.
+Settings: Series S profile, 1920×1080 output, AMD FSR quality (1280×720 rendered), XeSS frame generation 2x,
+frame rate cap 60, low quality settings, software ray tracing. Measurements use FSR quality from 0.4.0 on;
+0.2.1 was measured with FSR performance, so its row does not compare with the rows after it.
 
 Earlier versions were not measured this way: their sessions were in different places, so their numbers do not
 compare.
