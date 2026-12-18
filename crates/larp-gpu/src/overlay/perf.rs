@@ -783,10 +783,10 @@ mod sampler {
                 head.push(span(3, "fps", Tone::Dim));
             }
             let mut title = vec![span(0, "\u{25c6}", Tone::Rgb([0xff, 0x42, 0xa0])), span(2, "SCARLETT16", Tone::Brand)];
-            // The version between the name and the key (columns 12-26); a
-            // longer one is cut, never drawn over "F9".
+            // The version between the name and the key (columns 13-26), a
+            // column after the name; a longer one is cut, never drawn over "F9".
             if let Some(version) = super::VERSION.get() {
-                title.push(span(12, version.chars().take(15).collect::<String>(), Tone::Dim));
+                title.push(span(13, version.chars().take(14).collect::<String>(), Tone::Dim));
             }
             title.push(right("F9", Tone::Dim));
             let mut rows = vec![

@@ -3,6 +3,11 @@
 ## Unreleased
 
 ### Changed
+- The F9 panel and the pipelines' progress have a look of their own, in the terminal app's colours: no line around,
+  a bar in the violet-to-scarlet gradient down the left edge, a title row filled with that gradient and its text
+  dark, the large frame rate in a smooth gradient, labels dimmed and values light, on deep plum. The progress panel's
+  share and count moved into its title row. What both show is unchanged; the settings menu (F10) keeps its look,
+  and `LARP_OVERLAY_THEME` still themes all three. The version on F9 no longer runs into the name. `Cache: NONE`.
 - The pipelines' progress panel shows how many are still waiting (`1234 left`) instead of a time left. The time was
   guessed from the pace of the last 15 seconds, which swings with what is being made, so it was often far off.
   `Cache: NONE`.

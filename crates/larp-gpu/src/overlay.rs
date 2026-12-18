@@ -214,17 +214,22 @@ struct Look {
     row: u32,
     /// A line around the panel.
     border: bool,
+    /// The in-game look of the corner and top panels ([`OverlayPalette::HUD`]): no line
+    /// around, a bar in the gradient down the left edge, and a title row filled with the
+    /// gradient, its text dark.
+    hud: bool,
 }
 
 impl Look {
     /// The settings menu's, at a whole scale.
     fn menu(scale: u32) -> Look {
-        Look { scale: scale as f32, margin: MARGIN, row: ROW_H, border: true }
+        Look { scale: scale as f32, margin: MARGIN, row: ROW_H, border: true, hud: false }
     }
 
-    /// The corner and top banner panels: closer set, with a crisp launcher card border.
+    /// The corner and top banner panels (F9 and the pipelines' progress): closer set, in
+    /// the in-game look ([`Look::hud`]).
     fn corner(scale: f32) -> Look {
-        Look { scale, margin: 12, row: 22, border: true }
+        Look { scale, margin: 12, row: 22, border: false, hud: true }
     }
 
     /// A length before scaling, in the picture's pixels.
@@ -292,6 +297,29 @@ impl OverlayPalette {
         danger: [0xff, 0x4e, 0x70],
         sweep: Some([[0x2f, 0x7d, 0xff], [0x84, 0x54, 0xff], [0xff, 0x42, 0xa0], [0xff, 0x9c, 0x3e]]),
     };
+
+    /// The in-game panels' (F9, the pipelines' progress) when no theme is picked: the
+    /// terminal app's colours (`distro/Scarlett16/bin/ui.ps1`), deep plum with violet,
+    /// purple, crimson and scarlet. The settings menu keeps [`Self::SCARLETT16`].
+    const HUD: Self = Self {
+        bg: [0x12, 0x04, 0x0c],
+        bg_elevated: [0x1e, 0x07, 0x18],
+        surface: [0x2a, 0x0a, 0x22],
+        surface_hover: [0x3a, 0x0f, 0x3e],
+        border: [0x3a, 0x0f, 0x3e],
+        border_strong: [0x5a, 0x34, 0x56],
+        fg: [0xff, 0xff, 0xff],
+        fg_muted: [0xb0, 0x8a, 0xa8],
+        fg_subtle: [0x5a, 0x34, 0x56],
+        accent: [0xf6, 0xe8, 0xf0],
+        ok: [0x40, 0xe0, 0xa0],
+        warn: [0xff, 0xc4, 0x4d],
+        danger: [0xff, 0x4e, 0x70],
+        sweep: Some([[0x7a, 0x2c, 0xf5], [0xb0, 0x1f, 0xc4], [0xf0, 0x1f, 0x5a], [0xff, 0x3b, 0x2f]]),
+    };
+
+    /// The dark text on a [`Look::hud`] title row's gradient.
+    const TITLE_INK: [u8; 3] = [0x12, 0x04, 0x0c];
 
     // Black and green.
     const EMBER: Self = Self {
@@ -468,14 +496,29 @@ impl OverlayPalette {
 }
 
 fn palette() -> &'static OverlayPalette {
-    static PALETTE: OnceLock<OverlayPalette> = OnceLock::new();
-    PALETTE.get_or_init(|| {
-        std::env::var("LARP_OVERLAY_THEME")
-            .ok()
-            .filter(|s| !s.trim().is_empty())
-            .map(|s| OverlayPalette::parse(&s))
-            .unwrap_or(OverlayPalette::SCARLETT16)
-    })
+    palettes().0
+}
+
+/// The settings menu's palette and the in-game panels': `LARP_OVERLAY_THEME` for both
+/// when it is set, else [`OverlayPalette::SCARLETT16`] and [`OverlayPalette::HUD`].
+fn palettes() -> (&'static OverlayPalette, &'static OverlayPalette) {
+    static PALETTES: OnceLock<(OverlayPalette, OverlayPalette)> = OnceLock::new();
+    let (menu, hud) = PALETTES.get_or_init(|| {
+        match std::env::var("LARP_OVERLAY_THEME").ok().filter(|s| !s.trim().is_empty()) {
+            Some(s) => {
+                let theme = OverlayPalette::parse(&s);
+                (theme, theme)
+            }
+            None => (OverlayPalette::SCARLETT16, OverlayPalette::HUD),
+        }
+    });
+    (menu, hud)
+}
+
+/// The palette `look` draws with.
+fn palette_of(look: &Look) -> &'static OverlayPalette {
+    let (menu, hud) = palettes();
+    if look.hud { hud } else { menu }
 }
 
 pub(crate) fn ok_rgb() -> [u8; 3] {
@@ -494,8 +537,7 @@ pub(crate) fn unnamed_rgb() -> [u8; 3] {
     palette().surface_hover
 }
 
-fn tone(t: Tone) -> [u8; 3] {
-    let p = palette();
+fn tone(p: &OverlayPalette, t: Tone) -> [u8; 3] {
     match t {
         Tone::Heading => p.fg,
         Tone::Text => p.text(),
@@ -523,9 +565,12 @@ fn row_height(band: &Band, look: &Look) -> u32 {
 }
 
 /// Where the first row starts before scaling: a title row against the
-/// border, any other a margin below it.
+/// border (against the top edge in the in-game look), any other a margin below it.
 fn top(panel: &Panel, look: &Look) -> u32 {
-    if panel.rows.first().is_some_and(|r| r.band == Band::Title) { 1 } else { look.margin }
+    match panel.rows.first() {
+        Some(r) if r.band == Band::Title => u32::from(!look.hud),
+        _ => look.margin,
+    }
 }
 
 /// The panel's size in pixels before scaling.
@@ -559,7 +604,7 @@ pub(crate) struct Picture {
 /// text keeps its shape at a scale that is not whole; at a whole scale
 /// every pixel is covered wholly or not at all.
 fn raster(panel: &Panel, look: Look) -> Picture {
-    let p = palette();
+    let p = palette_of(&look);
     let (w, h) = size(panel, &look);
     let px = |v: u32| look.px(v);
     let (width, height) = (px(w).max(1), px(h).max(1));
@@ -598,11 +643,19 @@ fn raster(panel: &Panel, look: Look) -> Picture {
     let mut y = top(panel, &look);
     // Text, drawn once the bands are down: column, top before scaling, the
     // glyphs' size (1, or 2 for a head row's first span), text, colour.
-    let mut texts: Vec<(u32, u32, u32, &str, Tone)> = Vec::new();
+    let mut texts: Vec<(u32, u32, u32, &str, Tone, bool)> = Vec::new();
     for row in &panel.rows {
         let rh = row_height(&row.band, &look);
         let (y0, y1) = (px(y), px(y + rh));
         match &row.band {
+            Band::Title if look.hud => {
+                // The gradient across, dimmed a little at the bottom edge.
+                for x in 0..width {
+                    let colour = p.sweep_at(x as f32 / width as f32);
+                    fill(x, y0, x + 1, y1, colour);
+                    fill(x, y1.saturating_sub(one), x + 1, y1, blend(colour, p.bg, 0.35));
+                }
+            }
             Band::Title => {
                 fill(one, y0, width - one, y1, p.bg_elevated);
                 for x in one..width - one {
@@ -656,7 +709,7 @@ fn raster(panel: &Panel, look: Look) -> Picture {
                                 fill(px(x), at, px(x + 2), at + 1, p.sweep_at(up * 0.9));
                             }
                         }
-                        other => fill(px(x), px(base - bar), px(x + 2), px(base), tone(other)),
+                        other => fill(px(x), px(base - bar), px(x + 2), px(base), tone(p, other)),
                     }
                     x += 3;
                 }
@@ -737,9 +790,16 @@ fn raster(panel: &Panel, look: Look) -> Picture {
                 (true, _) => (1, first + 14),
                 (false, _) => (1, first),
             };
-            texts.push((u32::from(span.column), at, big, span.text.as_str(), span.tone));
+            texts.push((u32::from(span.column), at, big, span.text.as_str(), span.tone, look.hud && row.band == Band::Title));
         }
         y += rh;
+    }
+    if look.hud {
+        // The bar down the left edge, in the gradient from the top.
+        let bar = px(3).max(1);
+        for y in 0..height {
+            fill(0, y, bar, y + 1, p.sweep_at(y as f32 / height.max(1) as f32));
+        }
     }
     if look.border {
         let stripe = px(2).max(1);
@@ -747,13 +807,22 @@ fn raster(panel: &Panel, look: Look) -> Picture {
             fill(x, one, x + 1, (one + stripe).min(height), p.sweep_at(x as f32 / width as f32));
         }
     }
-    for (column, top, big, text, tone_of) in texts {
+    for (column, top, big, text, tone_of, on_title) in texts {
         let last = text.chars().count().saturating_sub(1).max(1) as f32;
+        let span_column = column;
         for (i, c) in text.chars().enumerate() {
             let colour = match tone_of {
+                _ if on_title => OverlayPalette::TITLE_INK,
                 Tone::Brand => p.sweep_at(i as f32 / last),
-                other => tone(other),
+                other => tone(p, other),
             };
+            // In the in-game look a gradient span runs smoothly across its glyphs, not a
+            // colour a character: the span's extent in pixels.
+            let smooth = (look.hud && tone_of == Tone::Brand && !on_title).then(|| {
+                let start = px(look.margin + span_column * CELL_W);
+                let end = px(look.margin + (span_column + (last as u32 + 1) * big) * CELL_W);
+                (start, end.saturating_sub(start).max(1))
+            });
             let column = column + i as u32 * big;
             if column + big > u32::from(panel.columns) {
                 break;
@@ -782,6 +851,10 @@ fn raster(panel: &Panel, look: Look) -> Picture {
                         }
                     }
                     let cover = (cover / ((u1 - u0) * (v1 - v0))).clamp(0.0, 1.0);
+                    let colour = match smooth {
+                        Some((start, span)) => p.sweep_at(x.saturating_sub(start) as f32 / span as f32),
+                        None => colour,
+                    };
                     if cover > 0.0 {
                         let at = (y * width + x) as usize;
                         let under = pixels[at];
@@ -1126,5 +1199,90 @@ mod theme_tests {
         assert_eq!(p.sweep_at(2.0), stops[3]);
         assert_eq!(OverlayPalette::EMBER.sweep_at(0.5), OverlayPalette::EMBER.accent);
         assert_eq!(OverlayPalette::EMBER.line_at(0.5), OverlayPalette::EMBER.border_strong);
+    }
+}
+
+#[cfg(test)]
+mod hud_preview {
+    use super::{Band, Look, Panel, Picture, Row, Span, Tone, raster};
+
+    fn span(column: u16, text: &str, tone: Tone) -> Span {
+        Span { column, text: text.into(), tone }
+    }
+
+    /// The F9 panel in its short form and the pipelines' progress, as the game shows them.
+    fn panels() -> [Panel; 2] {
+        let line = |label: &str, value: &str| Row {
+            band: Band::Plain,
+            spans: vec![span(0, label, Tone::Dim), span(30 - value.chars().count() as u16, value, Tone::Value)],
+        };
+        let f9 = Panel {
+            columns: 30,
+            rows: vec![
+                Row { band: Band::Title, spans: vec![span(0, "\u{25c6}", Tone::Rgb([0xff, 0x42, 0xa0])), span(2, "SCARLETT16", Tone::Brand), span(13, "0.4.0", Tone::Dim), span(28, "F9", Tone::Dim)] },
+                Row { band: Band::Head, spans: vec![span(0, "17", Tone::Brand), span(5, "(35)", Tone::Rgb([0x40, 0xe0, 0xa0])), span(10, "fps", Tone::Dim), span(23, "57.2 ms", Tone::Value)] },
+                line("Time", "2026-12-18 00:57:20"),
+                line("Render", "1280x720 > 1920x1080"),
+                line("1% low", "13 fps  78.1 ms"),
+            ],
+        };
+        let progress = Panel {
+            columns: 44,
+            rows: vec![
+                Row { band: Band::Title, spans: vec![span(0, "42%", Tone::Brand), span(5, "compiling pipelines", Tone::Text), span(33, "1829 / 4410", Tone::Value)] },
+                Row { band: Band::Progress { done: 27_525 }, spans: Vec::new() },
+                Row { band: Band::Plain, spans: vec![span(0, "2581 left", Tone::Value), span(37, "120 / s", Tone::Dim)] },
+            ],
+        };
+        [f9, progress]
+    }
+
+    fn bmp(picture: &Picture) -> Vec<u8> {
+        let (w, h) = (picture.width as usize, picture.height as usize);
+        let stride = (w * 3).next_multiple_of(4);
+        let size = 54 + stride * h;
+        let mut out = Vec::with_capacity(size);
+        out.extend_from_slice(b"BM");
+        out.extend_from_slice(&(size as u32).to_le_bytes());
+        out.extend_from_slice(&[0; 4]);
+        out.extend_from_slice(&54u32.to_le_bytes());
+        out.extend_from_slice(&40u32.to_le_bytes());
+        out.extend_from_slice(&(w as i32).to_le_bytes());
+        out.extend_from_slice(&(h as i32).to_le_bytes());
+        out.extend_from_slice(&1u16.to_le_bytes());
+        out.extend_from_slice(&24u16.to_le_bytes());
+        out.extend_from_slice(&[0; 24]);
+        for y in (0..h).rev() {
+            for x in 0..w {
+                let [r, g, b] = picture.pixels[y * w + x];
+                out.extend_from_slice(&[b, g, r]);
+            }
+            out.resize(out.len() + stride - w * 3, 0);
+        }
+        out
+    }
+
+    /// Writes the panels in the in-game look to `LARP_HUD_PREVIEW_DIR` (f9.bmp,
+    /// pipelines.bmp), to see a change of the look without the game:
+    /// `cargo test -p larp-gpu --lib hud_preview -- --ignored`.
+    #[test]
+    #[ignore = "writes pictures for a person to look at"]
+    fn write_hud_preview() {
+        let dir = std::path::PathBuf::from(std::env::var("LARP_HUD_PREVIEW_DIR").expect("LARP_HUD_PREVIEW_DIR"));
+        for (name, panel) in ["f9", "pipelines"].into_iter().zip(panels()) {
+            let picture = raster(&panel, Look::corner(1.5));
+            std::fs::write(dir.join(format!("{name}.bmp")), bmp(&picture)).unwrap();
+        }
+    }
+
+    #[test]
+    fn hud_title_row_is_filled_and_has_no_frame_line() {
+        let [f9, _] = panels();
+        let picture = raster(&f9, Look::corner(1.0));
+        // The title row's gradient reaches the top edge, and the left edge is the bar.
+        let first = picture.pixels[picture.width as usize / 2];
+        assert!(first[0] > 0x40 || first[2] > 0x40, "{first:?}");
+        let left = picture.pixels[(picture.height as usize - 1) * picture.width as usize];
+        assert_ne!(left, picture.pixels[(picture.height as usize - 1) * picture.width as usize + 8]);
     }
 }

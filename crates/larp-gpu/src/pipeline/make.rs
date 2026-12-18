@@ -1567,9 +1567,9 @@ fn left_text(waiting: u64) -> String {
     if waiting == 0 { "almost done".into() } else { format!("{waiting} left") }
 }
 
-/// The progress panel: the share made in large digits with the count beside
-/// it, a segmented bar in the theme's gradient, and what is left with the
-/// pace under it.
+/// The progress panel: a title row with the share made, what is being done and the
+/// count, a segmented bar in the theme's gradient, and what is left with the pace under
+/// it.
 fn progress_panel(made: u64, of: u64, left: &str, rate: Option<f64>) -> crate::overlay::Panel {
     use crate::overlay::{Band, Panel, Row, Span, Tone};
     const COLUMNS: u16 = 44;
@@ -1577,8 +1577,8 @@ fn progress_panel(made: u64, of: u64, left: &str, rate: Option<f64>) -> crate::o
     let done = if of == 0 { u16::MAX } else { (made.min(of) * u64::from(u16::MAX) / of) as u16 };
     let share = format!("{}%", u64::from(done) * 100 / u64::from(u16::MAX));
     let count = format!("{made} / {of}");
-    let after = share.chars().count() as u16 * 2 + 1;
-    let mut foot = vec![span(0, "\u{25c6}".into(), Tone::Rgb([0xff, 0x42, 0xa0])), span(2, left.into(), Tone::Text)];
+    let after = share.chars().count() as u16 + 2;
+    let mut foot = vec![span(0, left.into(), Tone::Value)];
     if let Some(rate) = rate {
         let pace = format!("{rate:.0} / s");
         foot.push(span(COLUMNS - pace.chars().count() as u16, pace, Tone::Dim));
@@ -1587,7 +1587,7 @@ fn progress_panel(made: u64, of: u64, left: &str, rate: Option<f64>) -> crate::o
         columns: COLUMNS,
         rows: vec![
             Row {
-                band: Band::Head,
+                band: Band::Title,
                 spans: vec![
                     span(0, share, Tone::Brand),
                     span(after, "compiling pipelines".into(), Tone::Text),
