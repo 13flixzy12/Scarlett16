@@ -48,7 +48,9 @@ A release comes after a test release was played and measured:
 
 The notes are for players, not a copy of the changelog, whose entries are for contributors. In this order:
 
-1. The banner: `docs/assets/banner.svg` at the release's tag.
+1. The banner: `docs/assets/banner.svg` from `main`
+   (`https://raw.githubusercontent.com/13flixzy12/Scarlett16/main/docs/assets/banner.svg`), so every release shows the
+   project's current look.
 2. For a test release, that Update in the app does not offer it and how to get it.
 3. One sentence on what the release brings.
 4. An `[!IMPORTANT]` note: no game files are included, and the game build it needs.
