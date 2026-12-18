@@ -99,6 +99,7 @@ in menus or loading screens.
 
 | Version | Median | Slowest tenth | Lowest | Play | What changed for speed |
 |---|---|---|---|---|---|
+| 0.5.0 | 15.8 fps | 14.3 fps | 11.7 fps | 9 min in the world, the first start of the build | the later light fixes (lamps averaged, mirrors every frame) and the in-game panels' look; no change for speed |
 | 0.4.0 | 15.6 fps | 13.7 fps | 9.8 fps | 3.5 min in the world, the first start of the build | the light without ray tracing is new (estimated from the frame, a voxel grid on one CPU thread) |
 | 0.2.1 | 18.4 fps | 15.2 fps | 11.8 fps | 75 min in the city, day and night; FSR performance (960×544 rendered) | the lamps' shadow traces run (5 more programs) |
 

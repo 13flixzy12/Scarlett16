@@ -98,6 +98,7 @@ na sekundę, bez generowania klatek (ono podwaja to, co widać), ze średnich 5-
 
 | Wersja | Mediana | Najwolniejsze 10% | Najniżej | Granie | Co zmieniło się w wydajności |
 |---|---|---|---|---|---|
+| 0.5.0 | 15,8 FPS | 14,3 FPS | 11,7 FPS | 9 min w świecie gry, pierwszy start wersji | późniejsze poprawki światła (uśrednione latarnie, lustra w każdej klatce) i wygląd paneli w grze; bez zmian w szybkości |
 | 0.4.0 | 15,6 FPS | 13,7 FPS | 9,8 FPS | 3,5 min w świecie gry, pierwszy start wersji | nowe światło bez ray tracingu (liczone z klatki, siatka wokseli na jednym wątku CPU) |
 | 0.2.1 | 18,4 FPS | 15,2 FPS | 11,8 FPS | 75 min w mieście, w dzień i w nocy; FSR „performance” (renderowanie 960×544) | działają cienie od lamp (5 programów więcej) |
 
