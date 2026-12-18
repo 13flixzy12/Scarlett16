@@ -820,7 +820,7 @@ function Show-Menu {
 # change: the shader and pipeline caches (cache\), the game's settings and saves (data\), the logs,
 # game-dir.txt and options.ini are never in the zip and stay as they are. A key or preset a new version adds
 # comes from its defaults\ folder, for what the player does not have yet (Install-Defaults).
-$script:AppVersion = '0.2.2'
+$script:AppVersion = '0.4.0'
 $script:Repo = '13flixzy12/Scarlett16'
 $script:ZipName = 'Scarlett16-win64.zip'
 $script:Kept = @('cache', 'data', 'logs', 'game-dir.txt', 'options.ini')

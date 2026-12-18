@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 — 2026-12-18
 
 ### Added
 - Engine variables in `options.ini`: a `LARP_...` line (`LARP_ALIAS_SHARE = 0`) reaches the game over the app's
