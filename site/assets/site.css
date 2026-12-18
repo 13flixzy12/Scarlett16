@@ -181,7 +181,21 @@ pre code { background: none; border: 0; padding: 0; white-space: pre; }
 .scene .hud { margin: 60px auto 0; }
 /* Every release's downloads, under the latest release's panel: they are not that release's alone. */
 .dl-count { margin: 14px auto 0; font-size: 14px; color: var(--dim); }
-.dl-count b { font: 15px var(--display); color: var(--text); text-shadow: 0 0 10px rgba(255, 90, 120, 0.5); }
+.dl-count { display: flex; align-items: baseline; justify-content: center; gap: 7px; }
+/* The number in the chrome of the logo's "16": the same gradient, slanted the same way. */
+.dl-count b {
+  display: inline-block;
+  font: 26px/1 var(--display);
+  padding: 2px 3px 0;
+  transform: skewX(-10deg);
+  /* the logo's chrome, its dark horizon set at the digits' middle (the box is the digits' height here) */
+  background: linear-gradient(180deg, #ffffff 0%, #f1ecff 30%, #b58ae6 52%, #4a1a63 56%, #c58bef 68%, #ffd9f0 86%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.5px rgba(255, 255, 255, 0.35);
+  filter: drop-shadow(0 2px 0 #2a0a30) drop-shadow(0 0 12px rgba(192, 112, 255, 0.4));
+}
 
 /* The HUD panel as glass: a tinted gradient title row, a glowing neon bar down the left, a chrome top edge. */
 .hud {
