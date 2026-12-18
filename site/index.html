@@ -8,14 +8,14 @@
 <meta property="og:title" content="Scarlett16">
 <meta property="og:description" content="An Xbox Series compatibility layer for Windows, tuned for GTX 16 cards.">
 <meta property="og:image" content="assets/img/banner.svg">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/brand/mark-a.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="in">
-    <a class="pill" href="./">&#9670; SCARLETT16</a>
+    <a class="brand" href="./"><img src="assets/brand/logo-a.svg" width="716" height="257" alt="Scarlett16"></a>
     <nav aria-label="Main">
       <a href="wiki/">Wiki</a>
       <a href="wiki/downloads.html">Downloads</a>
@@ -27,9 +27,7 @@
 
 <main id="main">
   <div class="scene">
-    <div class="floor" aria-hidden="true"></div>
-    <span class="edition">GTX 16 EDITION</span>
-    <img class="wordmark" src="assets/img/logo.svg" width="1012" height="172" alt="Scarlett16">
+    <h1 class="wordmark"><img src="assets/brand/logo-a.svg" width="716" height="257" alt="Scarlett16"></h1>
     <p class="tagline">An Xbox Series compatibility layer for Windows, tuned for GTX 16 cards.</p>
     <p class="tagline-sub">It runs the Xbox Series version of a game from a copy you supply. No game files are included.</p>
     <div class="btns">
@@ -84,6 +82,25 @@
       <div class="screen"><img src="assets/img/screen-menu.png" width="1448" height="900" alt="The Scarlett16 terminal app: its menu with Play, Game settings, Settings, Update, Check game files and Tools"></div>
     </div>
   </section>
+  <section class="band">
+    <div class="wrap two">
+      <div>
+        <h2>Download safely</h2>
+        <p>Get Scarlett16 only from its <a href="https://github.com/13flixzy12/Scarlett16/releases">releases on GitHub</a>. Every release lists a SHA-256 for each file: check it before you run anything.</p>
+        <pre><code>Get-FileHash .\Scarlett16-win64.zip -Algorithm SHA256</code></pre>
+        <p class="note">Nobody from the project will send you a build privately or ask you to turn off your antivirus. The app's Update checks the SHA-256 itself.</p>
+      </div>
+      <div>
+        <h2>Help build it</h2>
+        <p>Report bugs and suggest changes in <a href="https://github.com/13flixzy12/Scarlett16/issues">Issues</a>. Code changes go through pull requests; the <a href="https://github.com/13flixzy12/Scarlett16/blob/main/CONTRIBUTING.md">contributor guide</a> says how.</p>
+        <ul class="points">
+          <li><b>Search first</b><span>Add to an issue that matches instead of opening another.</span></li>
+          <li><b>Say what you ran</b><span>The version, your card and driver, the steps, and the log of that run.</span></li>
+          <li><b>Test new releases</b><span>Playing a new version and saying what broke helps as much as code.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -98,7 +115,7 @@
       </nav>
       <span>GPL-3.0-or-later</span>
     </div>
-    <p>Scarlett16 is based on <a href="https://git.larpcity.xyz/larpcity/larp">LarpCity</a> and the projects credited in NOTICE. No game files, code or assets are included, and the project is not affiliated with or endorsed by the game's developer or publisher.</p>
+    <p>Scarlett16 is based on <a href="https://git.larpcity.xyz/larpcity/larp">LarpCity</a> and the projects credited in NOTICE. It is an independent project, not affiliated with, endorsed by or sponsored by any publisher, platform holder or company. It contains no game files, keys or other copyrighted assets: use it only with a game you legally own.</p>
   </div>
 </footer>
 <script src="assets/site.js" defer></script>
