@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance | Scarlett16</title>
+<meta name="description" content="The first start, the caches, memory, the page file and what to expect on a GTX 16.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="in">
+    <a class="pill" href="../">&#9670; SCARLETT16</a>
+    <nav aria-label="Main">
+      <a href="./" aria-current="page">Wiki</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="errors.html">Errors</a>
+      <a class="code" href="https://github.com/13flixzy12/Scarlett16">Code</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <div class="crumbs"><a href="./">Wiki</a> / Performance</div>
+    <h1>Performance</h1>
+    <p>The first start, the caches, memory, the page file and what to expect on a GTX 16.</p>
+  </div>
+  <div class="doc">
+    <nav class="side" aria-label="Wiki pages">
+      <a href="index.html">Wiki</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="settings.html">Settings</a>
+      <a href="performance.html" aria-current="page">Performance</a>
+      <a href="errors.html">Errors and crashes</a>
+      <a href="reporting-bugs.html">Reporting bugs</a>
+    </nav>
+    <div class="prose">
+      <h2>What to expect</h2>
+      <p>On a GTX 1660 SUPER with a Ryzen 5 3600, FSR quality (1280x720 rendered) and XeSS frame generation 2x, the game renders a median of about 16 frames a second, shown as about 30 with frame generation. The processor and the game, not the card, set that pace: the card works about 8 to 10 ms of each frame.</p>
+      <h2>The first start and the caches</h2>
+      <p>The first start translates every shader and compiles the pipelines for your card. Later starts read them from <code>cache\</code>, and an update keeps that folder, so only a release that changes the translator translates again; its notes say so. A new version refreshes the list of pipelines to load early, which takes about a minute, and compiles a few hundred more in the first minutes of play: short stutters then are expected.</p>
+      <p>Keep about 15 GB free on the drive with Scarlett16: the caches grow with each new place.</p>
+      <h2 id="page-file">Page file and RAM</h2>
+      <p>Windows counts the card's memory the game uses as well as its RAM, so the game needs RAM and page file of 32 GB together, 40 GB to be safe. The app's setup shows your total.</p>
+      <ol>
+        <li>Press <kbd>Win</kbd>+<kbd>R</kbd>, run <code>SystemPropertiesPerformance.exe</code>, open <b>Advanced</b> and <b>Virtual memory</b>.</li>
+        <li>Either leave it to the system on an SSD with plenty of free space, or set a fixed size of about 24 GB on a drive that has it.</li>
+      </ol>
+<div class="hud wide callout"><div class="hud-title"><span>THE PAGE FILE GROWS IN PLAY</span><span></span></div><div class="hud-body"><p>An automatic page file grows while you play. If its drive is nearly full it cannot, and the game closes (an error about the paging file being too small). A fixed size, or more free space, prevents that.</p></div></div>
+      <h2>Video memory</h2>
+      <p>On cards with up to 6 GB the streaming budget is 1700 MB, and the engine moves far textures to system memory as the card fills up. Programs that use the card at the same time, such as a browser, leave less for the game. The Series S profile is the one tested on 6 GB cards.</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <nav aria-label="Footer">
+        <a href="https://github.com/13flixzy12/Scarlett16">GitHub</a>
+        <a href="https://codeberg.org/13flixzy12/Scarlett16">Codeberg mirror</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/issues">Issues</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/blob/main/NOTICE">Credits</a>
+      </nav>
+      <span>GPL-3.0-or-later</span>
+    </div>
+    <p>Scarlett16 is based on <a href="https://git.larpcity.xyz/larpcity/larp">LarpCity</a> and the projects credited in NOTICE. No game files, code or assets are included, and the project is not affiliated with or endorsed by the game's developer or publisher.</p>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

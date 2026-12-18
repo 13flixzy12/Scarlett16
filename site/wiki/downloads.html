@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloads | Scarlett16</title>
+<meta name="description" content="The newest release, the earlier ones, and how to check a download.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="in">
+    <a class="pill" href="../">&#9670; SCARLETT16</a>
+    <nav aria-label="Main">
+      <a href="./">Wiki</a>
+      <a href="downloads.html" aria-current="page">Downloads</a>
+      <a href="errors.html">Errors</a>
+      <a class="code" href="https://github.com/13flixzy12/Scarlett16">Code</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <div class="crumbs"><a href="./">Wiki</a> / Downloads</div>
+    <h1>Downloads</h1>
+    <p>The newest release, the earlier ones, and how to check a download.</p>
+  </div>
+  <div class="doc">
+    <nav class="side" aria-label="Wiki pages">
+      <a href="index.html">Wiki</a>
+      <a href="downloads.html" aria-current="page">Downloads</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="settings.html">Settings</a>
+      <a href="performance.html">Performance</a>
+      <a href="errors.html">Errors and crashes</a>
+      <a href="reporting-bugs.html">Reporting bugs</a>
+    </nav>
+    <div class="prose">
+<div class="hud wide callout"><div class="hud-title"><span>&#9670; LATEST RELEASE</span><span>v<span data-latest-version>0.5.0</span></span></div><div class="hud-body"><p><a class="btn go" href="https://github.com/13flixzy12/Scarlett16/releases/latest/download/Scarlett16-win64.zip">Scarlett16-win64.zip</a> &nbsp; <a class="btn" href="https://github.com/13flixzy12/Scarlett16/releases/latest/download/Scarlett16-update-win64.zip">Update zip</a></p><p>Released <span data-latest-date>18 Dec 2026</span>. <a data-latest-notes href="https://github.com/13flixzy12/Scarlett16/releases/latest">What's new in this release</a>.</p></div></div>
+      <h2>Which zip</h2>
+      <table class="data">
+        <tr><th>File</th><th>For</th></tr>
+        <tr><td><code>Scarlett16-win64.zip</code></td><td>A new install: the app, the engine and the graphics runtimes (DLSS, FSR, XeSS, Streamline, Direct3D 12).</td></tr>
+        <tr><td><code>Scarlett16-update-win64.zip</code></td><td>Updating by hand: only the program, without the runtimes you already have. Update in the app's menu does this for you.</td></tr>
+        <tr><td><code>*.sha256</code></td><td>The checksum of each zip.</td></tr>
+      </table>
+      <h2>Check a download</h2>
+      <p>Each zip has a SHA-256 beside it, also listed in the release notes. In PowerShell, in the folder you downloaded to:</p>
+      <pre><code>Get-FileHash .\Scarlett16-win64.zip -Algorithm SHA256</code></pre>
+      <p>The hash must match the release's exactly. Update in the app checks it before it installs anything.</p>
+      <h2>All releases</h2>
+      <p>Releases marked <span class="tag-test" style="margin:0">test</span> are test versions: Update in the app does not offer them.</p>
+      <div id="releases"><p>The list loads from GitHub. <a href="https://github.com/13flixzy12/Scarlett16/releases">See every release on GitHub</a>.</p></div>
+      <p>The code is also on <a href="https://codeberg.org/13flixzy12/Scarlett16">Codeberg</a>; the downloads are on GitHub only.</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <nav aria-label="Footer">
+        <a href="https://github.com/13flixzy12/Scarlett16">GitHub</a>
+        <a href="https://codeberg.org/13flixzy12/Scarlett16">Codeberg mirror</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/issues">Issues</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/blob/main/NOTICE">Credits</a>
+      </nav>
+      <span>GPL-3.0-or-later</span>
+    </div>
+    <p>Scarlett16 is based on <a href="https://git.larpcity.xyz/larpcity/larp">LarpCity</a> and the projects credited in NOTICE. No game files, code or assets are included, and the project is not affiliated with or endorsed by the game's developer or publisher.</p>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

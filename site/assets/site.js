@@ -1,0 +1,82 @@
+// Scarlett16 site: the latest release from GitHub, the wiki's search, the exit code filter and the downloads list.
+// Without JavaScript or GitHub every page still works: the links go to the releases page.
+(function () {
+  "use strict";
+  var REPO = "13flixzy12/Scarlett16";
+  var API = "https://api.github.com/repos/" + REPO + "/releases";
+
+  function date(iso) {
+    return new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  }
+  function mb(bytes) {
+    return (bytes / 1048576).toFixed(bytes < 104857600 ? 1 : 0) + " MB";
+  }
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  // The newest release: its number and date wherever the page asks for them.
+  fetch(API + "/latest")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel || !rel.tag_name) return;
+      var v = rel.tag_name.replace(/^v/, "");
+      document.querySelectorAll("[data-latest-version]").forEach(function (e) { e.textContent = v; });
+      document.querySelectorAll("[data-latest-date]").forEach(function (e) { e.textContent = date(rel.published_at); });
+      document.querySelectorAll("[data-latest-notes]").forEach(function (e) { e.href = rel.html_url; });
+    })
+    .catch(function () {});
+
+  // A list filtered by what is typed: the wiki's pages, the exit codes.
+  document.querySelectorAll("[data-filter]").forEach(function (input) {
+    var items = document.querySelectorAll(input.getAttribute("data-filter"));
+    var empty = document.querySelector(input.getAttribute("data-empty"));
+    input.addEventListener("input", function () {
+      var q = input.value.trim().toLowerCase().replace(/^\+/, "");
+      var shown = 0;
+      items.forEach(function (item) {
+        var hit = !q || item.textContent.toLowerCase().indexOf(q) !== -1;
+        item.hidden = !hit;
+        if (hit) shown++;
+      });
+      if (empty) empty.hidden = shown !== 0;
+    });
+  });
+
+  // The downloads page: every release, newest first, with its files and checksums.
+  var list = document.getElementById("releases");
+  if (list) {
+    fetch(API + "?per_page=20")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (releases) {
+        if (!releases || !releases.length) return;
+        list.textContent = "";
+        releases.forEach(function (rel) {
+          var box = el("div", { "class": "hud wide release" });
+          var title = el("div", { "class": "hud-title" });
+          var name = el("span", {}, rel.name || rel.tag_name);
+          if (rel.prerelease) name.appendChild(el("span", { "class": "tag-test" }, "test"));
+          title.appendChild(name);
+          title.appendChild(el("span", {}, date(rel.published_at)));
+          box.appendChild(title);
+          var body = el("div", { "class": "hud-body assets" });
+          rel.assets.forEach(function (a) {
+            var link = el("a", { href: a.browser_download_url });
+            link.appendChild(el("b", {}, a.name));
+            link.appendChild(el("span", {}, a.name.slice(-7) === ".sha256" ? "checksum" : mb(a.size)));
+            body.appendChild(link);
+          });
+          var notes = el("a", { href: rel.html_url });
+          notes.appendChild(el("b", {}, "Release notes"));
+          notes.appendChild(el("span", {}, "GitHub"));
+          body.appendChild(notes);
+          box.appendChild(body);
+          list.appendChild(box);
+        });
+      })
+      .catch(function () {});
+  }
+})();

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started | Scarlett16</title>
+<meta name="description" content="What your PC needs, how to install, update and remove Scarlett16.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="in">
+    <a class="pill" href="../">&#9670; SCARLETT16</a>
+    <nav aria-label="Main">
+      <a href="./" aria-current="page">Wiki</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="errors.html">Errors</a>
+      <a class="code" href="https://github.com/13flixzy12/Scarlett16">Code</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <div class="crumbs"><a href="./">Wiki</a> / Getting started</div>
+    <h1>Getting started</h1>
+    <p>What your PC needs, how to install, update and remove Scarlett16.</p>
+  </div>
+  <div class="doc">
+    <nav class="side" aria-label="Wiki pages">
+      <a href="index.html">Wiki</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="getting-started.html" aria-current="page">Getting started</a>
+      <a href="settings.html">Settings</a>
+      <a href="performance.html">Performance</a>
+      <a href="errors.html">Errors and crashes</a>
+      <a href="reporting-bugs.html">Reporting bugs</a>
+    </nav>
+    <div class="prose">
+      <h2>What your PC needs</h2>
+      <table class="data">
+        <tr><th>Part</th><th>Needed</th></tr>
+        <tr><td>Graphics card</td><td>NVIDIA GTX 16xx or any RTX. GTX 10xx and older cannot start the game (exit 78).</td></tr>
+        <tr><td>Processor</td><td>x86-64 with AVX2</td></tr>
+        <tr><td>Memory</td><td>RAM and page file of 32 GB together; 40 GB is better (<a href="performance.html#page-file">page file</a>)</td></tr>
+        <tr><td>System</td><td>Windows 10 or 11, 64-bit, a current NVIDIA driver</td></tr>
+        <tr><td>Game</td><td>Your own copy, build <code>b99f876b</code> of <code>game_scarlett_master.exe</code></td></tr>
+        <tr><td>Disk</td><td>About 15 GB free on the drive with Scarlett16 for its caches</td></tr>
+      </table>
+      <h2>Install</h2>
+      <ol>
+        <li>Download <code>Scarlett16-win64.zip</code> from <a href="downloads.html">Downloads</a> and check its SHA-256.</li>
+        <li>Extract it to a folder of your own, outside the game's folder, for example <code>C:\Games\Scarlett16</code>.</li>
+        <li>Run <code>scarlett16.cmd</code>. The first start opens the setup:
+          <ol>
+            <li>the app's language, English or Polski,</li>
+            <li>the game's language,</li>
+            <li>the game's folder, whose <code>.rpf</code> archives are checked at once,</li>
+            <li>this PC: card, video memory, driver, RAM and page file, and the NVIDIA shader heap fix for 6 to 10 GB cards.</li>
+          </ol>
+        </li>
+        <li>Pick <b>Play</b>.</li>
+      </ol>
+<div class="hud wide callout"><div class="hud-title"><span>FIRST START</span><span></span></div><div class="hud-body"><p>The first start translates the shaders and compiles the pipelines for your card, once. A counter shows at the top of the game window and input waits until it is done. Don't close the game while it counts.</p><p>once</p></div></div>
+      <h2>Update</h2>
+      <p>Pick <b>Update</b> in the menu. The app asks GitHub for the newest release, checks its SHA-256 and replaces only the program files. Your shader cache, settings, saves, logs and game folder stay, so nothing compiles again. When a new version is out, a window at the start offers it.</p>
+      <p>By hand: download <code>Scarlett16-update-win64.zip</code>, open its <code>Scarlett16</code> folder and copy everything into your Scarlett16 folder, replacing the files.</p>
+      <h2>Move or remove</h2>
+      <p>Everything lives in the Scarlett16 folder. Your saves and the game's settings are in <code>data\7952987A</code>: keep that folder if you want them. The driver's own shader cache is outside it and can grow large; <b>Tools</b> clears it.</p>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <nav aria-label="Footer">
+        <a href="https://github.com/13flixzy12/Scarlett16">GitHub</a>
+        <a href="https://codeberg.org/13flixzy12/Scarlett16">Codeberg mirror</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/issues">Issues</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/blob/main/NOTICE">Credits</a>
+      </nav>
+      <span>GPL-3.0-or-later</span>
+    </div>
+    <p>Scarlett16 is based on <a href="https://git.larpcity.xyz/larpcity/larp">LarpCity</a> and the projects credited in NOTICE. No game files, code or assets are included, and the project is not affiliated with or endorsed by the game's developer or publisher.</p>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

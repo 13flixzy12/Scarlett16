@@ -39,3 +39,6 @@ node_modules/
 !/distro/Scarlett16/data/7952987A/
 /distro/Scarlett16/data/7952987A/*
 !/distro/Scarlett16/data/7952987A/settings.ini
+
+# The assembled site (scripts/build-site.sh)
+/_site/

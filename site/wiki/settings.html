@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings | Scarlett16</title>
+<meta name="description" content="The app's menus, the F10 menu, the F9 panel and options.ini.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="in">
+    <a class="pill" href="../">&#9670; SCARLETT16</a>
+    <nav aria-label="Main">
+      <a href="./" aria-current="page">Wiki</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="errors.html">Errors</a>
+      <a class="code" href="https://github.com/13flixzy12/Scarlett16">Code</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <div class="crumbs"><a href="./">Wiki</a> / Settings</div>
+    <h1>Settings</h1>
+    <p>The app's menus, the F10 menu, the F9 panel and options.ini.</p>
+  </div>
+  <div class="doc">
+    <nav class="side" aria-label="Wiki pages">
+      <a href="index.html">Wiki</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="settings.html" aria-current="page">Settings</a>
+      <a href="performance.html">Performance</a>
+      <a href="errors.html">Errors and crashes</a>
+      <a href="reporting-bugs.html">Reporting bugs</a>
+    </nav>
+    <div class="prose">
+      <h2>In the app</h2>
+      <table class="data">
+        <tr><th>Menu</th><th>What it does</th></tr>
+        <tr><td>Play</td><td>Starts the game with software ray tracing.</td></tr>
+        <tr><td>Game settings</td><td>Console profile, resolution, upscaler and its mode, frame generation, frame rate cap, sharpening, motion blur and the window, before the game starts.</td></tr>
+        <tr><td>Settings</td><td>The app's language, the game's language, the streaming budget and compile workers.</td></tr>
+        <tr><td>Update</td><td>Installs a newer release; caches, settings and saves stay.</td></tr>
+        <tr><td>Check game files</td><td>Checks every <code>.rpf</code> and samples every game file for the zeros an interrupted copy leaves.</td></tr>
+        <tr><td>Tools</td><td>The NVIDIA shader heap fix, clearing the driver's shader cache, Intel XeSS, the logs folder and <code>options.ini</code>.</td></tr>
+      </table>
+      <h2>In the game</h2>
+      <p><kbd>F10</kbd> opens the settings menu with every picture setting, detail included. <kbd>F9</kbd> shows the performance panel: the frame rate, the frame time, the render size and the 1% low. Press it again for the full panel with the frame graph, the card's and processor's load, memory and the pipelines being compiled, and once more to hide it.</p>
+      <h2 id="options">options.ini</h2>
+      <p>The file beside <code>scarlett16.cmd</code>. The Settings menu writes the same file.</p>
+      <table class="data">
+        <tr><th>Key</th><th>Values</th></tr>
+        <tr><td><code>launcher_language</code></td><td><code>en</code>, <code>pl</code>, <code>auto</code></td></tr>
+        <tr><td><code>game_language</code></td><td><code>en-US</code>, <code>pl-PL</code> and others, or <code>system</code></td></tr>
+        <tr><td><code>frame_rate</code></td><td><code>20</code>, <code>30</code>, <code>40</code>, <code>60</code> (default 60)</td></tr>
+        <tr><td><code>console</code></td><td><code>series-s</code> (tested on 6 GB cards), <code>series-x</code></td></tr>
+        <tr><td><code>stream_budget</code></td><td><code>auto</code> (1700 MB on cards up to 6 GB), <code>default</code> or a number of MB</td></tr>
+        <tr><td><code>pipeline_workers</code></td><td><code>auto</code> (8 with 16 GB RAM, 12 with more) or a number</td></tr>
+        <tr><td><code>check_updates</code></td><td><code>yes</code> or <code>no</code></td></tr>
+        <tr><td><code>own_window</code></td><td><code>yes</code>: the app's own terminal window; <code>no</code>: the window it starts from</td></tr>
+        <tr><td><code>LARP_...</code></td><td>An engine variable for testing, one a line, such as <code>LARP_ALIAS_SHARE = 0</code>. The game screen and the log list them.</td></tr>
+      </table>
+<div class="hud wide callout"><div class="hud-title"><span>ENGINE VARIABLES</span><span></span></div><div class="hud-body"><p>Variables set in a shell do not reach the game: the app clears them before it starts. Put them in options.ini instead, and take them out again after the test.</p></div></div>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <nav aria-label="Footer">
+        <a href="https://github.com/13flixzy12/Scarlett16">GitHub</a>
+        <a href="https://codeberg.org/13flixzy12/Scarlett16">Codeberg mirror</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/issues">Issues</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/blob/main/NOTICE">Credits</a>
+      </nav>
+      <span>GPL-3.0-or-later</span>
+    </div>
+    <p>Scarlett16 is based on <a href="https://git.larpcity.xyz/larpcity/larp">LarpCity</a> and the projects credited in NOTICE. No game files, code or assets are included, and the project is not affiliated with or endorsed by the game's developer or publisher.</p>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

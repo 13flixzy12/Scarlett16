@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Errors and crashes | Scarlett16</title>
+<meta name="description" content="Look up the code the game closed with, or a crash offset, and fix it.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="in">
+    <a class="pill" href="../">&#9670; SCARLETT16</a>
+    <nav aria-label="Main">
+      <a href="./">Wiki</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="errors.html" aria-current="page">Errors</a>
+      <a class="code" href="https://github.com/13flixzy12/Scarlett16">Code</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <div class="page-head">
+    <div class="crumbs"><a href="./">Wiki</a> / Errors and crashes</div>
+    <h1>Errors and crashes</h1>
+    <p>Look up the code the game closed with, or a crash offset, and fix it.</p>
+  </div>
+  <div class="doc">
+    <nav class="side" aria-label="Wiki pages">
+      <a href="index.html">Wiki</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="getting-started.html">Getting started</a>
+      <a href="settings.html">Settings</a>
+      <a href="performance.html">Performance</a>
+      <a href="errors.html" aria-current="page">Errors and crashes</a>
+      <a href="reporting-bugs.html">Reporting bugs</a>
+    </nav>
+    <div class="prose">
+<div class="hud wide callout"><div class="hud-title"><span>WHERE THE LOGS ARE</span><span></span></div><div class="hud-body"><p><code>logs\play.log</code>: the last run. <code>logs\old\</code>: every run, one file each.</p><p><code>data\7952987A\crashes.log</code>: written when the game crashes, with the crash offset near the end.</p><p>After each run the app shows the code it got and, for a crash, the offset. <b>Tools</b>, <b>Open the logs folder</b> takes you there.</p></div></div>
+      <h2 id="codes">Exit codes</h2>
+      <p>The code can show as a negative number or in hex; type either.</p>
+      <input class="search" type="search" placeholder="Type a code, such as 0x887A0005 or 78" aria-label="Filter the exit codes" data-filter="#codes-table tbody tr" data-empty="#no-code">
+      <table class="data" id="codes-table">
+        <thead><tr><th>Code</th><th>Meaning</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><td><code>0</code></td><td>The game closed normally.</td><td>Nothing to do.</td></tr>
+          <tr><td><code>78</code><br><code>0x4E</code></td><td>The card lacks mesh shaders or Shader Model 6.6.</td><td>A GTX 16xx or RTX card is needed; GTX 10xx and older cannot start the game.</td></tr>
+          <tr><td><code>79</code><br><code>0x4F</code></td><td>A <code>.rpf</code> archive is zero-filled, cut short or unreadable; the game was not started.</td><td>Run <b>Check game files</b>, then copy the archive it names again from your own copy.</td></tr>
+          <tr><td><code>-2005270523</code><br><code>0x887A0005</code></td><td>The graphics device was removed: the card hung or the driver reset.</td><td>Run <b>Tools</b>, <b>NVIDIA shader heap fix</b> (it asks for administrator rights once), then play again. Keep the driver current.</td></tr>
+          <tr><td><code>-2005270522</code><br><code>0x887A0006</code></td><td>The graphics device hung.</td><td>Same as 0x887A0005. If it comes back, <a href="reporting-bugs.html">report it</a> with the log.</td></tr>
+          <tr><td><code>-2147483645</code><br><code>0x80000003</code></td><td>The game stopped on one of its own checks. The offset in <code>data\7952987A\crashes.log</code> says which.</td><td>Look the offset up <a href="#offsets">below</a>.</td></tr>
+          <tr><td><code>-1073741819</code><br><code>0xC0000005</code></td><td>Access violation.</td><td>Read the last lines of <code>crashes.log</code> and <a href="reporting-bugs.html">report it</a> with both logs.</td></tr>
+          <tr><td><code>-1073740791</code><br><code>0xC0000409</code></td><td>The game stopped itself on an error.</td><td>Read the last error in <code>play.log</code>. <code>no host copy of the texture</code> there means memory ran short: see <a href="performance.html#page-file">page file</a>.</td></tr>
+          <tr><td><code>-1073741515</code><br><code>0xC0000135</code></td><td>Windows could not find a library the engine needs.</td><td>Install the <a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Microsoft Visual C++ 2015-2022 Redistributable (x64)</a>.</td></tr>
+          <tr><td><code>-805306369</code><br><code>0xCFFFFFFF</code></td><td>Windows ended the game after it stopped responding: a hang, not a crash.</td><td>Next time wait about 30 seconds before closing it; if it stays frozen, <a href="reporting-bugs.html">report it</a>.</td></tr>
+          <tr><td><code>os error 1455</code></td><td>The paging file is too small to finish the operation.</td><td>Give the page file room: see <a href="performance.html#page-file">page file</a>.</td></tr>
+        </tbody>
+      </table>
+      <p class="empty" id="no-code" hidden>That code is not in the list. <a href="reporting-bugs.html">Report it</a> with the log, and say the code exactly as the app showed it.</p>
+      <h2 id="offsets">Crash offsets for 0x80000003</h2>
+      <p>Open <code>data\7952987A\crashes.log</code> and find the <code>+0x...</code> offset on the <code>#0</code> line near the end.</p>
+      <table class="data">
+        <tr><th>Offset</th><th>When</th><th>What to do</th></tr>
+        <tr><td><code>+0x31f50</code></td><td>A few seconds after the start, while the game loads</td><td>Fixed in 0.4.0: the loading picture now waits for memory the game sets up. Update; if it still happens, report it.</td></tr>
+        <tr><td><code>+0x3e42541</code></td><td>A few seconds after the title screen</td><td>The game folder lacks <code>data\ttdb\graphics\ttdb_graphics.ttpf</code> (34,411,776 bytes). Run <b>Check game files</b> and restore the file from your complete copy.</td></tr>
+        <tr><td><code>+0x247af2d</code></td><td>At once, after changing the resolution</td><td>Set the resolution back to 1920x1080 in <b>Game settings</b>; lower the upscaler's mode instead to render less.</td></tr>
+        <tr><td><code>+0x2473e88</code></td><td>Seconds after the first frame, at a high render size</td><td>Render less: an upscaler mode such as quality or balanced, or lower quality settings.</td></tr>
+        <tr><td>Another offset</td><td></td><td>The <a href="https://github.com/13flixzy12/Scarlett16/blob/main/docs/troubleshooting-and-crashes.md">full crash guide</a> lists more; otherwise <a href="reporting-bugs.html">report it</a>.</td></tr>
+      </table>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <nav aria-label="Footer">
+        <a href="https://github.com/13flixzy12/Scarlett16">GitHub</a>
+        <a href="https://codeberg.org/13flixzy12/Scarlett16">Codeberg mirror</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/issues">Issues</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="https://github.com/13flixzy12/Scarlett16/blob/main/NOTICE">Credits</a>
+      </nav>
+      <span>GPL-3.0-or-later</span>
+    </div>
+    <p>Scarlett16 is based on <a href="https://git.larpcity.xyz/larpcity/larp">LarpCity</a> and the projects credited in NOTICE. No game files, code or assets are included, and the project is not affiliated with or endorsed by the game's developer or publisher.</p>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
