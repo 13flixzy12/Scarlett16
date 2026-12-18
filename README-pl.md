@@ -3,14 +3,22 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="Licencja: GPL-3.0-or-later" src="https://img.shields.io/badge/licencja-GPL--3.0--or--later-7A2CF5?style=for-the-badge"></a>
-  <img alt="Windows 10 / 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-B01FC4?style=for-the-badge&logo=windows&logoColor=white">
-  <img alt="GPU: GTX 16 i RTX" src="https://img.shields.io/badge/GPU-GTX%2016%20%C2%B7%20RTX-F01F5A?style=for-the-badge&logo=nvidia&logoColor=white">
-  <img alt="Polski i angielski" src="https://img.shields.io/badge/UI-PL%20%C2%B7%20EN-FF3B2F?style=for-the-badge">
-  <a href="https://git.larpcity.xyz/larpcity/larp"><img alt="Na bazie LarpCity" src="https://img.shields.io/badge/na%20bazie-LarpCity-C070FF?style=for-the-badge&logo=forgejo&logoColor=white"></a>
+
+[![Licencja: GPL-3.0-or-later](https://img.shields.io/badge/licencja-GPL--3.0--or--later-7A2CF5?style=for-the-badge)](LICENSE) ![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%7C%2011-B01FC4?style=for-the-badge&logo=windows&logoColor=white) ![GPU: GTX 16 i RTX](https://img.shields.io/badge/GPU-GTX%2016%20%C2%B7%20RTX-F01F5A?style=for-the-badge&logo=nvidia&logoColor=white) ![Polski i angielski](https://img.shields.io/badge/UI-PL%20%C2%B7%20EN-FF3B2F?style=for-the-badge) [![Na bazie LarpCity](https://img.shields.io/badge/na%20bazie-LarpCity-C070FF?style=for-the-badge&logo=forgejo&logoColor=white)](https://git.larpcity.xyz/larpcity/larp)
+
 </p>
 
-<p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <b>Polski</b></p>
+<p align="center">
+
+[English](README.md) &nbsp;·&nbsp; **Polski**
+
+</p>
+
+<p align="center">
+
+Kod: [GitHub](https://github.com/13flixzy12/Scarlett16) &nbsp;·&nbsp; [Codeberg](https://codeberg.org/13flixzy12/Scarlett16) (kopia) &nbsp;·&nbsp; pobieranie: [wydania na GitHubie](https://github.com/13flixzy12/Scarlett16/releases)
+
+</p>
 
 **Scarlett16** uruchamia wersję gry z Xbox Series natywnie na Windowsie, z Twojej własnej kopii. Rozwijany pod karty **NVIDIA GTX 16**: programowy ray tracing dla kart
 bez rdzeni RT, światło we wnętrzach bez RT, budżety streamingu pod 6 GB VRAM i kompilacja pipeline'ów, która mieści się
