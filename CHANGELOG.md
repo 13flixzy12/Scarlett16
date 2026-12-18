@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- The pipelines' progress panel shows how many are still waiting (`1234 left`) instead of a time left. The time was
+  guessed from the pace of the last 15 seconds, which swings with what is being made, so it was often far off.
+  `Cache: NONE`.
+
 ## 0.4.0 — 2026-12-18
 
 ### Added

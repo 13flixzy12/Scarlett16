@@ -1510,7 +1510,7 @@ fn progress() {
                 empty_since = None;
             }
             let visible = !hide_banner && (hold || (!startup_only && of >= SHOWN_FROM));
-            let left = left_text(pace.rate().map(|rate| waiting as f64 / rate.max(f64::MIN_POSITIVE)));
+            let left = left_text(waiting);
             if visible && shown.as_ref().is_none_or(|s| (s.0, s.1, s.2.as_str()) != (made, of, left.as_str())) {
                 crate::overlay::show_at_top(progress_panel(made, of, &left, pace.rate()));
                 shown = Some((made, of, left));
@@ -1527,8 +1527,8 @@ fn progress() {
 }
 
 /// How fast the batch is being made: its count over the last
-/// [`Pace::OVER`], for the time left on the progress panel. A count that
-/// drops (a new batch) starts it anew.
+/// [`Pace::OVER`], shown on the progress panel. A count that drops (a new
+/// batch) starts it anew.
 #[derive(Default)]
 struct Pace {
     samples: VecDeque<(Instant, u64)>,
@@ -1559,28 +1559,16 @@ impl Pace {
     }
 }
 
-/// The time left as the panel says it, coarser as it grows so it does not
-/// flicker: to 5 s under a minute, to 10 s under ten minutes, then whole
-/// minutes; "estimating" until there is a rate.
-fn left_text(seconds: Option<f64>) -> String {
-    let Some(s) = seconds.filter(|s| s.is_finite()) else { return "estimating time left".into() };
-    let s = s.max(0.0).round() as u64;
-    if s < 5 {
-        return "almost done".into();
-    }
-    if s < 60 {
-        return format!("about {} s left", s.div_ceil(5) * 5);
-    }
-    if s < 600 {
-        let s = s.div_ceil(10) * 10;
-        return if s % 60 == 0 { format!("about {} min left", s / 60) } else { format!("about {} min {} s left", s / 60, s % 60) };
-    }
-    let m = s.div_ceil(60);
-    if m < 60 { format!("about {m} min left") } else { format!("about {} h {} min left", m / 60, m % 60) }
+/// What is left as the panel says it: the pipelines still waiting. A time
+/// left was guessed from the pace of the last seconds, which swings with
+/// what is being made (a run of heavy pipelines, the title's own work), so
+/// it was often far off; the count is what is known.
+fn left_text(waiting: u64) -> String {
+    if waiting == 0 { "almost done".into() } else { format!("{waiting} left") }
 }
 
 /// The progress panel: the share made in large digits with the count beside
-/// it, a segmented bar in the theme's gradient, and the time left with the
+/// it, a segmented bar in the theme's gradient, and what is left with the
 /// pace under it.
 fn progress_panel(made: u64, of: u64, left: &str, rate: Option<f64>) -> crate::overlay::Panel {
     use crate::overlay::{Band, Panel, Row, Span, Tone};
@@ -2437,21 +2425,16 @@ mod tests {
     }
 
     #[test]
-    fn time_left_is_rounded_up_and_coarser_as_it_grows() {
-        assert_eq!(left_text(None), "estimating time left");
-        assert_eq!(left_text(Some(f64::INFINITY)), "estimating time left");
-        assert_eq!(left_text(Some(3.0)), "almost done");
-        assert_eq!(left_text(Some(41.0)), "about 45 s left");
-        assert_eq!(left_text(Some(150.0)), "about 2 min 30 s left");
-        assert_eq!(left_text(Some(171.0)), "about 3 min left");
-        assert_eq!(left_text(Some(1501.0)), "about 26 min left");
-        assert_eq!(left_text(Some(3900.0)), "about 1 h 5 min left");
+    fn left_is_the_count_still_waiting() {
+        assert_eq!(left_text(0), "almost done");
+        assert_eq!(left_text(1), "1 left");
+        assert_eq!(left_text(58_937), "58937 left");
     }
 
     #[test]
     fn progress_panel_fits_its_columns() {
         for (made, of) in [(0, 0), (1829, 4410), (123_456, 999_999), (5, 5)] {
-            let panel = progress_panel(made, of, &left_text(Some(3900.0)), Some(1234.0));
+            let panel = progress_panel(made, of, &left_text(of - made), Some(1234.0));
             for row in &panel.rows {
                 for span in &row.spans {
                     let width = span.text.chars().count() as u16 * if row.band == crate::overlay::Band::Head && span.column == 0 { 2 } else { 1 };
