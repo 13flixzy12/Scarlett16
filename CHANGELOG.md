@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 — 2026-12-18
 
 ### Changed
 - The F9 panel and the pipelines' progress have a look of their own, in the terminal app's colours: no line around,
