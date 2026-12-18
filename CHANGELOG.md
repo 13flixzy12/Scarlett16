@@ -13,6 +13,9 @@
   2560x1440). Only where the card runs ray tracing itself (ray-tracing tier 1.1, not GTX 16). `LARP_RT_COUNTS=host`
   puts them back, to compare. Ported from Darner (TrustNo1). `Cache: NONE`.
 
+### Fixed
+- One NaN or infinite sample sent to the audio DSP's reverb no longer leaves the reverb silent or broken for the rest
+  of its response: such a sample counts as silence. Ported from VODKA (LarpCity #5132). `Cache: NONE`.
 
 ## 0.5.0 — 2026-12-18
 

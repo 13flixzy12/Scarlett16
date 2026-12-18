@@ -357,7 +357,11 @@ pub mod conv {
         }
 
         pub fn process(&mut self, input: &[f32; BLOCK], gains: [f32; 2], output: &mut [f32]) {
-            self.fft_re[..BLOCK].copy_from_slice(&input[..BLOCK]);
+            // A single NaN or infinity would contaminate every bin and stay
+            // in the ring for the entire response (LarpCity #5132).
+            for (dst, &sample) in self.fft_re[..BLOCK].iter_mut().zip(input) {
+                *dst = if sample.is_finite() { sample } else { 0.0 };
+            }
             self.fft_re[BLOCK..].fill(0.0);
             self.fft_im.fill(0.0);
 
@@ -422,6 +426,35 @@ pub mod conv {
                 let gain = gain_start + gain_step * (i as f32);
                 *dst = re * IFFT_SCALE * gain;
             }
+        }
+    }
+
+    #[cfg(test)]
+    #[test]
+    fn non_finite_input_samples_count_as_silence() {
+        // A two-partition response, so the damaged block's tail reaches the next blocks.
+        let mut ir = vec![0.0; 2 * N];
+        ir[0] = 0.75;
+        ir[3] = -0.5;
+        ir[N + 7] = 0.25;
+        let mut damaged = Convolver::new(&ir).unwrap();
+        let mut clean = Convolver::new(&ir).unwrap();
+        for block in 0..4 {
+            let mut input = [0.0_f32; BLOCK];
+            input[23] = 1.0;
+            input[400] = -0.5;
+            // The same block with its invalid samples as silence: what the damaged stream must give.
+            let silenced = input;
+            if block == 0 {
+                input[0] = f32::NAN;
+                input[99] = f32::INFINITY;
+                input[BLOCK - 1] = f32::NEG_INFINITY;
+            }
+            let (mut got, mut want) = ([0.0_f32; BLOCK], [0.0_f32; BLOCK]);
+            damaged.process(&input, [0.5, 1.0], &mut got);
+            clean.process(&silenced, [0.5, 1.0], &mut want);
+            assert!(got.iter().all(|s| s.is_finite()), "block {block}: a non-finite sample reached the output");
+            assert_eq!(got, want, "block {block}: the output differs from the silenced input's");
         }
     }
 
