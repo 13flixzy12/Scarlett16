@@ -94,7 +94,7 @@ Karty GTX 10xx i starsze nie mają mesh shaderów i nie uruchomią gry (kod 78).
 
 ## Wydajność
 
-<p align="center"><img src="docs/assets/performance-pl.svg" alt="Wydajność 0.5.0: mediana 15,8 FPS bez generowania klatek, najwolniejsze 10% 14,3, minimum 11,7; rozkład 114 pomiarów co 5 sekund; GTX 1660 SUPER, 1920×1080 z FSR „quality”" width="100%"></p>
+<p align="center"><img src="docs/assets/performance-pl.svg" alt="Wydajność 0.5.0: mediana 15,3 FPS bez generowania klatek, najwolniejsze 10% 12,4, minimum 6,9, z 96 minut gry; rozkład 1148 pomiarów co 5 sekund; GTX 1660 SUPER, 1920×1080 z FSR „quality”" width="100%"></p>
 
 Mierzone na komputerze z tabeli wyżej, z ustawieniami poniżej, chyba że wiersz mówi inaczej. Każde nowe wydanie
 porównuję z poprzednim, na tym samym komputerze i z tymi samymi ustawieniami. Liczby to klatki, które gra renderuje
@@ -103,7 +103,7 @@ na sekundę, bez generowania klatek (ono podwaja to, co widać), ze średnich 5-
 
 | Wersja | Mediana | Najwolniejsze 10% | Najniżej | Granie | Co zmieniło się w wydajności |
 |---|---|---|---|---|---|
-| 0.5.0 | 15,8 FPS | 14,3 FPS | 11,7 FPS | 9 min w świecie gry, pierwszy start wersji | późniejsze poprawki światła (uśrednione latarnie, lustra w każdej klatce) i wygląd paneli w grze; bez zmian w szybkości |
+| 0.5.0 | 15,3 FPS | 12,4 FPS | 6,9 FPS | 96 min w świecie gry, jedna sesja prawie dwóch godzin; wolniej w drugiej godzinie, gdy pamięć karty przekracza budżet | późniejsze poprawki światła (uśrednione latarnie, lustra w każdej klatce) i wygląd paneli w grze; bez zmian w szybkości |
 | 0.4.0 | 15,6 FPS | 13,7 FPS | 9,8 FPS | 3,5 min w świecie gry, pierwszy start wersji | nowe światło bez ray tracingu (liczone z klatki, siatka wokseli na jednym wątku CPU) |
 | 0.2.1 | 18,4 FPS | 15,2 FPS | 11,8 FPS | 75 min w mieście, w dzień i w nocy; FSR „performance” (renderowanie 960×544) | działają cienie od lamp (5 programów więcej) |
 

@@ -95,7 +95,7 @@ GTX 10xx and older cards have no mesh shaders and cannot start the game (exit 78
 
 ## Performance
 
-<p align="center"><img src="docs/assets/performance.svg" alt="Performance of 0.5.0: median 15.8 fps without frame generation, slowest tenth 14.3, lowest 11.7; how 114 five-second samples spread; GTX 1660 SUPER, 1920×1080 with FSR quality" width="100%"></p>
+<p align="center"><img src="docs/assets/performance.svg" alt="Performance of 0.5.0: median 15.3 fps without frame generation, slowest tenth 12.4, lowest 6.9, over 96 minutes of play; how 1148 five-second samples spread; GTX 1660 SUPER, 1920×1080 with FSR quality" width="100%"></p>
 
 Measured on the PC above, with the settings below unless a row says otherwise. Each new release is compared with the
 one before it, on the same PC and with the same settings. The numbers are frames the game renders a second, without
@@ -104,7 +104,7 @@ in menus or loading screens.
 
 | Version | Median | Slowest tenth | Lowest | Play | What changed for speed |
 |---|---|---|---|---|---|
-| 0.5.0 | 15.8 fps | 14.3 fps | 11.7 fps | 9 min in the world, the first start of the build | the later light fixes (lamps averaged, mirrors every frame) and the in-game panels' look; no change for speed |
+| 0.5.0 | 15.3 fps | 12.4 fps | 6.9 fps | 96 min in the world, one session of almost two hours; slower in the second hour, when the card's memory runs over its budget | the later light fixes (lamps averaged, mirrors every frame) and the in-game panels' look; no change for speed |
 | 0.4.0 | 15.6 fps | 13.7 fps | 9.8 fps | 3.5 min in the world, the first start of the build | the light without ray tracing is new (estimated from the frame, a voxel grid on one CPU thread) |
 | 0.2.1 | 18.4 fps | 15.2 fps | 11.8 fps | 75 min in the city, day and night; FSR performance (960×544 rendered) | the lamps' shadow traces run (5 more programs) |
 
