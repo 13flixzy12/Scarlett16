@@ -33,7 +33,7 @@ A release comes after a test release was played and measured:
 
 1. Make one or more test releases (`.\scripts\release.ps1 -Version 0.X.Y-test.N`) and play them.
 2. Measure the frame rate as the README's Performance section describes and add the version's row to its table
-   (README.md and README-pl.md). A release without a measurement needs `-Unmeasured` and says so in its notes.
+   (README.md and README.pl.md). A release without a measurement needs `-Unmeasured` and says so in its notes.
 3. Run `.\scripts\release.ps1 -Version 0.X.Y -Summary '<what it brings>'`. It turns the changelog's
    `## Unreleased` into `## 0.X.Y — <date>`, sets `$script:AppVersion`, commits both as `Version 0.X.Y: …`, builds
    the package from that commit and checks both zips: the number, the commit, the shipped `options.ini`, and

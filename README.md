@@ -3,22 +3,14 @@
 </p>
 
 <p align="center">
-
-[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-7A2CF5?style=for-the-badge)](LICENSE) ![Windows 10 / 11](https://img.shields.io/badge/Windows-10%20%7C%2011-B01FC4?style=for-the-badge&logo=windows&logoColor=white) ![GPU: GTX 16 and RTX](https://img.shields.io/badge/GPU-GTX%2016%20%C2%B7%20RTX-F01F5A?style=for-the-badge&logo=nvidia&logoColor=white) ![English and Polish](https://img.shields.io/badge/UI-EN%20%C2%B7%20PL-FF3B2F?style=for-the-badge) [![Based on LarpCity](https://img.shields.io/badge/based%20on-LarpCity-C070FF?style=for-the-badge&logo=forgejo&logoColor=white)](https://git.larpcity.xyz/larpcity/larp)
-
+  <a href="LICENSE"><img alt="License: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-7A2CF5?style=for-the-badge"></a>
+  <img alt="Windows 10 / 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-B01FC4?style=for-the-badge&logo=windows&logoColor=white">
+  <img alt="GPU: GTX 16 and RTX" src="https://img.shields.io/badge/GPU-GTX%2016%20%C2%B7%20RTX-F01F5A?style=for-the-badge&logo=nvidia&logoColor=white">
+  <img alt="English and Polish" src="https://img.shields.io/badge/UI-EN%20%C2%B7%20PL-FF3B2F?style=for-the-badge">
+  <a href="https://git.larpcity.xyz/larpcity/larp"><img alt="Based on LarpCity" src="https://img.shields.io/badge/based%20on-LarpCity-C070FF?style=for-the-badge&logo=forgejo&logoColor=white"></a>
 </p>
 
-<p align="center">
-
-**English** &nbsp;·&nbsp; [Polski](README-pl.md)
-
-</p>
-
-<p align="center">
-
-Code: [GitHub](https://github.com/13flixzy12/Scarlett16) &nbsp;·&nbsp; [Codeberg](https://codeberg.org/13flixzy12/Scarlett16) (mirror) &nbsp;·&nbsp; downloads: [GitHub releases](https://github.com/13flixzy12/Scarlett16/releases)
-
-</p>
+<p align="center"><b>English</b> &nbsp;·&nbsp; <a href="README.pl.md">Polski</a> &nbsp;|&nbsp; <a href="https://github.com/13flixzy12/Scarlett16">GitHub</a> &nbsp;·&nbsp; <a href="https://codeberg.org/13flixzy12/Scarlett16">Codeberg</a></p>
 
 **Scarlett16** runs the Xbox Series version of a game natively on Windows, from a copy you supply. Developed for **NVIDIA GTX 16** cards: software ray tracing for cards
 without RT cores, light indoors without RT, streaming budgets for 6 GB of VRAM and pipeline compilation that fits in
