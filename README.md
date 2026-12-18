@@ -26,6 +26,7 @@ shader cache, settings or saves.
 ## Contents
 
 - [Preview](#preview)
+- [What's in Scarlett16](#whats-in-scarlett16)
 - [How it works](#how-it-works)
 - [Tuned for GTX 16](#tuned-for-gtx-16)
 - [Requirements](#requirements)
@@ -64,6 +65,10 @@ shader cache, settings or saves.
   </tr>
 </table>
 
+## What's in Scarlett16
+
+<p align="center"><img src="docs/assets/features.svg" alt="What’s in Scarlett16: software ray tracing (2682 of 2682 compute programs translate), light indoors, 6 GB VRAM (1700 MB streaming budget), 16 GB RAM (8 compile workers), game file check (208.6 GB in 5 s), updates that keep it all, 11 game settings, live game screen, English and Polski" width="100%"></p>
+
 ## How it works
 
 <p align="center"><img src="docs/assets/pipeline.svg" alt="Your game files, the larp engine, the GTX 16 layer, Windows and D3D12" width="100%"></p>
@@ -73,7 +78,7 @@ makes into the console's system libraries. On a GTX 16 card the ray-traced passe
 
 ## Tuned for GTX 16
 
-<p align="center"><img src="docs/assets/features.svg" alt="Software ray tracing (2682 of 2682 compute programs translate), light indoors, 6 GB VRAM (1700 MB streaming budget), 16 GB RAM (8 compile workers), game file check (208.6 GB in 5 s), updates that keep it all, 11 game settings, live game screen, English and Polski" width="100%"></p>
+<p align="center"><img src="docs/assets/gtx16.svg" alt="Tuned for GTX 16: software ray tracing in shaders (no RT cores), light without RT on a voxel grid, reflections without black tiles, a 1700 MB streaming budget on 6 GB cards, the NVIDIA shader heap fix (no 0x887A0005), detail by frame rate (15–19 fps), 8 compile workers with 16 GB of RAM, mesh shaders at Shader Model 6.6, FSR quality with XeSS frame generation 2x" width="100%"></p>
 
 ## Requirements
 

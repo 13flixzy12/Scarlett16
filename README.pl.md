@@ -26,6 +26,7 @@ cache shaderów, ustawień ani zapisów.
 ## Spis treści
 
 - [Podgląd](#podgląd)
+- [Co jest w Scarlett16](#co-jest-w-scarlett16)
 - [Jak to działa](#jak-to-działa)
 - [Pod karty GTX 16](#pod-karty-gtx-16)
 - [Wymagania](#wymagania)
@@ -62,6 +63,10 @@ cache shaderów, ustawień ani zapisów.
   </tr>
 </table>
 
+## Co jest w Scarlett16
+
+<p align="center"><img src="docs/assets/features-pl.svg" alt="Co jest w Scarlett16: programowy ray tracing (tłumaczy się 2682 z 2682 programów compute), światło we wnętrzach, 6 GB VRAM (budżet 1700 MB), 16 GB RAM (8 wątków kompilacji), sprawdzanie plików (208,6 GB w 5 s), aktualizacje bez strat, 11 ustawień gry, podgląd na żywo, English i Polski" width="100%"></p>
+
 ## Jak to działa
 
 <p align="center"><img src="docs/assets/pipeline-pl.svg" alt="Twoje pliki gry, silnik larp, warstwa GTX 16, Windows i D3D12" width="100%"></p>
@@ -72,7 +77,7 @@ bo karta nie ma rdzeni RT.
 
 ## Pod karty GTX 16
 
-<p align="center"><img src="docs/assets/features-pl.svg" alt="Programowy ray tracing (tłumaczy się 2682 z 2682 programów compute), światło we wnętrzach, 6 GB VRAM (budżet 1700 MB), 16 GB RAM (8 wątków kompilacji), sprawdzanie plików (208,6 GB w 5 s), aktualizacje bez strat, 11 ustawień gry, podgląd na żywo, English i Polski" width="100%"></p>
+<p align="center"><img src="docs/assets/gtx16-pl.svg" alt="Pod karty GTX 16: programowy ray tracing w shaderach (bez rdzeni RT), światło bez RT na siatce wokseli, odbicia bez czarnych płatów, budżet streamingu 1700 MB na kartach 6 GB, poprawka heapu shaderów NVIDIA (bez 0x887A0005), detale według FPS (15–19), 8 wątków kompilacji przy 16 GB RAM, mesh shadery w Shader Model 6.6, FSR „quality” z generowaniem klatek XeSS 2x" width="100%"></p>
 
 ## Wymagania
 
