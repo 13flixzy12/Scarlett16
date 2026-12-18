@@ -12,6 +12,15 @@
   guessed from the pace of the last 15 seconds, which swings with what is being made, so it was often far off.
   `Cache: NONE`.
 
+### Fixed
+- Light without ray tracing, later fixes from Darner (TrustNo1): street lamps no longer make the ground and cars
+  around them pump at night (the light estimate averages every texel of a cell and keeps half of the frame before);
+  people and cars leave no dark or bright trails at dusk (the title's leftover light is held to the estimate,
+  `LARP_AMBIENT_MOST`, `LARP_AMBIENT_HOLD`) and no stale colour where the estimate is the light; mirrors get the
+  room's light on every frame instead of almost never; reflections without the scene's depth are bounded by default
+  (`LARP_AMBIENT_SPECULAR_BOUND=0` turns it off), and the alpha layer's sky reflections are guarded as the opaque
+  one's. `Cache: NONE`.
+
 ## 0.4.0 — 2026-12-18
 
 ### Added
