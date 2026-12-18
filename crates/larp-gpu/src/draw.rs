@@ -4932,6 +4932,7 @@ impl State {
         }
         if self.sky_miss_left_out(p) {
             once!("reflections' miss program left out for opaque surfaces: ray tracing off (LARP_RAYMISS_KEEP=1 runs it)");
+            self.clear_miss_image(list, p);
             return;
         }
         if !self.bind(list, p, true) {
@@ -7848,6 +7849,7 @@ impl State {
         }
         if kind == DISPATCH && self.sky_miss_left_out(p) {
             once!("reflections' miss program left out for opaque surfaces: ray tracing off (LARP_RAYMISS_KEEP=1 runs it)");
+            self.clear_miss_image(list, p);
             return false;
         }
         let len = u64::from(stride) * u64::from(max.max(1));
