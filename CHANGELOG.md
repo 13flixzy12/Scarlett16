@@ -15,6 +15,10 @@
 - The audio DSP's reverb (convolution) runs with AVX2 and FMA where the processor has them: 1.5-1.7x faster a
   block on a Ryzen 5 3600 (32 partitions 30.6 to 18.1 us, 64 partitions 42.2 to 27.4 us), the same sound as the plain
   code. `LARP_DSP_SIMD=0` keeps the plain code. Ported from VODKA. `Cache: NONE`.
+- XMA audio is turned into sound (the inverse transform and the overlap of blocks) with AVX2 and FMA where the
+  processor has them: 1.23-1.33x faster a block on a Ryzen 5 3600, the same samples to the bit as the plain code, also
+  for real XMA2 packets checked against FFmpeg. `LARP_XMA_SIMD=0` keeps the plain code. Ported from VODKA.
+  `Cache: NONE`.
 
 ### Fixed
 - One NaN or infinite sample sent to the audio DSP's reverb no longer leaves the reverb silent or broken for the rest
