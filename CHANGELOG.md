@@ -19,6 +19,9 @@
   processor has them: 1.23-1.33x faster a block on a Ryzen 5 3600, the same samples to the bit as the plain code, also
   for real XMA2 packets checked against FFmpeg. `LARP_XMA_SIMD=0` keeps the plain code. Ported from VODKA.
   `Cache: NONE`.
+- XMA audio decodes about 1.5x faster on a Ryzen 5 3600 (real mono and stereo XMA2 frames: 352/323 to 207/232 ms and
+  647/625 to 412/412 ms for 20,000 rounds), with the same samples: the decoder reads its bits 64 at a time instead of
+  five bytes for every read, and turns samples to 16 bits eight at a time. Ported from VODKA. `Cache: NONE`.
 
 ### Fixed
 - One NaN or infinite sample sent to the audio DSP's reverb no longer leaves the reverb silent or broken for the rest
