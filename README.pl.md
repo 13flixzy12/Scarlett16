@@ -36,6 +36,7 @@ cache shaderów, ustawień ani zapisów.
 - [Opcje](#opcje)
 - [Kody wyjścia i crashe](#kody-wyjścia-i-crashe)
 - [Budowanie ze źródeł](#budowanie-ze-źródeł)
+- [Wsparcie](#wsparcie)
 - [Licencja i podziękowania](#licencja-i-podziękowania)
 
 ## Podgląd
@@ -211,6 +212,10 @@ i Windows SDK; jego `dxc.exe` kompiluje shadery zastępcze (inny wskażesz zmien
 Zgłoszenia błędów: dołącz `logs\old\play-*.log` i `data\7952987A\crashes.log`, nigdy plików gry ani zapisów.
 Jak pomóc: [CONTRIBUTING.md](CONTRIBUTING.md); zasady dla kontrybutorów są w [AGENTS.md](AGENTS.md), sprawy
 bezpieczeństwa w [SECURITY.md](SECURITY.md).
+
+## Wsparcie
+
+Scarlett16 powstaje po godzinach. Jeśli uruchamia Twoją grę, możesz [postawić mi kawę](https://buymeacoffee.com/13flixzy12).
 
 ## Licencja i podziękowania
 

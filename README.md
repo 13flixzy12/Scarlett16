@@ -37,6 +37,7 @@ shader cache, settings or saves.
 - [Exit codes and crashes](#exit-codes-and-crashes)
 - [Building from source](#building-from-source)
 - [Repository layout](#repository-layout)
+- [Support](#support)
 - [Contributing and security](#contributing-and-security)
 - [Credits and license](#credits-and-license)
 
@@ -219,6 +220,10 @@ distro/Scarlett16/     the player package: scarlett16.cmd, the terminal app (bin
 scripts/              check.ps1, build-package.ps1, get-runtimes.ps1
 docs/                 the crash guide, agent and contributor rules, README graphics
 ```
+
+## Support
+
+Scarlett16 is made in free time. If it runs your game, you can [buy me a coffee](https://buymeacoffee.com/13flixzy12).
 
 ## Contributing and security
 
