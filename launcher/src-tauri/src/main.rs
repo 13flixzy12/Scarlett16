@@ -1,0 +1,208 @@
+//! Scarlett16's desktop app. The window is the web UI in `../src`; these commands are what it
+//! asks of the PC: the package's folder and files, the card, the last session, and starting the
+//! game. The game itself still starts through `scarlett16.cmd -Play`, the launcher's tested path
+//! (its engine variables, the RTX/GTX choice, the logs), in its own terminal window.
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
+mod ini;
+mod session;
+
+use serde::Serialize;
+use std::collections::BTreeMap;
+use std::path::{Path, PathBuf};
+use std::process::Command;
+use std::sync::OnceLock;
+
+const TITLE_ID: &str = "7952987A";
+
+/// The package's folder: `SCARLETT16_ROOT` when set (development), else the folder of this
+/// program, which ships beside `scarlett16.cmd`.
+fn root() -> PathBuf {
+    if let Some(r) = std::env::var_os("SCARLETT16_ROOT").filter(|v| !v.is_empty()) {
+        return PathBuf::from(r);
+    }
+    std::env::current_exe().ok().and_then(|p| p.parent().map(Path::to_path_buf)).unwrap_or_default()
+}
+
+fn settings_path(root: &Path) -> PathBuf {
+    root.join("data").join(TITLE_ID).join("settings.ini")
+}
+
+#[derive(Serialize)]
+struct Info {
+    root: String,
+    version: String,
+    game_dir: Option<String>,
+    package_ok: bool,
+}
+
+/// The app version the launcher script carries (`$script:AppVersion = '…'`).
+fn app_version(root: &Path) -> String {
+    let script = std::fs::read_to_string(root.join("bin").join("scarlett16.ps1")).unwrap_or_default();
+    script
+        .lines()
+        .find_map(|l| l.trim().strip_prefix("$script:AppVersion = '").and_then(|r| r.split('\'').next()))
+        .unwrap_or("?")
+        .to_owned()
+}
+
+#[tauri::command]
+fn info() -> Info {
+    let r = root();
+    let game_dir = std::fs::read_to_string(r.join("game-dir.txt")).ok().map(|s| s.trim().to_owned()).filter(|s| !s.is_empty());
+    Info {
+        version: app_version(&r),
+        package_ok: r.join("scarlett16.cmd").is_file() && r.join("engine").join("larp.exe").is_file(),
+        game_dir,
+        root: r.display().to_string(),
+    }
+}
+
+#[derive(Serialize, Clone, Default)]
+struct Hardware {
+    gpu: String,
+    vram_gb: Option<f64>,
+    driver: Option<String>,
+    cpu: String,
+    ram_gb: Option<f64>,
+}
+
+/// The card, driver, processor and memory, read once as the launcher reads them (the driver's
+/// registry key for the real VRAM: Win32_VideoController stops at 4 GB).
+#[tauri::command]
+fn hardware() -> Hardware {
+    static HW: OnceLock<Hardware> = OnceLock::new();
+    HW.get_or_init(|| {
+        let script = r#"$ErrorActionPreference='SilentlyContinue'
+$g = Get-CimInstance Win32_VideoController | Where-Object { $_.Name -match 'NVIDIA|GeForce|Radeon|AMD|Arc' } | Select-Object -First 1
+$v = $null; $d = $null
+if ($g) {
+  if ($g.Name -match 'NVIDIA|GeForce') { $x = ($g.DriverVersion -replace '\.', ''); if ($x.Length -ge 5) { $x = $x.Substring($x.Length - 5); $d = $x.Substring(0,3) + '.' + $x.Substring(3) } }
+  foreach ($k in Get-ChildItem 'HKLM:\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}') { $p = Get-ItemProperty $k.PSPath; if ($p -and $p.DriverDesc -eq $g.Name -and $p.'HardwareInformation.qwMemorySize') { $v = [math]::Round([double]$p.'HardwareInformation.qwMemorySize' / 1GB, 1) } }
+}
+$os = Get-CimInstance Win32_OperatingSystem
+$cpu = ((Get-CimInstance Win32_Processor | Select-Object -First 1).Name -replace '\s+', ' ').Trim()
+[pscustomobject]@{ gpu = $(if ($g) { $g.Name.Trim() } else { '' }); vram_gb = $v; driver = $d; cpu = $cpu; ram_gb = [math]::Round($os.TotalVisibleMemorySize / 1MB, 1) } | ConvertTo-Json -Compress"#;
+        let out = hidden(Command::new("powershell").args(["-NoProfile", "-NonInteractive", "-Command", script])).output();
+        let Ok(out) = out else { return Hardware::default() };
+        let v: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap_or_default();
+        Hardware {
+            gpu: v["gpu"].as_str().unwrap_or("").to_owned(),
+            vram_gb: v["vram_gb"].as_f64(),
+            driver: v["driver"].as_str().map(str::to_owned),
+            cpu: v["cpu"].as_str().unwrap_or("").to_owned(),
+            ram_gb: v["ram_gb"].as_f64(),
+        }
+    })
+    .clone()
+}
+
+/// No console window for a helper process.
+fn hidden(cmd: &mut Command) -> &mut Command {
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        cmd.creation_flags(0x0800_0000);
+    }
+    cmd
+}
+
+#[tauri::command]
+fn options() -> BTreeMap<String, String> {
+    ini::read(&root().join("options.ini"))
+}
+
+#[tauri::command]
+fn set_options(changes: BTreeMap<String, String>) -> Result<(), String> {
+    ini::write(&root().join("options.ini"), &changes)
+}
+
+#[tauri::command]
+fn game_settings() -> BTreeMap<String, String> {
+    ini::read(&settings_path(&root()))
+}
+
+#[tauri::command]
+fn set_game_settings(changes: BTreeMap<String, String>) -> Result<(), String> {
+    let path = settings_path(&root());
+    if !path.is_file() {
+        return Err("No game settings yet: run the setup first.".to_owned());
+    }
+    ini::write(&path, &changes)
+}
+
+#[tauri::command]
+fn last_session() -> Option<session::Session> {
+    session::last(&root())
+}
+
+/// Pipelines in the warm list (`cache\pipelines\blobs\warm-manifest-v1.bin`: a 40-byte header,
+/// then 32 bytes each): the ones the game does not wait for at the next start.
+#[tauri::command]
+fn pipelines() -> Option<u64> {
+    let p = root().join("cache").join("pipelines").join("blobs").join("warm-manifest-v1.bin");
+    std::fs::metadata(p).ok().map(|m| m.len().saturating_sub(40) / 32)
+}
+
+/// Starts the game through the launcher's own path, in its terminal window.
+#[tauri::command]
+fn play(intro: bool) -> Result<(), String> {
+    start_in_terminal(&format!("scarlett16.cmd -Play{}", if intro { " -Intro" } else { "" }))
+}
+
+/// `cmd /c start "Scarlett16" <line>` in the package's folder: a terminal window of its own.
+/// The line goes to cmd as written (`raw_arg`): its quoting is cmd's, not a C program's.
+fn start_in_terminal(line: &str) -> Result<(), String> {
+    let mut cmd = Command::new("cmd");
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        cmd.raw_arg(format!("/c start \"Scarlett16\" {line}"));
+    }
+    hidden(cmd.current_dir(root())).spawn().map(|_| ()).map_err(|e| e.to_string())
+}
+
+/// Opens one of the package's folders or files in Windows.
+#[tauri::command]
+fn open(what: String) -> Result<(), String> {
+    let r = root();
+    let target = match what.as_str() {
+        "logs" => r.join("logs").join("old"),
+        "options" => r.join("options.ini"),
+        "folder" => r.clone(),
+        _ => return Err(format!("nothing to open as {what}")),
+    };
+    Command::new("explorer").arg(target).spawn().map(|_| ()).map_err(|e| e.to_string())
+}
+
+/// Runs one of the launcher's tools in its terminal window (`scarlett16.cmd` keeps their logic).
+#[tauri::command]
+fn tool(name: String) -> Result<(), String> {
+    let file = match name.as_str() {
+        "nvidia" => "fix-nvidia-crash-ADMIN.cmd",
+        "shader-cache" => "clear-shader-cache.cmd",
+        "xess" => "download-xess.cmd",
+        "menu" => "scarlett16.cmd",
+        _ => return Err(format!("no tool {name}")),
+    };
+    start_in_terminal(file)
+}
+
+fn main() {
+    tauri::Builder::default()
+        .invoke_handler(tauri::generate_handler![
+            info,
+            hardware,
+            options,
+            set_options,
+            game_settings,
+            set_game_settings,
+            last_session,
+            pipelines,
+            play,
+            open,
+            tool
+        ])
+        .run(tauri::generate_context!())
+        .expect("the Scarlett16 window could not start");
+}
