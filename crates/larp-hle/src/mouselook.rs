@@ -53,10 +53,21 @@ const HUD_SHOP_MENU: u32 = 0x4ce0_2008;
 const DEFAULT_SENS: f32 = 0.0015;
 /// Counts older than this when the look runs again are dropped: the
 /// cameras did not run (a map, a cut-scene), and the camera must not jump.
+/// The least of the limit: on a slow card it grows with the frame (see
+/// [`stale_after_us`]).
 const STALE_US: u64 = 100_000;
 /// If `look_pull` has not run for this long while captured in-world, the title
 /// has locked the gameplay camera (e.g. hotwiring, lockpicking, fishing).
+/// The least of the limit, as [`STALE_US`] (see [`locked_after_us`]).
 const MINIGAME_LOCK_US: u64 = 250_000;
+/// The most either limit grows to on a slow frame rate.
+const STALE_MOST_US: u64 = 500_000;
+const MINIGAME_LOCK_MOST_US: u64 = 1_000_000;
+/// Gaps between runs of the look shorter than this are a second camera in
+/// the same tick, not a frame.
+const SAME_TICK_GAP_US: u64 = 2_000;
+/// The longest gap one run adds to the typical frame (a pause counts as this).
+const GAP_MOST_US: u64 = 250_000;
 
 /// Two `i32` mouse counters packed into one `AtomicU64` so `(dx, dy)` are
 /// always accumulated and drained as an indivisible pair without diagonal tearing.
@@ -117,6 +128,10 @@ static STICK_DELTA: AtomicPair = AtomicPair::new();
 /// and counts it took: a second camera blending in during the same engine tick
 /// (or within 1.5 ms) gets the same counts.
 static LAST_LOOK_US: AtomicU64 = AtomicU64::new(0);
+/// The typical gap between frames' runs of the look (µs, smoothed; 0 before
+/// the first): at about 10 FPS a frame is 100 ms, as long as [`STALE_US`],
+/// and the counts of most frames were dropped (Scarlett16 #1).
+static LOOK_GAP_US: AtomicU64 = AtomicU64::new(0);
 static LATCH: std::sync::Mutex<(usize, u64, u32, i32, i32)> = std::sync::Mutex::new((0, 0, 0, 0, 0));
 /// The window raw input was registered for (fallback path when dedicated raw thread is off).
 static RAW_WINDOW: AtomicUsize = AtomicUsize::new(0);
@@ -350,11 +365,16 @@ impl TickLock {
 fn take_delta(block: usize, engine_ms: u32, scale: [f32; 2]) -> (i32, i32) {
     let now = now_us();
     let last = LAST_LOOK_US.swap(now, Ordering::Relaxed);
+    let gap = now.saturating_sub(last);
+    let typical = LOOK_GAP_US.load(Ordering::Relaxed);
+    if last != 0 {
+        LOOK_GAP_US.store(next_gap_us(typical, gap), Ordering::Relaxed);
+    }
     if !CAPTURED.load(Ordering::Relaxed)
         || RIGHT_STICK_OVERRIDE.load(Ordering::Relaxed)
         || STICK_ROUTED.load(Ordering::Relaxed)
         || radial_wheel_active()
-        || now.saturating_sub(last) > STALE_US
+        || gap > stale_after_us(typical)
     {
         discard_raw();
         return (0, 0);
@@ -405,7 +425,33 @@ pub(crate) fn camera_locked_for_minigame() -> bool {
         return true;
     }
     let last = LAST_LOOK_US.load(Ordering::Relaxed);
-    last != 0 && now_us().saturating_sub(last) >= MINIGAME_LOCK_US
+    last != 0 && now_us().saturating_sub(last) >= locked_after_us(LOOK_GAP_US.load(Ordering::Relaxed))
+}
+
+/// How long counts wait for the look before they are dropped, when its runs
+/// are typically `gap_us` apart: three frames, never under [`STALE_US`] nor
+/// over [`STALE_MOST_US`]. At 60 FPS that is the 100 ms it always was; at
+/// 10 FPS (a 100 ms frame) 300 ms, so a frame's counts are kept.
+fn stale_after_us(gap_us: u64) -> u64 {
+    gap_us.saturating_mul(3).clamp(STALE_US, STALE_MOST_US)
+}
+
+/// How long the look may not run before the camera counts as locked by a
+/// minigame, when its runs are typically `gap_us` apart: four frames, never
+/// under [`MINIGAME_LOCK_US`] nor over [`MINIGAME_LOCK_MOST_US`].
+fn locked_after_us(gap_us: u64) -> u64 {
+    gap_us.saturating_mul(4).clamp(MINIGAME_LOCK_US, MINIGAME_LOCK_MOST_US)
+}
+
+/// The typical gap between frames' runs of the look after one `gap_us` long:
+/// an eighth of the way to it. A second camera in the same tick changes
+/// nothing, and a pause counts as [`GAP_MOST_US`].
+fn next_gap_us(typical: u64, gap_us: u64) -> u64 {
+    if gap_us < SAME_TICK_GAP_US {
+        return typical;
+    }
+    let gap = gap_us.min(GAP_MOST_US);
+    if typical == 0 { gap } else { (typical * 7 + gap) / 8 }
 }
 
 fn discard_raw() {
@@ -1789,7 +1835,67 @@ unsafe fn install_menus(base: usize) {
 
 #[cfg(test)]
 mod tests {
-    use super::{AtomicPair, MouseOwner, mouse_owner, rect_inside, registered_raw_devices, share_latched, window_class};
+    use super::{
+        AtomicPair, GAP_MOST_US, MINIGAME_LOCK_MOST_US, MINIGAME_LOCK_US, MouseOwner, STALE_MOST_US, STALE_US,
+        locked_after_us, mouse_owner, next_gap_us, rect_inside, registered_raw_devices, share_latched,
+        stale_after_us, window_class,
+    };
+
+    /// Runs of the look `gaps` (µs) apart, as `take_delta` takes them: for
+    /// each, whether its counts were kept, and the typical gap after it.
+    fn looks(mut typical: u64, gaps: &[u64]) -> (Vec<bool>, u64) {
+        let kept = gaps
+            .iter()
+            .map(|&gap| {
+                let kept = gap <= stale_after_us(typical);
+                typical = next_gap_us(typical, gap);
+                kept
+            })
+            .collect();
+        (kept, typical)
+    }
+
+    #[test]
+    fn at_sixty_fps_the_limits_are_as_they_were() {
+        let (kept, typical) = looks(0, &[16_667; 120]);
+        assert!(kept.iter().all(|&k| k));
+        assert_eq!(stale_after_us(typical), STALE_US);
+        assert_eq!(locked_after_us(typical), MINIGAME_LOCK_US);
+        // A map or a cut-scene: the counts from before it are dropped.
+        assert_eq!(looks(typical, &[400_000]).0, [false]);
+    }
+
+    #[test]
+    fn at_ten_fps_every_frames_counts_are_kept() {
+        // Frames of 95-115 ms: with a fixed 100 ms limit about half were dropped.
+        let gaps: Vec<u64> = (0..120).map(|i| 95_000 + (i * 7_919) % 20_001).collect();
+        let (kept, typical) = looks(0, &gaps);
+        assert!(kept.iter().all(|&k| k), "{kept:?}");
+        assert!(stale_after_us(typical) >= 280_000, "{typical}");
+        // A 250 ms hitch is no minigame; a camera idle for a second is.
+        assert!(locked_after_us(typical) > 250_000);
+        assert!(locked_after_us(typical) <= MINIGAME_LOCK_MOST_US);
+        // The camera still must not jump after a map at this rate.
+        assert_eq!(looks(typical, &[2_000_000]).0, [false]);
+    }
+
+    #[test]
+    fn a_drop_from_sixty_to_ten_fps_loses_only_the_first_frames() {
+        let (_, typical) = looks(0, &[16_667; 60]);
+        let (kept, _) = looks(typical, &[105_000; 30]);
+        let lost = kept.iter().take_while(|&&k| !k).count();
+        assert!(lost <= 3, "{kept:?}");
+        assert!(kept[lost..].iter().all(|&k| k), "{kept:?}");
+    }
+
+    #[test]
+    fn a_second_camera_and_a_pause_move_the_typical_gap_little() {
+        assert_eq!(next_gap_us(16_667, 300), 16_667);
+        assert_eq!(next_gap_us(0, 30_000_000), GAP_MOST_US);
+        let after_pause = next_gap_us(16_667, 30_000_000);
+        assert!(after_pause < 50_000, "{after_pause}");
+        assert!(stale_after_us(u64::MAX) == STALE_MOST_US && locked_after_us(u64::MAX) == MINIGAME_LOCK_MOST_US);
+    }
 
     #[test]
     fn mouse_owner_tells_ours_from_another_window_or_none() {
