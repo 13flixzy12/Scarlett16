@@ -133,6 +133,7 @@ const RUNTIME_ONLY: &[&str] = &[
     "LARP_DSP_SIMD",
     "LARP_XMA_SIMD",
     "LARP_LATEWARP_PATH",
+    "LARP_EVEN_PACE",
 ];
 /// Nor do those with these prefixes.
 const RUNTIME_ONLY_PREFIXES: [&str; 3] = ["LARP_PRELOAD_", "LARP_LOG_", "LARP_FRAME_WARP"];

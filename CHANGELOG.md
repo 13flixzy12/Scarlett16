@@ -30,6 +30,8 @@
   which mouse movement counted as old, so most of it was dropped and the camera barely turned, and a hitch over 250 ms
   handed the mouse to the right stick as in a minigame. Both limits now grow with the typical frame (three and four
   frames, up to 0.5 s and 1 s); at 30 FPS and above they stay as they were. Scarlett16 #1. `Cache: NONE`.
+- `LARP_EVEN_PACE` no longer changes the shaders' cache key: it only paces frames, and setting it made the game
+  prepare its pipelines again. `Cache: NONE`.
 
 ## 0.5.0 — 2026-12-18
 
