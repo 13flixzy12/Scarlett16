@@ -25,6 +25,11 @@
 - Frames are no longer held for an even pace below the frame-rate cap: the hold made each frame wait for the
   typical length of the ones before it, and on a GTX 1660 SUPER at about 17 FPS the game ran smoother without it,
   as VODKA paces. `LARP_EVEN_PACE=1` turns the hold back on. `Cache: NONE`.
+- Frame pacing as in VODKA: each frame event (frame start, vertical blank, flip) keeps a clock of its own, and
+  after a late frame its clock starts again from then, so the next frame is a whole interval away. On the fixed grid
+  before, the next tick could come at once, a short frame right after a long one. Waits end at a set time with the
+  sleep's overshoot measured. `LARP_FLIP_REBASE=0` keeps the fixed grid. Ported from VODKA (adapted from
+  recompdev/tequila). `Cache: NONE`.
 
 ### Fixed
 - One NaN or infinite sample sent to the audio DSP's reverb no longer leaves the reverb silent or broken for the rest
