@@ -6,9 +6,10 @@
 - RTX cards play with hardware ray tracing: `ray_tracing = auto` in `options.ini` (the default) runs the engine's own
   ray tracing on an RTX card and the software path with its light fixes on GTX 16 (`hardware` and `software` choose
   one). On hardware, the first start writes RTX game settings (1920x1080, DLSS Quality, DLSS frame generation 2x) over
-  the shipped GTX ones, only if the player has not changed them (`presets\rtx\settings.ini`), and an MFG Unlocker
-  the player put in `engine\mfg\MFGUnlocker.dll` is loaded (DLSS frame generation on RTX 20/30). `Cache: FULL` on RTX
-  cards (the shaders translate without `LARP_SOFT_RT`); none on GTX 16.
+  the shipped GTX ones, only if the player has not changed them (`presets\rtx\settings.ini`), and the MFG Unlocker
+  1.7.3 (DLSS frame generation on RTX 20/30) is downloaded from its author's GitHub the first time, SHA-256 checked
+  (`bin\download-mfg.ps1`), and loaded. `Cache: FULL` on RTX cards (the shaders translate without `LARP_SOFT_RT`);
+  none on GTX 16.
 
 ### Changed
 - The D3D12 runtime's background compile threads ("D3D Background Thread", where the card driver compiles shaders

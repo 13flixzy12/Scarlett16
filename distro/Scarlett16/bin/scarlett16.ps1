@@ -694,8 +694,12 @@ function Invoke-Game([switch]$Intro) {
         # Detail distance that follows the frame rate (15-19 fps target, between 0.6 and 0.8)
         $env:LARP_DYN_LOD = '15,19,0.6,0.8'
     } else {
-        # The MFG Unlocker, where the player put it: DLSS frame generation on RTX 20/30, up to 4x on RTX 40/50.
+        # The MFG Unlocker: DLSS frame generation on RTX 20/30, up to 4x on RTX 40/50. Downloaded from its author's
+        # GitHub the first time (bin\download-mfg.ps1, SHA-256 checked); without it the game starts all the same.
         $mfgUnlocker = Join-Path $engine 'mfg\MFGUnlocker.dll'
+        if (-not (Test-Path -LiteralPath $mfgUnlocker)) {
+            try { & (Join-Path $bin 'download-mfg.ps1') | Out-Host } catch { Write-Host (T "MFG-Unlocker not downloaded: $($_.Exception.Message)" "MFG-Unlocker nie pobrany: $($_.Exception.Message)") }
+        }
         if (Test-Path -LiteralPath $mfgUnlocker) { $env:LARP_MFG_UNLOCKER = $mfgUnlocker }
     }
     # Streaming: crowds keep the game's own budget; kept texture levels 64 MB
