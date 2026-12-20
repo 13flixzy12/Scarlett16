@@ -194,7 +194,7 @@ fn next_tick(kind: u32) -> (u64, Duration) {
     )
 }
 
-/// Even pacing (`LARP_EVEN_PACE`, on; `0` turns it off). Below the cap a frame
+/// Even pacing (`LARP_EVEN_PACE`, off; `1` turns it on). Below the cap a frame
 /// begins as soon as the last ends, so its length is the work's: on a GTX 1660 at about 25
 /// fps one frame took 25 ms and the next 45 (the change from one to the next: 95th
 /// percentile 26-35 ms), which shows as judder at any rate. A frame that would begin sooner
@@ -216,9 +216,10 @@ static PACE: Mutex<Pace> = Mutex::new(Pace { last: None, lengths: [0; PACE_FRAME
 
 fn even_pace_on() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| {
-        std::env::var("LARP_EVEN_PACE").map_or(true, |v| !matches!(v.trim(), "0" | "off" | "false"))
-    })
+    // Off since 2026-12-20: on a GTX 1660 SUPER at about 17 FPS the game ran
+    // smoother without the hold (as VODKA paces). Kept as a switch to compare;
+    // to be removed with the next change of the frame clock.
+    *ON.get_or_init(|| larp_core::switch::on("LARP_EVEN_PACE"))
 }
 
 /// The steady length of `lengths` (microseconds): its 45th percentile, a little under the

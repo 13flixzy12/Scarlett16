@@ -22,6 +22,9 @@
 - XMA audio decodes about 1.5x faster on a Ryzen 5 3600 (real mono and stereo XMA2 frames: 352/323 to 207/232 ms and
   647/625 to 412/412 ms for 20,000 rounds), with the same samples: the decoder reads its bits 64 at a time instead of
   five bytes for every read, and turns samples to 16 bits eight at a time. Ported from VODKA. `Cache: NONE`.
+- Frames are no longer held for an even pace below the frame-rate cap: the hold made each frame wait for the
+  typical length of the ones before it, and on a GTX 1660 SUPER at about 17 FPS the game ran smoother without it,
+  as VODKA paces. `LARP_EVEN_PACE=1` turns the hold back on. `Cache: NONE`.
 
 ### Fixed
 - One NaN or infinite sample sent to the audio DSP's reverb no longer leaves the reverb silent or broken for the rest
