@@ -641,7 +641,6 @@ function Get-ExitReport([int]$Code, [string]$Saved) {
 
 function Invoke-Game([switch]$Intro) {
     $gameDir = Get-GameDir
-    $mode = T 'software ray tracing' 'programowy ray tracing'
     if (-not (Test-Path -LiteralPath $exe)) { Show-UiInfo -Title (T 'Play' 'Graj') -Messages @(@{ State = 'err'; Text = ((T 'Engine not found: ' 'Nie ma silnika: ') + $exe) }); return 1 }
     if (-not (Test-GameDir $gameDir)) { Show-UiInfo -Title (T 'Play' 'Graj') -Messages @(@{ State = 'err'; Text = (T 'No game folder yet: run the setup first.' 'Nie ma jeszcze folderu gry: najpierw konfiguracja.') }); return 1 }
     $hw = Get-Hardware
@@ -673,6 +672,7 @@ function Invoke-Game([switch]$Intro) {
     # RTX cards run the engine's own hardware ray tracing and need none of the software path's fixes; the
     # detail distance keeps the game's own.
     $rt = Get-RtMode $hw
+    $mode = if ($rt -eq 'hardware') { T 'hardware ray tracing' 'sprzętowy ray tracing' } else { T 'software ray tracing' 'programowy ray tracing' }
     $rtxSettings = ($rt -eq 'hardware') -and (Install-RtxSettings $hw)
     if ($rt -eq 'software') {
         # Software ray tracing (GTX 16 has no RT cores): a correct picture, no black/white patches.
