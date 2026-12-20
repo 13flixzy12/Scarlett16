@@ -55,11 +55,17 @@
         <tr><td>Game</td><td>Your own copy, build <code>b99f876b</code> of <code>game_scarlett_master.exe</code></td></tr>
         <tr><td>Disk</td><td>About 15 GB free on the drive with Scarlett16 for its caches</td></tr>
       </table>
-      <h2>Install</h2>
+      <h2>Install with the installer</h2>
+      <ol>
+        <li>Download <code>Scarlett16-Setup.exe</code> from <a href="downloads.html">Downloads</a> and run it. Windows may warn about an unknown publisher: choose <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li>Choose a folder outside the game's folder (<code>C:\Games\Scarlett16</code> by default) and press <b>Install</b>. It downloads the release, checks its SHA-256 and adds shortcuts on the desktop and in the Start menu.</li>
+        <li>Open Scarlett16, choose the game's folder in <b>Settings</b> and press <b>Play</b>. The app starts the game without a console and shows its FPS while it runs.</li>
+      </ol>
+      <h2>Install from the zip</h2>
       <ol>
         <li>Download <code>Scarlett16-win64.zip</code> from <a href="downloads.html">Downloads</a> and check its SHA-256.</li>
         <li>Extract it to a folder of your own, outside the game's folder, for example <code>C:\Games\Scarlett16</code>.</li>
-        <li>Run <code>scarlett16.cmd</code>. The first start opens the setup:
+        <li>Run <code>Scarlett16.exe</code> (the app) and set the game's folder in <b>Settings</b>, or run <code>scarlett16.cmd</code> (the terminal menu). Its first start opens the setup:
           <ol>
             <li>the app's language, English or Polski,</li>
             <li>the game's language,</li>
@@ -71,10 +77,10 @@
       </ol>
 <div class="hud wide callout"><div class="hud-title"><span>FIRST START</span><span>once</span></div><div class="hud-body"><p>The first start translates the shaders and compiles the pipelines for your card, once. A counter shows at the top of the game window and input waits until it is done. Don't close the game while it counts.</p></div></div>
       <h2>Update</h2>
-      <p>Pick <b>Update</b> in the menu. The app asks GitHub for the newest release, checks its SHA-256 and replaces only the program files. Your shader cache, settings, saves, logs and game folder stay, so nothing compiles again. When a new version is out, a window at the start offers it.</p>
+      <p>Press <b>Update</b> in the app (or pick it in the terminal menu). The app asks GitHub for the newest release, checks its SHA-256 and replaces only the program files. Your shader cache, settings, saves, logs and game folder stay, so nothing compiles again. When a new version is out, a window at the start offers it.</p>
       <p>By hand: download <code>Scarlett16-update-win64.zip</code>, open its <code>Scarlett16</code> folder and copy everything into your Scarlett16 folder, replacing the files.</p>
       <h2>Move or remove</h2>
-      <p>Everything lives in the Scarlett16 folder. Your saves and the game's settings are in <code>data\7952987A</code>: keep that folder if you want them. The driver's own shader cache is outside it and can grow large; <b>Tools</b> clears it.</p>
+      <p>Everything lives in the Scarlett16 folder. Your saves and the game's settings are in <code>data\7952987A</code>: keep that folder if you want them. The driver's own shader cache is outside it and can grow large; <b>Settings</b> in the app clears it.</p>
     </div>
   </div>
 </main>

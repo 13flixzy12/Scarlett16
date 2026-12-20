@@ -55,11 +55,17 @@
         <tr><td>Gra</td><td>Twoja własna kopia, build <code>b99f876b</code> pliku <code>game_scarlett_master.exe</code></td></tr>
         <tr><td>Dysk</td><td>Około 15 GB wolnego miejsca na dysku ze Scarlett16 na cache</td></tr>
       </table>
-      <h2>Instalacja</h2>
+      <h2>Instalacja instalatorem</h2>
+      <ol>
+        <li>Pobierz <code>Scarlett16-Setup.exe</code> z <a href="downloads.html">Pobierania</a> i uruchom go. Windows może ostrzec przed nieznanym wydawcą: wybierz <b>Więcej informacji</b>, potem <b>Uruchom mimo to</b>.</li>
+        <li>Wybierz folder poza folderem gry (domyślnie <code>C:\Games\Scarlett16</code>) i naciśnij <b>Install</b>. Instalator pobiera wydanie, sprawdza jego SHA-256 i dodaje skróty na pulpicie i w menu Start.</li>
+        <li>Otwórz Scarlett16, w <b>Settings</b> wskaż folder gry i naciśnij <b>Play</b>. Aplikacja uruchamia grę bez konsoli i w trakcie pokazuje jej FPS.</li>
+      </ol>
+      <h2>Instalacja z zipa</h2>
       <ol>
         <li>Pobierz <code>Scarlett16-win64.zip</code> z <a href="downloads.html">Pobierania</a> i sprawdź jego SHA-256.</li>
         <li>Rozpakuj go do własnego folderu, poza folderem gry, np. <code>C:\Gry\Scarlett16</code>.</li>
-        <li>Uruchom <code>scarlett16.cmd</code>. Pierwszy start otwiera konfigurację:
+        <li>Uruchom <code>Scarlett16.exe</code> (aplikację) i wskaż folder gry w <b>Settings</b> albo uruchom <code>scarlett16.cmd</code> (menu w terminalu). Jego pierwszy start otwiera konfigurację:
           <ol>
             <li>język aplikacji, English albo Polski,</li>
             <li>język gry,</li>
@@ -71,10 +77,10 @@
       </ol>
 <div class="hud wide callout"><div class="hud-title"><span>PIERWSZY START</span><span>raz</span></div><div class="hud-body"><p>Przy pierwszym starcie shadery tłumaczą się, a pipeline’y kompilują pod Twoją kartę, jeden raz. U góry okna gry widać licznik, a sterowanie czeka, aż skończy. Nie zamykaj gry, gdy licznik działa.</p></div></div>
       <h2>Aktualizacja</h2>
-      <p>Wybierz <b>Aktualizacja</b> w menu. Aplikacja pyta GitHuba o najnowsze wydanie, sprawdza jego SHA-256 i podmienia tylko pliki programu. Cache shaderów, ustawienia, zapisy, logi i folder gry zostają, więc nic nie kompiluje się od nowa. Gdy wyjdzie nowa wersja, przy starcie pojawi się okno z propozycją aktualizacji.</p>
+      <p>Naciśnij <b>Update</b> w aplikacji (albo wybierz Aktualizację w menu terminala). Aplikacja pyta GitHuba o najnowsze wydanie, sprawdza jego SHA-256 i podmienia tylko pliki programu. Cache shaderów, ustawienia, zapisy, logi i folder gry zostają, więc nic nie kompiluje się od nowa. Gdy wyjdzie nowa wersja, przy starcie pojawi się okno z propozycją aktualizacji.</p>
       <p>Ręcznie: pobierz <code>Scarlett16-update-win64.zip</code>, otwórz w nim folder <code>Scarlett16</code> i skopiuj całą zawartość do swojego folderu Scarlett16, podmieniając pliki.</p>
       <h2>Przeniesienie albo usunięcie</h2>
-      <p>Wszystko jest w folderze Scarlett16. Zapisy i ustawienia gry są w <code>data\7952987A</code>: zachowaj ten folder, jeśli chcesz je mieć. Cache shaderów sterownika leży poza nim i potrafi mocno urosnąć; czyści go menu <b>Narzędzia</b>.</p>
+      <p>Wszystko jest w folderze Scarlett16. Zapisy i ustawienia gry są w <code>data\7952987A</code>: zachowaj ten folder, jeśli chcesz je mieć. Cache shaderów sterownika leży poza nim i potrafi mocno urosnąć; czyści go <b>Settings</b> w aplikacji.</p>
     </div>
   </div>
 </main>
