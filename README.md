@@ -177,7 +177,7 @@ Everything lives in `options.ini` beside `scarlett16.cmd`; the Settings menu wri
 | `stream_budget` | `auto` (1700 MB on cards up to 6 GB), `default`, or MB | `auto` |
 | `pipeline_workers` | `auto` (8 with 16 GB RAM, 12 with more), or a number | `auto` |
 | `check_updates` | `yes`: at every start, ask GitHub in the background whether a newer version is out and offer it (nothing is downloaded by itself); `no` | `yes` |
-| `ray_tracing` | `auto`: hardware ray tracing on an RTX card, software ray tracing (with the light fixes) on GTX 16; `hardware`; `software`. On hardware, the first start writes the RTX game settings (DLSS Quality, frame generation 2x: DLSS on RTX 40/50, XeSS on RTX 20/30) over the shipped ones, if they were not changed | `auto` |
+| `ray_tracing` | `auto`: hardware ray tracing on an RTX card, software ray tracing (with the light fixes) on GTX 16; `hardware`; `software`. On hardware, the first start writes the RTX game settings (DLSS Quality, DLSS frame generation 2x; on RTX 20/30 it needs the MFG Unlocker in `engine\mfg\MFGUnlocker.dll` or the DLSS INT8 package) over the shipped ones, if they were not changed | `auto` |
 | `own_window` | `yes`: open in Scarlett16's own Windows Terminal profile (no margin, no scrollbar); `no`: stay in the window it starts from | `yes` |
 | `LARP_...` | An engine variable for testing, one a line (`LARP_ALIAS_SHARE = 0`), over the app's own value. Set in a shell, it does not reach the game. The game screen and the saved log list them. | none |
 

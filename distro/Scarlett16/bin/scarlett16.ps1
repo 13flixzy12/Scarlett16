@@ -108,8 +108,8 @@ function Get-RtMode($Hw) {
 }
 
 # On hardware ray tracing, once: the RTX game settings (presets\rtx\settings.ini) replace the shipped GTX
-# ones, only while the player's settings.ini is still exactly the shipped file. DLSS frame generation needs an
-# RTX 40 or 50; older RTX cards get XeSS frame generation. True when it wrote them.
+# ones, only while the player's settings.ini is still exactly the shipped file: DLSS and DLSS frame generation on
+# every RTX card (RTX 20/30 make it through the MFG Unlocker or the DLSS INT8 package). True when it wrote them.
 function Install-RtxSettings($Hw) {
     $mine = Get-GameSettingsPath
     $shipped = Join-Path $here "defaults\data\$($script:TitleId)\settings.ini"
@@ -118,7 +118,6 @@ function Install-RtxSettings($Hw) {
     $norm = { param($f) ([IO.File]::ReadAllText($f) -replace "`r", '').Trim() }
     if ((& $norm $mine) -ne (& $norm $shipped)) { return $false }
     $text = [IO.File]::ReadAllText($rtx)
-    if ($Hw.Gpu -notmatch 'RTX\s*(40|50)\d\d') { $text = $text -replace '(?m)^frame_generator = dlss', 'frame_generator = xess' }
     [IO.File]::WriteAllText($mine, $text, (New-Object Text.UTF8Encoding($false)))
     $true
 }
@@ -694,6 +693,10 @@ function Invoke-Game([switch]$Intro) {
         $env:LARP_AMBIENT_CHROMA_SCRUB = '1'
         # Detail distance that follows the frame rate (15-19 fps target, between 0.6 and 0.8)
         $env:LARP_DYN_LOD = '15,19,0.6,0.8'
+    } else {
+        # The MFG Unlocker, where the player put it: DLSS frame generation on RTX 20/30, up to 4x on RTX 40/50.
+        $mfgUnlocker = Join-Path $engine 'mfg\MFGUnlocker.dll'
+        if (Test-Path -LiteralPath $mfgUnlocker) { $env:LARP_MFG_UNLOCKER = $mfgUnlocker }
     }
     # Streaming: crowds keep the game's own budget; kept texture levels 64 MB
     $env:LARP_STREAM_KEEP_SMALL = '128'
