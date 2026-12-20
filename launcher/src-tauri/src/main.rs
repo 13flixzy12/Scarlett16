@@ -5,8 +5,10 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod files;
+mod game;
 mod ini;
 mod session;
+mod tools;
 
 use serde::Serialize;
 use std::collections::BTreeMap;
@@ -145,24 +147,6 @@ fn pipelines() -> Option<u64> {
     std::fs::metadata(p).ok().map(|m| m.len().saturating_sub(40) / 32)
 }
 
-/// Starts the game through the launcher's own path, in its terminal window.
-#[tauri::command]
-fn play(intro: bool) -> Result<(), String> {
-    start_in_terminal(&format!("scarlett16.cmd -Play{}", if intro { " -Intro" } else { "" }))
-}
-
-/// `cmd /c start "Scarlett16" <line>` in the package's folder: a terminal window of its own.
-/// The line goes to cmd as written (`raw_arg`): its quoting is cmd's, not a C program's.
-fn start_in_terminal(line: &str) -> Result<(), String> {
-    let mut cmd = Command::new("cmd");
-    #[cfg(windows)]
-    {
-        use std::os::windows::process::CommandExt;
-        cmd.raw_arg(format!("/c start \"Scarlett16\" {line}"));
-    }
-    hidden(cmd.current_dir(root())).spawn().map(|_| ()).map_err(|e| e.to_string())
-}
-
 /// Opens one of the package's folders or files in Windows.
 #[tauri::command]
 fn open(what: String) -> Result<(), String> {
@@ -179,17 +163,108 @@ fn open(what: String) -> Result<(), String> {
     Command::new("explorer").arg(target).spawn().map(|_| ()).map_err(|e| e.to_string())
 }
 
-/// Runs one of the launcher's tools in its terminal window (`scarlett16.cmd` keeps their logic).
+/// A PowerShell script file run with no window (the package's own download scripts).
+pub fn powershell_file(path: &Path) -> Result<String, String> {
+    let out = hidden(Command::new("powershell").args(["-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File"]).arg(path))
+        .output()
+        .map_err(|e| e.to_string())?;
+    let text = String::from_utf8_lossy(&out.stdout).into_owned();
+    if out.status.success() {
+        Ok(text)
+    } else {
+        Err(String::from_utf8_lossy(&out.stderr).lines().chain(text.lines()).find(|l| !l.trim().is_empty()).unwrap_or("failed").to_owned())
+    }
+}
+
+/// Starts the game from the app (game.rs), with no console.
 #[tauri::command]
-fn tool(name: String) -> Result<(), String> {
-    let file = match name.as_str() {
-        "nvidia" => "fix-nvidia-crash-ADMIN.cmd",
-        "shader-cache" => "clear-shader-cache.cmd",
-        "xess" => "download-xess.cmd",
-        "menu" => "scarlett16.cmd",
-        _ => return Err(format!("no tool {name}")),
-    };
-    start_in_terminal(file)
+async fn play_game(intro: bool) -> Result<(), String> {
+    let r = root();
+    let hw = hardware();
+    let plan = game::plan(&r, intro, &hw.gpu, hw.vram_gb, hw.ram_gb)?;
+    game::start(&r, plan)
+}
+
+#[tauri::command]
+fn game_state() -> game::State {
+    game::state(&root())
+}
+
+#[tauri::command]
+fn stop_game() {
+    game::stop()
+}
+
+#[tauri::command]
+async fn check_files() -> Result<tools::FileCheck, String> {
+    let r = root();
+    let dir = game::game_dir(&r).ok_or("No game folder yet: choose it in Settings first.")?;
+    tools::check_files(&r, &dir)
+}
+
+#[tauri::command]
+async fn clear_shader_cache() -> Result<tools::Freed, String> {
+    tools::clear_shader_cache()
+}
+
+#[tauri::command]
+async fn nvidia_fix() -> Result<i32, String> {
+    tools::nvidia_fix(&root())
+}
+
+#[tauri::command]
+async fn install_xess() -> Result<String, String> {
+    powershell_file(&root().join("bin").join("download-xess.ps1"))
+}
+
+#[derive(Serialize)]
+struct ToolStatus {
+    xess: bool,
+    mfg: bool,
+    game_dir: Option<String>,
+}
+
+#[tauri::command]
+fn tool_status() -> ToolStatus {
+    let r = root();
+    ToolStatus { xess: tools::xess_installed(&r), mfg: tools::mfg_installed(&r), game_dir: game::game_dir(&r).map(|d| d.display().to_string()) }
+}
+
+/// Sets the game folder (game-dir.txt) when it holds game_scarlett_master.exe.
+#[tauri::command]
+fn set_game_dir(path: String) -> Result<String, String> {
+    let dir = PathBuf::from(path.trim());
+    if !dir.join("game_scarlett_master.exe").is_file() {
+        return Err("That folder has no game_scarlett_master.exe.".into());
+    }
+    std::fs::write(root().join("game-dir.txt"), dir.display().to_string()).map_err(|e| e.to_string())?;
+    Ok(dir.display().to_string())
+}
+
+#[tauri::command]
+async fn update_check() -> Result<tools::Release, String> {
+    tools::latest(&app_version(&root()))
+}
+
+#[tauri::command]
+async fn update_install(zip_url: String, sha_url: String) -> Result<String, String> {
+    tools::install(&root(), &zip_url, &sha_url)
+}
+
+/// Bytes of the update downloaded so far.
+#[tauri::command]
+fn update_progress() -> u64 {
+    std::fs::metadata(tools::update_zip()).map(|m| m.len()).unwrap_or(0)
+}
+
+/// Starts the new version and closes this one, after an update.
+#[tauri::command]
+fn restart_app(app: tauri::AppHandle) {
+    let me = root().join("Scarlett16.exe");
+    if me.is_file() {
+        let _ = Command::new(me).current_dir(root()).spawn();
+    }
+    app.exit(0);
 }
 
 #[tauri::command]
@@ -282,11 +357,13 @@ function Free($p) {{ if ($p) {{ $q = [IO.Path]::GetPathRoot($p); if ($q) {{ [mat
 /// screenshots and checks; none opens Play.
 #[tauri::command]
 fn first_view() -> Option<String> {
-    std::env::var("SCARLETT16_VIEW").ok().filter(|v| ["play", "graphics", "controls", "saves", "logs"].contains(&v.as_str()))
+    std::env::var("SCARLETT16_VIEW").ok().filter(|v| ["play", "graphics", "controls", "saves", "logs", "settings"].contains(&v.as_str()))
 }
 
 fn main() {
+    tools::clean_after_update();
     tauri::Builder::default()
+        .plugin(tauri_plugin_dialog::init())
         .invoke_handler(tauri::generate_handler![
             info,
             hardware,
@@ -296,9 +373,20 @@ fn main() {
             set_game_settings,
             last_session,
             pipelines,
-            play,
+            play_game,
+            game_state,
+            stop_game,
+            check_files,
+            clear_shader_cache,
+            nvidia_fix,
+            install_xess,
+            tool_status,
+            set_game_dir,
+            update_check,
+            update_install,
+            update_progress,
+            restart_app,
             open,
-            tool,
             bindings,
             set_bindings,
             saves,

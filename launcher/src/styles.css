@@ -229,3 +229,32 @@ code { font: 500 12px var(--mono); color: #e8d7e2; background: rgba(255,255,255,
 ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,.22); border: 3px solid transparent; background-clip: padding-box; }
 ::-webkit-scrollbar-corner, ::-webkit-scrollbar-button { display: none; background: transparent; }
 .exit { align-self: start; }
+
+/* Settings: game folder, tools and update, all in the app */
+.path { font: 500 13px var(--mono); color: var(--text); word-break: break-all; }
+.path.missing { color: var(--amber); font-family: var(--sans); }
+.tool-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.tc { gap: 12px; }
+.tc-head { display: flex; align-items: flex-start; gap: 16px; }
+.tc-head > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.tc-head b { font-size: 14px; font-weight: 600; }
+.tc-head span { font-size: 12px; color: var(--muted); line-height: 1.45; }
+.result { display: none; align-items: flex-start; flex-wrap: wrap; gap: 10px; font-size: 13px; line-height: 1.45; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid var(--line); animation: rise .35s var(--ease) both; }
+.result.busy, .result.ok, .result.warn, .result.err { display: flex; }
+.result > span:not(.spin):not(.bar) { flex: 1; min-width: 200px; }
+.result i { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex: none; }
+.result.ok { border-color: rgba(74,222,128,.3); } .result.ok i { background: var(--green); }
+.result.warn { border-color: rgba(245,194,107,.35); } .result.warn i { background: var(--amber); }
+.result.err { border-color: rgba(255,92,134,.45); background: rgba(255,59,107,.08); } .result.err i { background: var(--scarlet); }
+.result ul { flex-basis: 100%; margin: 0; padding-left: 18px; font: 12px var(--mono); color: var(--text-2); }
+.spin { width: 14px; height: 14px; margin-top: 2px; flex: none; border-radius: 50%; border: 2px solid rgba(255,255,255,.15); border-top-color: var(--scarlet-2); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.bar { flex-basis: 100%; height: 4px; border-radius: 2px; background: rgba(255,255,255,.08); overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--scarlet), var(--violet)); transition: width .4s var(--ease); }
+.cta-small.inline { flex: none; padding: 0 16px; height: 34px; }
+.ghost[disabled] { opacity: .45; cursor: default; }
+#v-settings .card { max-width: 900px; }
+#v-settings .rows { max-width: 900px; }
+#v-settings .tool-cards { max-width: 900px; }
+.playing .session { border-color: rgba(255,92,134,.4); box-shadow: 0 0 0 1px rgba(255,92,134,.15), 0 20px 60px rgba(255,59,107,.15); }
+.playing #s-ok { color: var(--pink); animation: listen 1.6s ease-in-out infinite; }

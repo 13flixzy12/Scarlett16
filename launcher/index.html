@@ -19,6 +19,7 @@
       <button data-go="controls">Controls</button>
       <button data-go="saves">Saves</button>
       <button data-go="logs">Logs</button>
+      <button data-go="settings">Settings</button>
     </nav>
     <label class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="search" aria-label="Search settings" placeholder="Search settings"><span class="kbd">Ctrl K</span></label>
     <div class="win">
@@ -41,23 +42,23 @@
           <button class="cta" id="play"><span class="shine" aria-hidden="true"></span><b>Play</b><small id="play-sub"></small><span class="go"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
           <div class="ready"><span></span><span id="ready-text">Reading the pipeline list…</span></div>
           <div class="row2">
-            <button class="ghost" id="menu">Classic menu</button>
+            <button class="ghost" id="stop" hidden>Stop the game</button><button class="ghost" data-go-to="settings">Settings</button>
             <button class="ghost" id="play-intro">Play with intro</button>
           </div>
         </div>
         <div class="tools rise d4">
-          <button class="tool" data-tool="nvidia"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff7a9e" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V7z"/></svg>NVIDIA fix</button>
-          <button class="tool" data-tool="menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b26cff" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="19" cy="17" r="2"/></svg>Check files</button>
-          <button class="tool" data-tool="shader-cache"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5c26b" stroke-width="1.8" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg>Shader cache</button>
-          <button class="tool" data-tool="menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Update</button>
-          <button class="tool" data-open="options"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#cdb6c6" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>options.ini</button>
+          <button class="tool" data-run="nvidia"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff7a9e" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 4v5c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V7z"/></svg>NVIDIA fix</button>
+          <button class="tool" data-run="files"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b26cff" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="19" cy="17" r="2"/></svg>Check files</button>
+          <button class="tool" data-run="cache"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5c26b" stroke-width="1.8" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4"/></svg>Shader cache</button>
+          <button class="tool" data-run="update"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="1.8" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Update</button>
+          <button class="tool" data-go-to="settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#cdb6c6" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>Settings</button>
         </div>
         <aside class="card session rise d3" aria-label="Last session">
           <div class="top"><span id="s-when">No game run yet</span><span class="ok" id="s-ok"></span></div>
           <div class="nums">
-            <div><b id="s-med">–</b><span>median fps</span></div>
-            <div><b id="s-p10">–</b><span>slowest tenth</span></div>
-            <div><b id="s-min">–</b><span>min in the world</span></div>
+            <div><b id="s-med">–</b><span id="s-l1">median fps</span></div>
+            <div><b id="s-p10">–</b><span id="s-l2">slowest tenth</span></div>
+            <div><b id="s-min">–</b><span id="s-l3">min in the world</span></div>
           </div>
         </aside>
       </div>
@@ -113,6 +114,26 @@
             <div class="log-text" id="log-text" tabindex="0"></div>
           </div>
         </div>
+      </div>
+    </section>
+    <section class="view" id="v-settings" aria-label="Settings">
+      <div class="page scroll">
+        <div class="page-head rise d1"><div><h1>Settings</h1><p class="lead">The game folder, the tools and the update, all inside the app.</p></div></div>
+        <section class="card rise d2">
+          <div class="top"><span>Game folder</span><button class="ghost small" id="b-folder">Change…</button></div>
+          <b class="path" id="game-dir"></b>
+        </section>
+        <h2 class="h2 rise d2">Tools</h2>
+        <div class="tool-cards rise d3">
+          <section class="card tc"><div class="tc-head"><div><b>Check game files</b><span>Every archive’s header, and every file sampled for the zeros a stopped copy leaves. Seconds on an SSD, minutes on a hard disk.</span></div><button class="ghost small" id="b-files">Check</button></div><div class="result" id="r-files"></div></section>
+          <section class="card tc"><div class="tc-head"><div><b>NVIDIA shader heap fix</b><span>Cards with 6 to 10 GB: stops the GPU removal (0x887A0005). Windows asks for administrator rights once.</span></div><button class="ghost small" id="b-nvidia">Apply</button></div><div class="result" id="r-nvidia"></div></section>
+          <section class="card tc"><div class="tc-head"><div><b>Driver shader cache</b><span>Frees disk space by deleting the video driver’s shader caches; it makes them again when needed. Close the game first.</span></div><button class="ghost small" id="b-cache">Clear</button></div><div class="result" id="r-cache"></div></section>
+          <section class="card tc"><div class="tc-head"><div><b>Intel XeSS</b><span>XeSS upscaling and frame generation, downloaded from Intel’s GitHub with its SHA-256 checked.</span></div><button class="ghost small" id="b-xess">Download</button></div><div class="result" id="r-xess"></div><span class="note" id="mfg-state"></span></section>
+        </div>
+        <h2 class="h2 rise d3">Update</h2>
+        <section class="card rise d3"><div class="tc-head"><div><b id="app-version"></b><span>Downloads the newest release from GitHub, checks its SHA-256 and replaces the program files only. Your shader cache, settings, saves and logs stay.</span></div><button class="ghost small" id="b-update">Check now</button></div><div class="result" id="r-update"></div></section>
+        <h2 class="h2 rise d4">Game start</h2>
+        <div class="rows rise d4" id="app-options"></div>
       </div>
     </section>
   </main>

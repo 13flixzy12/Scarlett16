@@ -11,7 +11,7 @@ type Hw = { gpu: string; vram_gb: number | null; driver: string | null; cpu: str
 const TESTED_DRIVER = 610.88
 
 // The launcher's advice for each exit (Get-ExitReport in bin\scarlett16.ps1).
-function advice(x: Exit): { state: 'ok' | 'err' | 'warn'; text: string; hint?: string } {
+export function advice(x: Exit): { state: 'ok' | 'err' | 'warn'; text: string; hint?: string } {
   switch (x.hex) {
     case '0x00000000': return { state: 'ok', text: 'The game closed normally.' }
     case '0x0000004F': return { state: 'err', text: 'Damaged game archives: the game was not started.', hint: 'Run Check files from Play.' }

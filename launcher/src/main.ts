@@ -6,7 +6,8 @@ import { getCurrentWindow } from '@tauri-apps/api/window'
 import { $, $$, el, fail, placeThumb, toast } from './ui'
 import { loadControls } from './controls'
 import { loadSaves } from './saves'
-import { loadLogs } from './logs'
+import { advice, loadLogs } from './logs'
+import { checkFiles, checkUpdate, clearCache, loadSettings, nvidiaFix } from './settings'
 import DEFS from './settings-defs.json'
 
 type Map = Record<string, string>
@@ -35,6 +36,7 @@ function go(view: string) {
   if (view === 'controls') loadControls()
   if (view === 'saves') loadSaves()
   if (view === 'logs') loadLogs(hw)
+  if (view === 'settings' && lastInfo) loadSettings(lastInfo.version, reloadAll)
 }
 $$('.pill button').forEach((b) => (b.onclick = () => go(b.dataset.go!)))
 
@@ -101,10 +103,80 @@ async function renderSession() {
   $('#log-facts').replaceChildren(...facts.map((f) => Object.assign(document.createElement('div'), { textContent: f })))
 }
 
-$('#play').onclick = () => invoke('play', { intro: false }).then(() => toast('Starting the game in its own window…'), fail)
-$('#play-intro').onclick = () => invoke('play', { intro: true }).then(() => toast('Starting with the intro…'), fail)
-$('#menu').onclick = () => invoke('tool', { name: 'menu' }).catch(fail)
-$$('[data-tool]').forEach((b) => (b.onclick = () => invoke('tool', { name: b.dataset.tool }).catch(fail)))
+// ---- playing, inside the app --------------------------------------------------------------
+type GameState = { running: boolean; ended: number | null; live: Map }
+let watching = 0
+let wasRunning = false
+
+async function play(intro: boolean) {
+  try {
+    await invoke('play_game', { intro })
+    toast(intro ? 'Starting with the intro…' : 'Starting the game…')
+    watch()
+  } catch (e) {
+    fail(e)
+  }
+}
+
+function liveCard(l: Map) {
+  const n = (k: string, d = 1) => (l[k] ? Number(l[k]).toFixed(d) : '–')
+  $('#s-when').textContent = l['compiling'] && l['compiling'] !== '0' ? `Playing · compiling ${l['compiling']} pipelines` : `Playing · ${Math.round(Number(l['running_s'] ?? 0) / 60)} min`
+  $('#s-ok').textContent = 'LIVE'
+  $('#s-med').textContent = n('fps')
+  $('#s-p10').textContent = n('frame_ms')
+  $('#s-min').textContent = l['vram_used_gb'] ? `${n('vram_used_gb')}` : '–'
+  $('#s-l1').textContent = 'fps now'
+  $('#s-l2').textContent = 'ms a frame'
+  $('#s-l3').textContent = l['vram_budget_gb'] ? `GB VRAM of ${n('vram_budget_gb')}` : 'GB VRAM'
+}
+
+function showPlaying(on: boolean) {
+  const b = $<HTMLButtonElement>('#play')
+  b.disabled = on || !(lastInfo?.package_ok && lastInfo?.game_dir)
+  b.querySelector('b')!.textContent = on ? 'Playing' : 'Play'
+  $<HTMLButtonElement>('#play-intro').disabled = on
+  $('#stop').hidden = !on
+  $('[data-go-to="settings"].ghost').hidden = on
+  $('#app').classList.toggle('playing', on)
+}
+
+async function poll() {
+  const st = await invoke<GameState>('game_state').catch(() => null)
+  if (!st) return
+  if (st.running) {
+    wasRunning = true
+    showPlaying(true)
+    liveCard(st.live)
+    return
+  }
+  clearInterval(watching)
+  watching = 0
+  showPlaying(false)
+  ;['#s-l1', '#s-l2', '#s-l3'].forEach((id, i) => ($(id).textContent = ['median fps', 'slowest tenth', 'min in the world'][i]))
+  renderSession()
+  if (wasRunning && st.ended !== null) {
+    wasRunning = false
+    const hex = `0x${(st.ended >>> 0).toString(16).toUpperCase().padStart(8, '0')}`
+    const a = advice({ when: '', code: st.ended, hex, offset: null })
+    toast(`Game closed: ${a.text}`)
+    if (a.state !== 'ok') go('logs')
+  }
+}
+
+function watch() {
+  if (!watching) watching = window.setInterval(poll, 1000)
+  poll()
+}
+
+$('#play').onclick = () => play(false)
+$('#play-intro').onclick = () => play(true)
+$('#stop').onclick = () => invoke('stop_game').catch(fail)
+$$('[data-go-to]').forEach((b) => (b.onclick = () => go(b.dataset.goTo!)))
+const RUN: Record<string, () => unknown> = { nvidia: nvidiaFix, files: checkFiles, cache: clearCache, update: checkUpdate }
+$$('[data-run]').forEach((b) => (b.onclick = () => {
+  go('settings')
+  setTimeout(() => RUN[b.dataset.run!]?.(), 350)
+}))
 $$('[data-open]').forEach((b) => (b.onclick = () => invoke('open', { what: b.dataset.open }).catch(fail)))
 
 // ---- graphics ------------------------------------------------------------------------------
@@ -249,6 +321,13 @@ async function saveOptions(changes: Map, said: string) {
 }
 
 let lastInfo: Info | null = null
+async function reloadAll() {
+  const [info, o] = await Promise.all([invoke<Info>('info'), invoke<Map>('options')])
+  lastInfo = info
+  opts = o
+  renderHome(info)
+  renderGraphics()
+}
 function renderGraphics() {
   renderPresets()
   renderRows()
@@ -279,6 +358,7 @@ async function start() {
   renderGraphics()
   renderReady()
   renderSession()
+  watch()
   hw = await invoke<Hardware>('hardware')
   renderHome(info)
   renderGraphics()
