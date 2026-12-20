@@ -176,6 +176,7 @@ Wszystko jest w pliku `options.ini` obok `scarlett16.cmd`; menu Ustawienia zapis
 | `stream_budget` | `auto` (1700 MB na kartach do 6 GB), `default` albo MB | `auto` |
 | `pipeline_workers` | `auto` (8 przy 16 GB RAM, 12 przy większej) albo liczba | `auto` |
 | `check_updates` | `yes`: przy każdym starcie pytaj w tle GitHuba o nowszą wersję i proponuj ją (sama niczego nie pobiera); `no` | `yes` |
+| `ray_tracing` | `auto`: sprzętowy ray tracing na karcie RTX, programowy (z poprawkami światła) na GTX 16; `hardware`; `software`. Przy sprzętowym pierwszy start zapisuje ustawienia gry pod RTX (DLSS Quality, generowanie klatek 2x: DLSS na RTX 40/50, XeSS na RTX 20/30) w miejsce domyślnych, jeśli nie były zmieniane | `auto` |
 | `own_window` | `yes`: własny profil Windows Terminal (bez marginesu i paska przewijania); `no`: zostaje w oknie, z którego startuje | `yes` |
 | `LARP_...` | Zmienna silnika do testów, po jednej w linii (`LARP_ALIAS_SHARE = 0`), ważniejsza od wartości aplikacji. Ustawiona w konsoli nie dochodzi do gry. Ekran gry i zapisany log je wymieniają. | brak |
 

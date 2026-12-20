@@ -27,6 +27,7 @@ $script:Defaults = [ordered]@{
     console           = 'series-s'
     own_window        = 'yes'
     check_updates     = 'yes'
+    ray_tracing       = 'auto'
 }
 # A LARP_... line is an engine variable for the game (Invoke-Game), set after the app's own: variables from the
 # shell never reach the game, as Invoke-Game clears them.
@@ -95,6 +96,31 @@ function Get-Hardware {
     } catch { }
     $script:HwCache = $hw
     $hw
+}
+
+# The ray tracing the game runs with: 'hardware' on an RTX card (RT cores, the engine's own path, as LarpCity
+# and VODKA run it), 'software' elsewhere (GTX 16: the walks are emulated, with the light fixes below).
+# options.ini ray_tracing = auto, hardware or software.
+function Get-RtMode($Hw) {
+    $v = "$($script:Opt['ray_tracing'])".Trim().ToLowerInvariant()
+    if ($v -in 'hardware', 'software') { return $v }
+    if ($Hw.Gpu -match '\bRTX\b') { 'hardware' } else { 'software' }
+}
+
+# On hardware ray tracing, once: the RTX game settings (presets\rtx\settings.ini) replace the shipped GTX
+# ones, only while the player's settings.ini is still exactly the shipped file. DLSS frame generation needs an
+# RTX 40 or 50; older RTX cards get XeSS frame generation. True when it wrote them.
+function Install-RtxSettings($Hw) {
+    $mine = Get-GameSettingsPath
+    $shipped = Join-Path $here "defaults\data\$($script:TitleId)\settings.ini"
+    $rtx = Join-Path $here 'presets\rtx\settings.ini'
+    if (-not ((Test-Path -LiteralPath $mine) -and (Test-Path -LiteralPath $shipped) -and (Test-Path -LiteralPath $rtx))) { return $false }
+    $norm = { param($f) ([IO.File]::ReadAllText($f) -replace "`r", '').Trim() }
+    if ((& $norm $mine) -ne (& $norm $shipped)) { return $false }
+    $text = [IO.File]::ReadAllText($rtx)
+    if ($Hw.Gpu -notmatch 'RTX\s*(40|50)\d\d') { $text = $text -replace '(?m)^frame_generator = dlss', 'frame_generator = xess' }
+    [IO.File]::WriteAllText($mine, $text, (New-Object Text.UTF8Encoding($false)))
+    $true
 }
 
 function Get-GameDir {
@@ -645,24 +671,30 @@ function Invoke-Game([switch]$Intro) {
     $env:LARP_XESS_PATH = Join-Path $engine 'xess'
     $env:LARP_STREAMLINE_DIR = Join-Path $engine 'streamline'
     $env:LARP_SHADER_REPLACE = Join-Path $engine 'shader-replace'
-    # Software ray tracing (GTX 16 has no RT cores): a correct picture, no black/white patches.
-    $env:LARP_SOFT_RT = '1'
-    $env:LARP_SOFT_RT_MISS = '1'
-    # The primary light gather writes "no surface" where its rays miss, not the sky: no white grain on windows and
-    # furniture, no haze indoors.
-    $env:LARP_SOFT_RT_PRIMARY_GATHER_NEUTRAL = '1'
-    # Light without RT (crate::ambient, crate::mirror, crate::rtproxy): the indirect light, the fog cap and the
-    # mirrors follow the frame by themselves (their defaults); the sun's shadow rays march the voxel grid of the
-    # scene, so the sun and its haze stop at walls.
-    $env:LARP_SOFT_RT_VOXELS = '1'
-    # Reflections: rays that find nothing get the light around (no black or stale tiles on floors, counters and
-    # car paint, no sky indoors).
-    $env:LARP_AMBIENT_SPECULAR = '1'
-    $env:LARP_AMBIENT_SPECULAR_FILL = '1'
-    # No green or rainbow outline on plants near water (stale probe colours scrubbed).
-    $env:LARP_AMBIENT_CHROMA_SCRUB = '1'
-    # Detail distance that follows the frame rate (15-19 fps target, between 0.6 and 0.8)
-    $env:LARP_DYN_LOD = '15,19,0.6,0.8'
+    # RTX cards run the engine's own hardware ray tracing and need none of the software path's fixes; the
+    # detail distance keeps the game's own.
+    $rt = Get-RtMode $hw
+    $rtxSettings = ($rt -eq 'hardware') -and (Install-RtxSettings $hw)
+    if ($rt -eq 'software') {
+        # Software ray tracing (GTX 16 has no RT cores): a correct picture, no black/white patches.
+        $env:LARP_SOFT_RT = '1'
+        $env:LARP_SOFT_RT_MISS = '1'
+        # The primary light gather writes "no surface" where its rays miss, not the sky: no white grain on windows and
+        # furniture, no haze indoors.
+        $env:LARP_SOFT_RT_PRIMARY_GATHER_NEUTRAL = '1'
+        # Light without RT (crate::ambient, crate::mirror, crate::rtproxy): the indirect light, the fog cap and the
+        # mirrors follow the frame by themselves (their defaults); the sun's shadow rays march the voxel grid of the
+        # scene, so the sun and its haze stop at walls.
+        $env:LARP_SOFT_RT_VOXELS = '1'
+        # Reflections: rays that find nothing get the light around (no black or stale tiles on floors, counters and
+        # car paint, no sky indoors).
+        $env:LARP_AMBIENT_SPECULAR = '1'
+        $env:LARP_AMBIENT_SPECULAR_FILL = '1'
+        # No green or rainbow outline on plants near water (stale probe colours scrubbed).
+        $env:LARP_AMBIENT_CHROMA_SCRUB = '1'
+        # Detail distance that follows the frame rate (15-19 fps target, between 0.6 and 0.8)
+        $env:LARP_DYN_LOD = '15,19,0.6,0.8'
+    }
     # Streaming: crowds keep the game's own budget; kept texture levels 64 MB
     $env:LARP_STREAM_KEEP_SMALL = '128'
     $env:LARP_KEPT_MIPS_MB = '64'
@@ -691,6 +723,7 @@ function Invoke-Game([switch]$Intro) {
 
     $rows = @(
         @{ Label = (T 'Mode' 'Tryb'); Value = $mode; State = 'info' },
+        @{ Label = 'RT'; Value = $(if ($rt -eq 'hardware') { T 'hardware (RTX)' 'sprzętowy (RTX)' } else { T 'software (GTX)' 'programowy (GTX)' }) },
         @{ Label = (T 'Console' 'Konsola'); Value = (Get-ChoiceName 'console' $console) },
         @{ Label = 'FPS'; Value = "$($o['frame_rate'])" },
         @{ Label = (T 'Streaming' 'Streaming'); Value = $(if ($budget -eq 'default') { T 'the game''s own' 'jak w grze' } else { "$budget MB" }) },
@@ -785,7 +818,7 @@ function Show-Menu {
             Draw-Pill $cv ($x + $w - $label.Length - 2) $y $label $(if ($run.Code -eq 0) { 'ok' } else { 'err' })
         }
         $sel = Read-UiMenu -Title 'Menu' -Selected $sel -Side $side -SideTitle 'Status' -Footer $footer -Items @(
-            @{ Label = (T 'Play' 'Graj'); Hint = (T 'full RT' 'pełny RT'); Desc = (T 'Starts the game with software ray tracing: the right picture on GTX 16 cards, without black and white patches.' 'Uruchamia grę z programowym ray tracingiem: poprawny obraz na kartach GTX 16, bez czarno-białych plam.') },
+            @{ Label = (T 'Play' 'Graj'); Hint = (T 'full RT' 'pełny RT'); Desc = (T 'Starts the game: hardware ray tracing and DLSS on RTX cards; on GTX 16 software ray tracing, the right picture without black and white patches.' 'Uruchamia grę: na kartach RTX sprzętowy ray tracing i DLSS, na GTX 16 programowy ray tracing, z poprawnym obrazem bez czarno-białych plam.') },
             @{ Label = (T 'Game settings' 'Ustawienia gry'); Hint = "$(if ($script:Opt['console'] -eq 'series-x') { 'Series X' } else { 'Series S' }) $([char]0x00B7) $($script:Opt['frame_rate']) fps"; Desc = (T 'Console profile, resolution, upscaler, frame generation, frame rate cap and more, without starting the game.' 'Profil konsoli, rozdzielczość, skalowanie obrazu, generowanie klatek, limit klatek i więcej, bez uruchamiania gry.') },
             @{ Label = (T 'Settings' 'Ustawienia'); Hint = $(if ($script:Lang -eq 'pl') { 'PL' } else { 'EN' }); Desc = (T 'Languages, streaming budget and compile workers.' 'Języki, budżet streamingu i wątki kompilacji.') },
             @{ Label = (T 'Check game files' 'Sprawdź pliki gry'); Hint = (T 'all files' 'wszystkie'); Desc = (T 'Checks every .rpf header and samples every game file for the zeros an interrupted copy leaves (seconds on an SSD, minutes on a hard disk).' 'Sprawdza nagłówek każdego .rpf i próbkuje każdy plik gry w poszukiwaniu zer, które zostawia przerwane kopiowanie (sekundy na SSD, minuty na dysku HDD).') },
