@@ -146,6 +146,31 @@ if ($Version -ne $appVersion) {
     [IO.File]::WriteAllText($packaged, $text, (New-Object Text.UTF8Encoding($true)))
 }
 Copy-Item -LiteralPath (Join-Path $repo 'NOTICE') -Destination (Join-Path $OutDir 'NOTICE.txt') -Force
+# The app (launcher\): Scarlett16.exe in the package, and the same program as Scarlett16-Setup.exe beside
+# the zip, where it installs the release of its own version. Its crate version must be the release's.
+$appDir = Join-Path $repo 'launcher'
+$appToml = [IO.File]::ReadAllText((Join-Path $appDir 'src-tauri\Cargo.toml'))
+if (-not $Dev -and $appToml -notmatch "(?m)^version = `"$([regex]::Escape($Version))`"") { throw "launcher\src-tauri\Cargo.toml must say version = `"$Version`"" }
+Push-Location -LiteralPath $appDir
+try {
+    $ErrorActionPreference = 'Continue'
+    if (-not (Test-Path -LiteralPath 'node_modules')) { & npm ci --no-audit --no-fund }
+    # No path of this PC in the app either: the same short names as the engine's.
+    $env:CARGO_ENCODED_RUSTFLAGS = @("--remap-path-prefix=$repo=scarlett16", "--remap-path-prefix=$cargoHome=cargo", '-C', 'link-arg=/PDBALTPATH:%_PDB%') -join [char]0x1F
+    & npx tauri build --no-bundle
+    $env:CARGO_ENCODED_RUSTFLAGS = $oldEncoded
+    $ErrorActionPreference = 'Stop'
+    if ($LASTEXITCODE -ne 0) { throw "the app build failed ($LASTEXITCODE)" }
+} finally {
+    Pop-Location
+}
+$appExe = Join-Path $appDir 'src-tauri\target\release\scarlett16-app.exe'
+$appText = [Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($appExe))
+foreach ($path in @($repo, $cargoHome, $env:USERPROFILE)) {
+    if (-not $Dev -and $appText.IndexOf($path, [StringComparison]::OrdinalIgnoreCase) -ge 0) { throw "$appExe holds the build PC's path $path" }
+}
+Copy-Item -LiteralPath $appExe -Destination (Join-Path $OutDir 'Scarlett16.exe') -Force
+Copy-Item -LiteralPath $appExe -Destination (Join-Path (Split-Path -Parent $OutDir) 'Scarlett16-Setup.exe') -Force
 
 $engine = Join-Path $OutDir 'engine'
 $runtimeDirs = @('D3D12', 'dlss', 'dlss-int8', 'fsr', 'xess', 'streamline', 'mfg')

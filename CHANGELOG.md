@@ -3,6 +3,13 @@
 ## Unreleased
 
 ### Added
+- A new app, `Scarlett16.exe`, in place of the terminal menu: Play with the live FPS, frame time and VRAM while the
+  game runs, every graphics setting with presets for GTX 16 and RTX cards, the controls, saves with backups, the logs
+  with the meaning of the last exit code, and a Settings page for the game folder, the file check, the NVIDIA fix,
+  the driver shader cache, Intel XeSS and the update. It starts the game itself, with the same engine variables and
+  logs as `scarlett16.cmd`, which stays. The same program as `Scarlett16-Setup.exe` installs the release of its
+  version: it downloads the zip, checks its SHA-256, and adds shortcuts on the desktop and in the Start menu.
+  `Cache: NONE`.
 - RTX cards play with hardware ray tracing: `ray_tracing = auto` in `options.ini` (the default) runs the engine's own
   ray tracing on an RTX card and the software path with its light fixes on GTX 16 (`hardware` and `software` choose
   one). On hardware, the first start writes RTX game settings (1920x1080, DLSS Quality, DLSS frame generation 2x) over
