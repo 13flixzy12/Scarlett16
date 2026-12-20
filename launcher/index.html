@@ -65,15 +65,9 @@
 
     <section class="view" id="v-graphics" aria-label="Graphics">
       <div class="gfx">
-        <nav class="sections" aria-label="Graphics sections">
-          <span class="label">GRAPHICS</span>
-          <button aria-current="true">Display and upscaling</button>
-          <button disabled>Shadows and light <em>soon</em></button>
-          <button disabled>Detail and effects <em>soon</em></button>
-          <button disabled>Textures <em>soon</em></button>
-        </nav>
+        <nav class="sections" id="sections" aria-label="Graphics sections"></nav>
         <div class="gfx-main">
-          <div class="rise d1"><h1>Graphics</h1><p class="sub">Applies at the next start, the same as F10 in the game.</p></div>
+          <div class="rise d1"><h1 id="gfx-title">Graphics</h1><p class="sub">Applies at the next start, the same as F10 in the game.</p></div>
           <div class="presets rise d2" id="presets"></div>
           <div class="rows rise d3" id="rows"></div>
         </div>
@@ -81,27 +75,44 @@
     </section>
 
     <section class="view" id="v-controls" aria-label="Controls">
-      <div class="page">
-        <h1 class="rise d1">Controls</h1>
-        <p class="lead rise d2">Mouse and keyboard bindings, mouse aiming and the controller. In this build they are edited in <code>engine\bindings.ini</code>; an editor here comes next.</p>
-        <div class="row2 rise d3" style="max-width:420px"><button class="ghost" data-open="folder">Open the Scarlett16 folder</button></div>
+      <div class="page scroll">
+        <div class="page-head rise d1">
+          <div><h1>Controls</h1><p class="lead">Click + and press a key, mouse button or wheel; click a key to remove it. Saved to <code>engine\bindings.ini</code>, and the game picks it up while you play. Esc cancels (Shift+Esc binds Esc).</p></div>
+          <label class="search inline"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="bind-search" aria-label="Search controls" placeholder="Search controls or keys"></label>
+        </div>
+        <p class="note rise d2" id="aim-note"></p>
+        <div id="binds" class="rise d3"></div>
       </div>
     </section>
 
     <section class="view" id="v-saves" aria-label="Saves">
-      <div class="page">
-        <h1 class="rise d1">Saves</h1>
-        <p class="lead rise d2">Your saves live in <code>data\7952987A</code> and updates never touch them. Import and backups here come next.</p>
-        <div class="row2 rise d3" style="max-width:420px"><button class="ghost" data-open="folder">Open the Scarlett16 folder</button></div>
+      <div class="page scroll">
+        <div class="page-head rise d1">
+          <div><h1>Saves</h1><p class="lead">Your saves live in <code>data\7952987A\saves</code>; updates never touch them. A backup is a full copy in <code>backups</code>, and restoring one first backs up the saves it replaces.</p></div>
+        </div>
+        <div class="stats rise d2" id="saves-now"></div>
+        <div class="row2 rise d2" style="max-width:640px">
+          <button class="cta-small" id="backup-now">Back up now</button>
+          <button class="ghost" data-open="saves">Open saves folder</button>
+          <button class="ghost" data-open="backups">Open backups</button>
+        </div>
+        <section class="rise d3"><h2 class="h2">Backups</h2><div class="rows" id="backups"></div></section>
       </div>
     </section>
 
     <section class="view" id="v-logs" aria-label="Logs">
-      <div class="page">
-        <h1 class="rise d1">Logs</h1>
-        <p class="lead rise d2">One log per game run. Attach the newest one to a bug report on GitHub.</p>
-        <div class="list rise d3" id="log-facts"></div>
-        <div class="row2 rise d4" style="max-width:420px"><button class="ghost" data-open="logs">Open the logs folder</button></div>
+      <div class="page logs-page">
+        <div class="logs-top">
+          <div class="card exit rise d1" id="exit-card"></div>
+          <div class="card rise d2"><div class="top"><span>This PC</span><button class="link" id="copy-report">Copy report</button></div><div id="pc-checks" class="checks"></div></div>
+        </div>
+        <div class="logs-body rise d3">
+          <nav class="log-list" id="log-list" aria-label="Saved logs"></nav>
+          <div class="log-view">
+            <div class="log-bar"><span id="log-counts"></span><span style="flex:1"></span><button class="ghost small" id="log-problems">Show everything</button><button class="ghost small" data-open="logs">Open folder</button></div>
+            <div class="log-text" id="log-text" tabindex="0"></div>
+          </div>
+        </div>
       </div>
     </section>
   </main>

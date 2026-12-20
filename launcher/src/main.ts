@@ -3,14 +3,17 @@ import '@fontsource-variable/jetbrains-mono'
 import './styles.css'
 import { invoke } from '@tauri-apps/api/core'
 import { getCurrentWindow } from '@tauri-apps/api/window'
+import { $, $$, el, fail, placeThumb, toast } from './ui'
+import { loadControls } from './controls'
+import { loadSaves } from './saves'
+import { loadLogs } from './logs'
+import DEFS from './settings-defs.json'
 
 type Map = Record<string, string>
 type Info = { root: string; version: string; game_dir: string | null; package_ok: boolean }
 type Hardware = { gpu: string; vram_gb: number | null; driver: string | null; cpu: string; ram_gb: number | null }
 type Session = { started: string; ended: string; samples: number; median_fps: number | null; p10_fps: number | null; version: string }
-
-const $ = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector(sel) as T
-const $$ = <T extends HTMLElement = HTMLElement>(sel: string) => [...document.querySelectorAll(sel)] as T[]
+type Def = { key: string; page: string; label: string; about: string; choices: string[]; when: string }
 
 let opts: Map = {}
 let game: Map = {}
@@ -22,13 +25,6 @@ $('#w-min').onclick = () => win.minimize()
 $('#w-max').onclick = () => win.toggleMaximize()
 $('#w-close').onclick = () => win.close()
 
-function placeThumb(group: HTMLElement, on: HTMLElement | null) {
-  const thumb = group.querySelector<HTMLElement>('.thumb')
-  if (!thumb || !on) return
-  thumb.style.left = `${on.offsetLeft}px`
-  thumb.style.width = `${on.offsetWidth}px`
-}
-
 function go(view: string) {
   $('#app').dataset.view = view
   $$('.pill button').forEach((b) => b.toggleAttribute('aria-current', b.dataset.go === view))
@@ -36,19 +32,12 @@ function go(view: string) {
   placeThumb($('.pill'), $(`.pill button[data-go="${view}"]`))
   $$('.view').forEach((v) => v.classList.toggle('on', v.id === `v-${view}`))
   if (view === 'graphics') requestAnimationFrame(() => $$('.seg').forEach(syncSeg))
+  if (view === 'controls') loadControls()
+  if (view === 'saves') loadSaves()
+  if (view === 'logs') loadLogs(hw)
 }
 $$('.pill button').forEach((b) => (b.onclick = () => go(b.dataset.go!)))
 
-let toastTimer = 0
-function toast(text: string) {
-  const t = $('#toast')
-  t.textContent = text
-  t.classList.add('on')
-  clearTimeout(toastTimer)
-  toastTimer = window.setTimeout(() => t.classList.remove('on'), 2400)
-}
-
-const fail = (e: unknown) => toast(String(e))
 
 // ---- what the card can do ------------------------------------------------------------------
 const isRtx = () => /\bRTX\b/.test(hw.gpu)
@@ -146,9 +135,28 @@ function renderPresets() {
 }
 
 type Choice = { v: string; label: string; disabled?: boolean; mono?: boolean }
-type Row = { key: string; file: 'game' | 'options'; title: string; about: string; choices?: Choice[]; select?: string[]; show?: () => boolean }
+type Row = { key: string; file: 'game' | 'options'; title: string; about: string; choices?: Choice[]; select?: string[]; show?: () => boolean; untested?: boolean }
 
-function rows(): Row[] {
+const SECTIONS: [string, string][] = [
+  ['display', 'Display'],
+  ['light', 'Shadows and light'],
+  ['detail', 'Detail and effects'],
+  ['textures', 'Textures'],
+  ['advanced', 'Advanced'],
+]
+let section = 'display'
+
+// Where an engine setting is shown; the curated rows below cover the first ones of Display.
+const CURATED = ['resolution', 'upscaler', 'upscaler_mode', 'frame_generation', 'frame_generator', 'frame_rate']
+function sectionOf(key: string) {
+  if (['display_mode', 'hdr', 'upscaler_sharpening', 'upscaler_sharpener', 'ray_reconstruction', 'reflex', 'frame_warp', 'taa', 'sync_interval'].includes(key)) return 'display'
+  if (/texture|people_|vehicle_texture|weapon_texture/.test(key)) return 'textures'
+  if (/shadow|light|illumination|^rt_|bvh|volumetric|reflection|mirror|ssr|timecycle/.test(key)) return 'light'
+  if (/async_compute|transfer_queues|scaling_mode|gamma|first_person/.test(key)) return 'advanced'
+  return 'detail'
+}
+
+function curated(): Row[] {
   const rtx = isRtx()
   return [
     { key: 'resolution', file: 'game', title: 'Resolution', about: 'The picture the game outputs', select: ['3840x2160', '2560x1440', '1920x1080', '1664x936', '1280x720'] },
@@ -161,52 +169,61 @@ function rows(): Row[] {
   ]
 }
 
+const RTX_ONLY = ['ray_reconstruction', 'reflex', 'frame_warp', 'upscaler_sharpener']
+function fromDef(d: Def): Row {
+  const NAMED: Map = { on: 'On', off: 'Off', rcas: 'RCAS', cas: 'CAS', dlss: 'DLSS', fsr: 'FSR', xess: 'XeSS' }
+  const label = (v: string) => NAMED[v] ?? (/^[\d.%/]+$/.test(v) ? v : cap(v))
+  const rtxOnly = RTX_ONLY.includes(d.key) && !isRtx()
+  const short = d.choices.length <= 5 && d.choices.join('').length <= 36
+  return {
+    key: d.key, file: 'game', title: d.label, about: rtxOnly ? `${d.about} NVIDIA RTX only.` : d.about, untested: d.page === 'untested',
+    ...(short ? { choices: d.choices.map((v) => ({ v, label: label(v), disabled: rtxOnly, mono: /^[\d.%/]+$/.test(v) })) } : { select: d.choices }),
+  }
+}
+
+function rowsOf(sec: string): Row[] {
+  const defs = (DEFS as Def[]).filter((d) => !CURATED.includes(d.key) && sectionOf(d.key) === sec).map(fromDef)
+  return sec === 'display' ? [...curated(), ...defs] : defs
+}
+
 function syncSeg(seg: HTMLElement) {
   placeThumb(seg, seg.querySelector('button[aria-pressed="true"]'))
-  const thumb = seg.querySelector<HTMLElement>('.thumb')
-  if (thumb) thumb.style.opacity = seg.querySelector('button[aria-pressed="true"]') ? '1' : '0'
+}
+
+function rowEl(r: Row) {
+  const value = (r.file === 'game' ? game[r.key] : opts[r.key]) ?? (r.key === 'ray_tracing' ? 'auto' : '')
+  const save = (v: string) => (r.file === 'game' ? saveGame({ [r.key]: v }, `${r.title}: saved`) : saveOptions({ [r.key]: v }, `${r.title}: saved`))
+  const what = el('div', { class: 'what' }, el('b', {}, r.title, r.untested ? el('em', { class: 'untested', title: 'The game reads it; what it changes on a PC is not tested yet', text: 'not tested' }) : null), el('span', { text: r.about }))
+  let control: HTMLElement
+  if (r.select) {
+    const s = el('select', { 'aria-label': r.title }) as HTMLSelectElement
+    if (!value) s.append(new Option('Game default', '', true, true))
+    for (const v of r.select) s.append(new Option(r.key === 'resolution' ? v.replace('x', ' × ') : v, v, false, v === value))
+    s.onchange = () => s.value && save(s.value)
+    control = s
+  } else {
+    control = el('div', { class: 'seg', role: 'group', 'aria-label': r.title }, el('span', { class: 'thumb' }),
+      ...(r.choices ?? []).map((c) => el('button', { class: c.mono ? 'mono' : '', disabled: !!c.disabled, 'aria-pressed': String(c.v === value), onclick: () => save(c.v) }, c.label)))
+  }
+  return el('div', { class: 'setting' }, what, control)
 }
 
 function renderRows() {
   const filter = $<HTMLInputElement>('#search').value.trim().toLowerCase()
-  $('#rows').replaceChildren(
-    ...rows().map((r) => {
-      const value = (r.file === 'game' ? game[r.key] : opts[r.key]) ?? (r.key === 'ray_tracing' ? 'auto' : '')
-      const el = document.createElement('div')
-      el.className = 'setting'
-      const hidden = (r.show && !r.show()) || (filter && !`${r.title} ${r.about}`.toLowerCase().includes(filter))
-      el.classList.toggle('hide', !!hidden)
-      const what = document.createElement('div')
-      what.className = 'what'
-      what.append(Object.assign(document.createElement('b'), { textContent: r.title }), Object.assign(document.createElement('span'), { textContent: r.about }))
-      el.append(what)
-      const save = (v: string) => (r.file === 'game' ? saveGame({ [r.key]: v }, `${r.title}: saved`) : saveOptions({ [r.key]: v }, `${r.title}: saved`))
-      if (r.select) {
-        const s = document.createElement('select')
-        s.setAttribute('aria-label', r.title)
-        for (const v of r.select) s.append(new Option(v.replace('x', ' × '), v, false, v === value))
-        s.onchange = () => save(s.value)
-        el.append(s)
-      } else if (r.choices) {
-        const seg = document.createElement('div')
-        seg.className = 'seg'
-        seg.setAttribute('role', 'group')
-        seg.setAttribute('aria-label', r.title)
-        seg.append(Object.assign(document.createElement('span'), { className: 'thumb' }))
-        for (const c of r.choices) {
-          const b = document.createElement('button')
-          b.textContent = c.label
-          if (c.mono) b.className = 'mono'
-          b.disabled = !!c.disabled
-          b.setAttribute('aria-pressed', String(c.v === value))
-          b.onclick = () => save(c.v)
-          seg.append(b)
-        }
-        el.append(seg)
-      }
-      return el
-    }),
+  $('#sections').replaceChildren(
+    el('span', { class: 'label', text: 'GRAPHICS' }),
+    ...SECTIONS.map(([id, name]) => el('button', { 'aria-current': String(!filter && id === section), onclick: () => { section = id; $<HTMLInputElement>('#search').value = ''; renderRows() } }, name, el('em', { text: String(rowsOf(id).length) }))),
   )
+  const visible = (r: Row) => !(r.show && !r.show())
+  if (filter) {
+    const groups = SECTIONS.map(([id, name]) => [name, rowsOf(id).filter((r) => visible(r) && `${r.title} ${r.about} ${r.key}`.toLowerCase().includes(filter))] as const).filter(([, rs]) => rs.length)
+    $('#gfx-title').textContent = `Search: ${filter}`
+    $('#rows').replaceChildren(...(groups.length ? groups.flatMap(([name, rs]) => [el('div', { class: 'rows-head', text: name }), ...rs.map(rowEl)]) : [el('div', { class: 'setting', text: 'No setting matches.' })]))
+  } else {
+    $('#gfx-title').textContent = SECTIONS.find(([id]) => id === section)?.[1] ?? 'Graphics'
+    $('#rows').replaceChildren(...rowsOf(section).filter(visible).map(rowEl))
+  }
+  $('#presets').classList.toggle('hide', !!filter || section !== 'display')
   requestAnimationFrame(() => $$('.seg').forEach(syncSeg))
 }
 
@@ -265,6 +282,8 @@ async function start() {
   hw = await invoke<Hardware>('hardware')
   renderHome(info)
   renderGraphics()
+  const first = await invoke<string | null>('first_view').catch(() => null)
+  if (first) go(first)
 }
 document.fonts.ready.then(() => placeThumb($('.pill'), $('.pill button[aria-current="page"]')))
 start().catch(fail)

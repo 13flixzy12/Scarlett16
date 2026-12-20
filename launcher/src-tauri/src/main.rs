@@ -4,6 +4,7 @@
 //! (its engine variables, the RTX/GTX choice, the logs), in its own terminal window.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod files;
 mod ini;
 mod session;
 
@@ -170,6 +171,9 @@ fn open(what: String) -> Result<(), String> {
         "logs" => r.join("logs").join("old"),
         "options" => r.join("options.ini"),
         "folder" => r.clone(),
+        "saves" => files::saves_dir(&r),
+        "backups" => r.join("backups"),
+        "bindings" => r.join("engine").join("bindings.ini"),
         _ => return Err(format!("nothing to open as {what}")),
     };
     Command::new("explorer").arg(target).spawn().map(|_| ()).map_err(|e| e.to_string())
@@ -188,6 +192,99 @@ fn tool(name: String) -> Result<(), String> {
     start_in_terminal(file)
 }
 
+#[tauri::command]
+fn bindings() -> BTreeMap<String, String> {
+    ini::read(&root().join("engine").join("bindings.ini"))
+}
+
+#[tauri::command]
+fn set_bindings(changes: BTreeMap<String, String>) -> Result<(), String> {
+    let path = root().join("engine").join("bindings.ini");
+    if !path.is_file() {
+        return Err("engine\\bindings.ini is not there".to_owned());
+    }
+    ini::write(&path, &changes)
+}
+
+#[derive(Serialize)]
+struct Saves {
+    saves: Vec<files::Entry>,
+    backups: Vec<files::Entry>,
+}
+
+#[tauri::command]
+fn saves() -> Saves {
+    let r = root();
+    Saves { saves: files::saves(&r), backups: files::backups(&r) }
+}
+
+#[tauri::command]
+fn backup_saves(stamp: String) -> Result<String, String> {
+    files::backup(&root(), &stamp)
+}
+
+#[tauri::command]
+fn restore_saves(name: String, stamp: String) -> Result<String, String> {
+    files::restore(&root(), &name, &stamp)
+}
+
+#[tauri::command]
+fn logs() -> Vec<files::Entry> {
+    files::logs(&root())
+}
+
+#[tauri::command]
+fn read_log(name: String, problems: bool) -> Result<files::LogView, String> {
+    files::read_log(&root(), &name, 400, problems)
+}
+
+#[tauri::command]
+fn last_exit() -> Option<files::Exit> {
+    files::last_exit(&root())
+}
+
+#[derive(Serialize, Default, Clone)]
+struct PcCheck {
+    pagefile_auto: Option<bool>,
+    pagefile_mb: Option<u64>,
+    package_free_gb: Option<f64>,
+    game_free_gb: Option<f64>,
+}
+
+/// The page file and the free space where the package and the game are, read with Windows' own
+/// tools.
+#[tauri::command]
+fn pc_check() -> PcCheck {
+    let r = root();
+    let game = std::fs::read_to_string(r.join("game-dir.txt")).unwrap_or_default().trim().to_owned();
+    let script = format!(
+        r#"$ErrorActionPreference='SilentlyContinue'
+$cs = Get-CimInstance Win32_ComputerSystem
+$pf = (Get-CimInstance Win32_PageFileUsage | Measure-Object AllocatedBaseSize -Sum).Sum
+function Free($p) {{ if ($p) {{ $q = [IO.Path]::GetPathRoot($p); if ($q) {{ [math]::Round(([IO.DriveInfo]::new($q)).AvailableFreeSpace / 1GB, 1) }} }} }}
+[pscustomobject]@{{ auto = $cs.AutomaticManagedPagefile; mb = $pf; pkg = (Free '{pkg}'); game = (Free '{game}') }} | ConvertTo-Json -Compress"#,
+        pkg = r.display().to_string().replace('\'', "''"),
+        game = game.replace('\'', "''")
+    );
+    let Ok(out) = hidden(Command::new("powershell").args(["-NoProfile", "-NonInteractive", "-Command", &script])).output() else {
+        return PcCheck::default();
+    };
+    let v: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap_or_default();
+    PcCheck {
+        pagefile_auto: v["auto"].as_bool(),
+        pagefile_mb: v["mb"].as_u64(),
+        package_free_gb: v["pkg"].as_f64(),
+        game_free_gb: v["game"].as_f64(),
+    }
+}
+
+/// The page to open first: `SCARLETT16_VIEW` (play, graphics, controls, saves, logs), for
+/// screenshots and checks; none opens Play.
+#[tauri::command]
+fn first_view() -> Option<String> {
+    std::env::var("SCARLETT16_VIEW").ok().filter(|v| ["play", "graphics", "controls", "saves", "logs"].contains(&v.as_str()))
+}
+
 fn main() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
@@ -201,7 +298,17 @@ fn main() {
             pipelines,
             play,
             open,
-            tool
+            tool,
+            bindings,
+            set_bindings,
+            saves,
+            backup_saves,
+            restore_saves,
+            logs,
+            read_log,
+            last_exit,
+            pc_check,
+            first_view
         ])
         .run(tauri::generate_context!())
         .expect("the Scarlett16 window could not start");
