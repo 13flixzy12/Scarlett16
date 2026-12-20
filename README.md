@@ -14,7 +14,7 @@
 
 **Scarlett16** runs the Xbox Series version of a game natively on Windows, from a copy you supply. Developed for **NVIDIA GTX 16** cards: software ray tracing for cards
 without RT cores (RTX cards use their own, with DLSS), light indoors without RT, streaming budgets for 6 GB of VRAM and pipeline compilation that fits in
-16 GB of RAM. You start it from a full-window terminal app in **English or Polish**, which also sets everything up:
+16 GB of RAM. You install it with `Scarlett16-Setup.exe` and start it from the Scarlett16 app, which also sets everything up:
 it checks your game files, sets the console profile, resolution, upscaler and frame generation before the game
 starts, shows the frame rate and the card's load live while you play, and updates itself without touching your
 shader cache, settings or saves.
@@ -32,7 +32,7 @@ shader cache, settings or saves.
 - [Requirements](#requirements)
 - [Performance](#performance)
 - [Getting started](#getting-started)
-- [The terminal app](#the-terminal-app)
+- [The app](#the-app)
 - [Options](#options)
 - [Exit codes and crashes](#exit-codes-and-crashes)
 - [Building from source](#building-from-source)
@@ -44,25 +44,25 @@ shader cache, settings or saves.
 ## Preview
 
 <p align="center">
-  <img src="docs/assets/screen-menu.png" alt="The Scarlett16 menu: a status card with the game folder, GPU, VRAM, driver and RAM, and the highlighted item's description" width="100%">
+  <img src="docs/assets/app-play.png" alt="The Scarlett16 app: Play with the preset, the pipelines ready, the last session's frame rate and the tools" width="100%">
 </p>
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/assets/screen-settings.png" alt="Game settings: console profile, resolution, upscaler and its mode with the render size, frame generation, frame-rate cap"></td>
-    <td width="50%"><img src="docs/assets/screen-update.png" alt="Update available at the start: update now or later"></td>
+    <td width="50%"><img src="docs/assets/app-graphics.png" alt="Graphics: presets for GTX 16 and RTX cards and every game setting by section"></td>
+    <td width="50%"><img src="docs/assets/app-controls.png" alt="Controls: every action with its keys and mouse buttons"></td>
   </tr>
   <tr>
-    <td align="center"><sub>Game settings before the game starts, written where F10 writes them</sub></td>
-    <td align="center"><sub>A new version is offered at the start; your caches and settings stay</sub></td>
+    <td align="center"><sub>Every game setting, with presets for GTX 16 and RTX</sub></td>
+    <td align="center"><sub>Keys and mouse buttons, picked up while you play</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/assets/screen-setup.png" alt="First setup, step 3 of 4: the game folder"></td>
-    <td width="50%"><img src="docs/assets/screen-files.png" alt="Game file check: every file sampled, two damaged ones named"></td>
+    <td width="50%"><img src="docs/assets/app-setup.png" alt="The installer: the folder, a desktop shortcut and Install"></td>
+    <td width="50%"><img src="docs/assets/app-saves.png" alt="Saves: profile folders, size, last save and backups"></td>
   </tr>
   <tr>
-    <td align="center"><sub>First setup: languages, game folder, this PC</sub></td>
-    <td align="center"><sub>The file check finds what an interrupted copy left</sub></td>
+    <td align="center"><sub>Scarlett16-Setup.exe installs a release with shortcuts</sub></td>
+    <td align="center"><sub>Saves backed up and restored in one click</sub></td>
   </tr>
 </table>
 
@@ -118,52 +118,46 @@ compare.
 
 ## Getting started
 
-1. Download a release from [Releases](https://github.com/13flixzy12/Scarlett16/releases) (or [build the package](#building-from-source))
-   and extract it to a folder of your own, outside the game's folder.
-2. Run **`scarlett16.cmd`**. The first start opens the setup:
-   1. the language of the app (English or Polski),
-   2. the game's language (`en-US`, `pl-PL` or the one Windows uses),
-   3. the game's folder, whose `.rpf` archives are checked right away,
-   4. this PC: GPU, VRAM, driver, RAM and page file, and the NVIDIA shader heap fix for 6–10 GB cards.
-3. Pick **Play**. The first start compiles the pipelines for your card, once: a counter shows at the top of the game
+1. Download **`Scarlett16-Setup.exe`** from [Releases](https://github.com/13flixzy12/Scarlett16/releases) and run it
+   (Windows may warn about an unknown publisher: **More info**, then **Run anyway**). Choose a folder outside the
+   game's folder and press **Install**: it downloads the release, checks its SHA-256 and adds shortcuts on the desktop
+   and in the Start menu.
+2. Open **Scarlett16**, choose the game's folder in **Settings** (its archives can be checked there at once) and press
+   **Play**. The first start compiles the pipelines for your card, once: a counter shows at the top of the game
    window and input waits until it is done.
 
-`configure.cmd` opens the setup again. `scarlett16.cmd -Play` skips the menu and `-Intro` keeps the opening.
-The light mode of 0.1.0 is gone (see the changelog); `-Light` now plays the normal way.
+Without the installer: extract `Scarlett16-win64.zip` (or [build the package](#building-from-source)) and run
+`Scarlett16.exe` in it. The terminal menu, `scarlett16.cmd`, is still there and starts the game the same way:
+`configure.cmd` opens its setup, `scarlett16.cmd -Play` skips the menu and `-Intro` keeps the opening.
 
 <p align="center"><img src="docs/assets/update.svg" alt="Updates: a new release is offered at the start, its SHA-256 is checked, the program files are replaced; cache, data, logs, options.ini and game-dir.txt are kept" width="100%"></p>
 
-**Updating.** Pick **Update** in the menu: the app asks GitHub for the newest release, downloads it, checks its
-SHA-256 and replaces only the program files. When a new version is out, a window at the start asks whether to
-update now or later. Your shader cache, settings, saves, logs and game folder stay, so
-nothing compiles again and nothing has to be set again. You can also extract a new zip over the old folder: from 0.2.0
-on the zip holds none of your files (`options.ini` and the F10 presets ride in `defaults\`, copied only where
-you have none). To update by hand, each release also has a small `Scarlett16-update-win64.zip`: only the program,
-without the runtimes you already have; copy its `Scarlett16` folder's contents over yours. Coming from 0.1.0, which has
-no Update item, do that once.
+**Updating.** Press **Update** in the app's Settings (or pick it in the terminal menu): it asks GitHub for the newest
+release, downloads it, checks its SHA-256 and replaces only the program files. Your shader cache, settings, saves,
+logs and game folder stay, so nothing compiles again and nothing has to be set again. Running a newer
+`Scarlett16-Setup.exe` into the same folder does the same. To update by hand, each release also has a small
+`Scarlett16-update-win64.zip`: only the program, without the runtimes you already have; copy its `Scarlett16`
+folder's contents over yours.
 
 <p align="center"><img src="docs/assets/versioning.svg" alt="Version numbers: 0.X.0 for something new (and whenever the shaders compile again), 0.X.Y for fixes and improvements, 0.X.Y-test.N for a test release that Update never offers; a test release is played and measured before the release; your version is in the menu, the F9 panel and the log" width="100%"></p>
 
-**Test releases.** A version like `0.3.0-test.1` is a test release: marked *Pre-release* on the Releases page and
-never offered by Update. Download it by hand to try what comes next; when `0.3.0` is out, Update offers it. The
-version you run is in the menu's corner, on the F9 panel and at the top of each log. How the numbers are chosen:
-[docs/releasing.md](docs/releasing.md).
+**Test releases.** A version like `0.3.0-test.1` is a test release. Most are marked *Pre-release* on the Releases
+page and Update does not offer them: download them by hand to try what comes next. A few, like `0.8.0-test.1`, are
+marked as the latest release so that Update offers them; their notes say so. The version you run is in the app, on
+the F9 panel and at the top of each log. How the numbers are chosen: [docs/releasing.md](docs/releasing.md).
 
-## The terminal app
+## The app
 
-| Menu | What it does |
+| Page | What it does |
 |---|---|
-| **Play** | Starts the game: software ray tracing on GTX 16 (the right picture, no black and white patches), hardware ray tracing and DLSS on RTX. |
-| **Game settings** | Console profile (Series S or X), resolution, upscaler and its mode, frame generation and its generator, frame rate cap, sharpening, texture upgrades a frame, motion blur and the window, before the game starts. They go to the game's own `settings.ini`, the file F10 writes (the console and the frame rate cap to `options.ini`). |
-| **Settings** | Message language, game language, streaming budget and compile workers, saved at once. |
-| **Update** | Checks GitHub for a newer version and installs it with its SHA-256 checked; the shader cache, settings, saves, logs and game folder stay. |
-| **Check game files** | Checks the start of every `.rpf` and samples every game file (the `data\ttdb` streams too) for the zeros an interrupted copy leaves: seconds on an SSD (`larp check-archives <folder> --deep`). |
-| **Tools** | NVIDIA shader heap fix, clearing the driver's shader cache (it can pass 50 GB), Intel XeSS 3.0.2, logs, `options.ini`. |
-| **Setup again** | The four setup steps. |
+| **Play** | Starts the game with no console: software ray tracing on GTX 16, hardware ray tracing and DLSS on RTX. While it runs: the live frame rate, frame time and VRAM, and a Stop button. Also the last session's median and slowest tenth. |
+| **Graphics** | Every game setting (81), by section and with a search (Ctrl+K), and presets: Max FPS, GTX 16 tuned, RTX Balanced, RTX Quality. They go to the game's own `settings.ini`, the file F10 writes. |
+| **Controls** | Every action's keys and mouse buttons, saved to `engine\bindings.ini`; the game picks them up while you play. |
+| **Saves** | Your saves, a backup in one click, and restoring one (the saves it replaces are backed up first). |
+| **Logs** | What the last exit code means and what to do, a check of this PC (driver, memory and page file, free space), every run's log with the problems filtered, and a report to copy into an issue. |
+| **Settings** | The game folder; the game-file check (every `.rpf` and every game file sampled for the zeros an interrupted copy leaves: `larp check-archives <folder> --deep`); the NVIDIA shader heap fix; clearing the driver's shader cache (it can pass 50 GB); Intel XeSS 3.0.2; Update; the console profile, game language, streaming budget and compile workers. |
 
-The app fills the window and follows its size, draws in 24-bit colour with a blue-to-sunset gradient, and keeps the
-last run (time, mode, result) on the menu. Each run's log is saved in `logs\old\`. Consoles without virtual-terminal
-support get plain text with numbered answers.
+Each run's log is saved in `logs\old\`, as with the terminal menu.
 
 ## Options
 
@@ -216,14 +210,14 @@ and a Windows SDK; its `dxc.exe` compiles the replacement shaders (`DXC` picks a
 apps/larp/            the larp.exe front end: run, check-archives, translate, nvprofile
 crates/               engine: loader, HLE, GPU and D3D12, shader translation, formats, game hooks
 shaders/replace/      replacement shaders (HLSL), compiled by apps/larp/build.rs
-distro/Scarlett16/     the player package: scarlett16.cmd, the terminal app (bin/), options.ini, F10 presets
+distro/Scarlett16/     the player package: scarlett16.cmd, the terminal menu (bin/), options.ini, F10 presets
 scripts/              check.ps1, build-package.ps1, get-runtimes.ps1
 docs/                 the crash guide, agent and contributor rules, README graphics
 ```
 
 ## Support
 
-Scarlett16 is made in free time. If it runs your game, you can [buy me a coffee](https://buymeacoffee.com/13flixzy12).
+If Scarlett16 runs your game and you would like to give something back, there is a [Buy Me a Coffee page](https://buymeacoffee.com/13flixzy12).
 
 ## Contributing and security
 

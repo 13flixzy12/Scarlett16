@@ -14,7 +14,7 @@
 
 **Scarlett16** uruchamia wersję gry z Xbox Series natywnie na Windowsie, z Twojej własnej kopii. Rozwijany pod karty **NVIDIA GTX 16**: programowy ray tracing dla kart
 bez rdzeni RT (karty RTX używają własnego, z DLSS), światło we wnętrzach bez RT, budżety streamingu pod 6 GB VRAM i kompilacja pipeline'ów, która mieści się
-w 16 GB RAM. Grę odpalasz z pełnoekranowej aplikacji w terminalu, **po polsku albo po angielsku**, która przy okazji
+w 16 GB RAM. Instalujesz go przez `Scarlett16-Setup.exe`, a grę odpalasz z aplikacji Scarlett16, która przy okazji
 wszystko konfiguruje: sprawdza pliki gry, ustawia profil konsoli, rozdzielczość, skalowanie i generowanie klatek
 przed startem gry, pokazuje na żywo FPS i obciążenie karty w trakcie gry i sama się aktualizuje, nie ruszając
 cache shaderów, ustawień ani zapisów.
@@ -32,7 +32,7 @@ cache shaderów, ustawień ani zapisów.
 - [Wymagania](#wymagania)
 - [Wydajność](#wydajność)
 - [Pierwsze kroki](#pierwsze-kroki)
-- [Aplikacja w terminalu](#aplikacja-w-terminalu)
+- [Aplikacja](#aplikacja)
 - [Opcje](#opcje)
 - [Kody wyjścia i crashe](#kody-wyjścia-i-crashe)
 - [Budowanie ze źródeł](#budowanie-ze-źródeł)
@@ -42,25 +42,25 @@ cache shaderów, ustawień ani zapisów.
 ## Podgląd
 
 <p align="center">
-  <img src="docs/assets/screen-menu-pl.png" alt="Menu Scarlett16: karta statusu z folderem gry, kartą graficzną, VRAM, sterownikiem i RAM oraz opisem podświetlonej pozycji" width="100%">
+  <img src="docs/assets/app-play.png" alt="Aplikacja Scarlett16: Play z presetem, gotowe pipeline’y, FPS z ostatniej sesji i narzędzia" width="100%">
 </p>
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/assets/screen-settings-pl.png" alt="Ustawienia gry: profil konsoli, rozdzielczość, skalowanie i jego tryb z rozmiarem renderu, generowanie klatek, limit klatek"></td>
-    <td width="50%"><img src="docs/assets/screen-update-pl.png" alt="Dostępna aktualizacja przy starcie: teraz albo później"></td>
+    <td width="50%"><img src="docs/assets/app-graphics.png" alt="Grafika: presety pod GTX 16 i karty RTX oraz wszystkie ustawienia gry w działach"></td>
+    <td width="50%"><img src="docs/assets/app-controls.png" alt="Sterowanie: każda akcja z klawiszami i przyciskami myszy"></td>
   </tr>
   <tr>
-    <td align="center"><sub>Ustawienia gry przed startem, zapisywane tam, gdzie zapisuje F10</sub></td>
-    <td align="center"><sub>Nowa wersja proponowana przy starcie; cache i ustawienia zostają</sub></td>
+    <td align="center"><sub>Wszystkie ustawienia gry, z presetami pod GTX 16 i RTX</sub></td>
+    <td align="center"><sub>Klawisze i przyciski myszy, działają od razu w grze</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/assets/screen-setup-pl.png" alt="Pierwsza konfiguracja, krok 3 z 4: folder gry"></td>
-    <td width="50%"><img src="docs/assets/screen-files-pl.png" alt="Sprawdzanie plików gry: każdy plik sprawdzony, dwa uszkodzone wskazane"></td>
+    <td width="50%"><img src="docs/assets/app-setup.png" alt="Instalator: folder, skrót na pulpicie i Install"></td>
+    <td width="50%"><img src="docs/assets/app-saves.png" alt="Zapisy: foldery profilu, rozmiar, ostatni zapis i kopie zapasowe"></td>
   </tr>
   <tr>
-    <td align="center"><sub>Pierwsza konfiguracja: języki, folder gry, ten komputer</sub></td>
-    <td align="center"><sub>Sprawdzanie plików znajduje to, co zostawiło przerwane kopiowanie</sub></td>
+    <td align="center"><sub>Scarlett16-Setup.exe instaluje wydanie razem ze skrótami</sub></td>
+    <td align="center"><sub>Kopia zapisów i przywracanie jednym kliknięciem</sub></td>
   </tr>
 </table>
 
@@ -117,52 +117,47 @@ porównać.
 
 ## Pierwsze kroki
 
-1. Pobierz wydanie z [Releases](https://github.com/13flixzy12/Scarlett16/releases) (albo [zbuduj paczkę sam](#budowanie-ze-źródeł))
-   i rozpakuj je do własnego folderu, poza folderem gry.
-2. Uruchom **`scarlett16.cmd`**. Za pierwszym razem otworzy się konfiguracja:
-   1. język aplikacji (Polski albo English),
-   2. język gry (`pl-PL`, `en-US` albo ten z Windows),
-   3. folder gry; jego archiwa `.rpf` są od razu sprawdzane,
-   4. ten komputer: karta, VRAM, sterownik, RAM i plik wymiany oraz poprawka heapu shaderów NVIDIA dla kart 6–10 GB.
-3. Wybierz **Graj**. Pierwszy start raz skompiluje pipeline'y pod Twoją kartę: licznik jest u góry okna gry,
-   a sterowanie czeka, aż kompilacja się skończy.
+1. Pobierz **`Scarlett16-Setup.exe`** z [Releases](https://github.com/13flixzy12/Scarlett16/releases) i uruchom go
+   (Windows może ostrzec przed nieznanym wydawcą: **Więcej informacji**, potem **Uruchom mimo to**). Wybierz folder
+   poza folderem gry i naciśnij **Install**: instalator pobierze wydanie, sprawdzi jego SHA-256 i doda skróty na
+   pulpicie i w menu Start.
+2. Otwórz **Scarlett16**, w **Settings** wskaż folder gry (tam też od razu sprawdzisz jego archiwa) i naciśnij
+   **Play**. Pierwszy start raz skompiluje pipeline'y pod Twoją kartę: licznik jest u góry okna gry, a sterowanie
+   czeka, aż kompilacja się skończy.
 
-`configure.cmd` otwiera konfigurację od nowa. `scarlett16.cmd -Play` pomija menu, a `-Intro` zostawia intro.
-Trybu lekkiego z 0.1.0 już nie ma (patrz changelog); `-Light` uruchamia grę normalnie.
+Bez instalatora: rozpakuj `Scarlett16-win64.zip` (albo [zbuduj paczkę sam](#budowanie-ze-źródeł)) i uruchom w nim
+`Scarlett16.exe`. Menu w terminalu, `scarlett16.cmd`, dalej jest i uruchamia grę tak samo: `configure.cmd` otwiera
+jego konfigurację, `scarlett16.cmd -Play` pomija menu, a `-Intro` zostawia intro.
 
 <p align="center"><img src="docs/assets/update-pl.svg" alt="Aktualizacje: nowa wersja proponowana przy starcie, sprawdzone SHA-256, podmienione pliki programu; cache, data, logi, options.ini i game-dir.txt zostają" width="100%"></p>
 
-**Aktualizacja.** Wybierz w menu **Aktualizacja**: aplikacja sprawdzi na GitHubie najnowsze wydanie, pobierze je,
-sprawdzi SHA-256 i podmieni tylko pliki programu. Gdy jest nowa wersja, przy starcie wyskoczy okno z pytaniem,
-czy aktualizować teraz, czy później. Cache shaderów, ustawienia, zapisy, logi i folder gry zostają, więc
-nic nie kompiluje się od nowa i niczego nie trzeba ustawiać ponownie. Możesz też rozpakować nowy zip na stary folder:
-od 0.2.0 zip nie zawiera żadnych Twoich plików (`options.ini` i presety F10 są w `defaults\` i trafiają na miejsce
-tylko wtedy, gdy ich nie masz). Do ręcznej aktualizacji każde wydanie ma też mały `Scarlett16-update-win64.zip`: sam
-program, bez bibliotek, które już masz; skopiuj zawartość jego folderu `Scarlett16` na swój. Z wersji 0.1.0, która nie
-ma Aktualizacji, zrób tak jeden raz.
+**Aktualizacja.** Naciśnij **Update** w Settings aplikacji (albo wybierz Aktualizację w menu terminala): aplikacja
+sprawdzi na GitHubie najnowsze wydanie, pobierze je, sprawdzi SHA-256 i podmieni tylko pliki programu. Cache
+shaderów, ustawienia, zapisy, logi i folder gry zostają, więc nic nie kompiluje się od nowa i niczego nie trzeba
+ustawiać ponownie. Nowszy `Scarlett16-Setup.exe` uruchomiony na ten sam folder robi to samo. Do ręcznej aktualizacji
+każde wydanie ma też mały `Scarlett16-update-win64.zip`: sam program, bez bibliotek, które już masz; skopiuj
+zawartość jego folderu `Scarlett16` na swój.
 
 <p align="center"><img src="docs/assets/versioning-pl.svg" alt="Numery wersji: 0.X.0 to coś nowego (i każda kompilacja shaderów od nowa), 0.X.Y poprawki i ulepszenia, 0.X.Y-test.N wydanie testowe, którego Aktualizacja nie proponuje; wydanie testowe jest przetestowane i zmierzone przed wydaniem; wersja jest w menu, w panelu F9 i w logu" width="100%"></p>
 
-**Wydania testowe.** Wersja taka jak `0.3.0-test.1` to wydanie testowe: na stronie Releases ma znacznik
-*Pre-release* i Aktualizacja nigdy go nie proponuje. Pobierz je ręcznie, żeby wypróbować to, co nadchodzi; gdy
-wyjdzie `0.3.0`, Aktualizacja je zaproponuje. Wersję, której używasz, widać w rogu menu, w panelu F9 i na początku
-każdego logu. Jak dobieramy numery: [docs/releasing.md](docs/releasing.md).
+**Wydania testowe.** Wersja taka jak `0.3.0-test.1` to wydanie testowe. Większość ma na stronie Releases znacznik
+*Pre-release* i Aktualizacja ich nie proponuje: pobierz je ręcznie, żeby wypróbować to, co nadchodzi. Niektóre, jak
+`0.8.0-test.1`, są oznaczone jako najnowsze, żeby Aktualizacja je proponowała; mówi o tym ich opis. Wersję, której
+używasz, widać w aplikacji, w panelu F9 i na początku każdego logu. Jak dobieramy numery:
+[docs/releasing.md](docs/releasing.md).
 
-## Aplikacja w terminalu
+## Aplikacja
 
-| Menu | Co robi |
+| Strona | Co robi |
 |---|---|
-| **Graj** | Uruchamia grę: na GTX 16 z programowym ray tracingiem (poprawny obraz, bez czarno-białych plam), na RTX ze sprzętowym ray tracingiem i DLSS. |
-| **Ustawienia gry** | Profil konsoli (Series S albo X), rozdzielczość, skalowanie obrazu i jego tryb, generowanie klatek i generator, limit klatek, wyostrzanie, ulepszenia tekstur na klatkę, rozmycie ruchu i okno, jeszcze przed startem gry. Trafiają do `settings.ini` gry, tego samego, który zapisuje F10 (konsola i limit klatek do `options.ini`). |
-| **Ustawienia** | Język aplikacji i gry, budżet streamingu i wątki kompilacji, zapisywane od razu. |
-| **Aktualizacja** | Sprawdza na GitHubie, czy jest nowsza wersja, i instaluje ją po sprawdzeniu SHA-256; cache shaderów, ustawienia, zapisy, logi i folder gry zostają. |
-| **Sprawdź pliki gry** | Sprawdza początek każdego `.rpf` i próbkuje każdy plik gry (także strumienie `data\ttdb`) w poszukiwaniu zer, które zostawia przerwane kopiowanie: sekundy na SSD (`larp check-archives <folder> --deep`). |
-| **Narzędzia** | Poprawka heapu NVIDIA, czyszczenie cache shaderów sterownika (potrafi mieć 50+ GB), Intel XeSS 3.0.2, logi, `options.ini`. |
-| **Konfiguracja** | Cztery kroki konfiguracji od nowa. |
+| **Play** | Uruchamia grę bez konsoli: na GTX 16 z programowym ray tracingiem, na RTX ze sprzętowym ray tracingiem i DLSS. W trakcie gry: FPS, czas klatki i VRAM na żywo oraz przycisk Stop. Do tego mediana i najwolniejsze 10% z ostatniej sesji. |
+| **Graphics** | Wszystkie ustawienia gry (81), w działach i z wyszukiwarką (Ctrl+K), oraz presety: Max FPS, GTX 16 tuned, RTX Balanced, RTX Quality. Trafiają do `settings.ini` gry, tego samego, który zapisuje F10. |
+| **Controls** | Klawisze i przyciski myszy każdej akcji, zapisywane w `engine\bindings.ini`; gra łapie zmiany w trakcie grania. |
+| **Saves** | Twoje zapisy, kopia zapasowa jednym kliknięciem i przywracanie (zapisy, które zastępuje, najpierw trafiają do kopii). |
+| **Logs** | Co znaczy ostatni kod wyjścia i co z tym zrobić, sprawdzenie komputera (sterownik, pamięć i plik stronicowania, wolne miejsce), log każdego uruchomienia z odfiltrowanymi problemami i raport do skopiowania do zgłoszenia. |
+| **Settings** | Folder gry; sprawdzanie plików gry (każdy `.rpf` i próbka każdego pliku gry w poszukiwaniu zer, które zostawia przerwane kopiowanie: `larp check-archives <folder> --deep`); poprawka heapu shaderów NVIDIA; czyszczenie cache shaderów sterownika (potrafi mieć 50+ GB); Intel XeSS 3.0.2; Update; profil konsoli, język gry, budżet streamingu i wątki kompilacji. |
 
-Aplikacja wypełnia całe okno i dopasowuje się do jego rozmiaru. Rysuje w 24-bitowym kolorze, w gradiencie
-od niebieskiego do zachodu słońca, a na dole menu pokazuje ostatnie uruchomienie (godzinę, tryb i wynik). Log każdego
-uruchomienia ląduje w `logs\old\`. Konsola bez obsługi sekwencji VT dostaje zwykły tekst i numerowane odpowiedzi.
+Aplikacja jest po angielsku. Log każdego uruchomienia ląduje w `logs\old\`, tak jak przy menu w terminalu.
 
 ## Opcje
 
@@ -215,7 +210,7 @@ bezpieczeństwa w [SECURITY.md](SECURITY.md).
 
 ## Wsparcie
 
-Scarlett16 powstaje po godzinach. Jeśli uruchamia Twoją grę, możesz [postawić mi kawę](https://buymeacoffee.com/13flixzy12).
+Jeśli Scarlett16 uruchamia Twoją grę i chcesz się odwdzięczyć, jest [strona na Buy Me a Coffee](https://buymeacoffee.com/13flixzy12).
 
 ## Licencja i podziękowania
 
