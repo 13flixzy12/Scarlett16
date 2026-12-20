@@ -181,12 +181,40 @@ $$('[data-run]').forEach((b) => (b.onclick = () => {
 $$('[data-open]').forEach((b) => (b.onclick = () => invoke('open', { what: b.dataset.open }).catch(fail)))
 
 // ---- graphics ------------------------------------------------------------------------------
-type Preset = { id: string; title: string; text: string; rtx: boolean; set: Map }
+type Preset = { id: string; title: string; text: string; rtx: boolean; set: Map; opts?: Map }
+// Draw distance, crowds, traffic and textures go with the upscaler, as other LarpCity-based apps set them
+// (VODKA's Max FPS / Balanced / Quality). GTX 16 tuned stays the measured setup, untouched.
+// RTX Ultra adds the full detail set of tequila v0.3.0 (49973e7, GPL-3.0), as VODKA's "PS5 Pro"
+// profile sets it, under our engine's key names (lod_scale is object_detail_distance,
+// ped_max_texture_quality people_texture_limit, and so on: crates/larp-game RENAMED_KEYS).
+const ULTRA_DETAIL: Map = {
+  bvh_quality: 'ultra', rt_directional_shadows: 'low', rt_lod_light_shadows: 'on', rt_dynamic_shadows: 'on',
+  global_illumination_quality: 'high', reflection_quality: 'high', mirror_quality: 'high',
+  directional_shadow_quality: 'high', local_shadow_quality: 'high', shadow_soft_shadows: 'high',
+  lighting_quality: 'high', particle_quality: 'high', subsurface_scatter_quality: 'high', tessellation: 'high',
+  texture_quality: 'high', volumetrics_quality: 'medium', water_quality: 'high', async_compute_enabled: 'on',
+  damage_models_enabled: 'on', decal_quality: 'high', deepsurface_quality: 'high', fur_display_quality: 'high',
+  hair_gpu_memory_budget: 'high', hair_simulation_quality: 'high', texture_streaming_quality: 'medium',
+  pom_quality: 'high', shadow_alpha_shadow_quality: 'high', shadow_alpha_tinted_shadows: 'on',
+  shadow_grass_shadows: 'high', shadow_long_shadows: 'on', shadow_particle_shadows: 'on',
+  tree_tessellation_enabled: 'off', volumetrics_lighting_quality: 'medium',
+  volumetrics_raymarch_resolution_unclamped: 'on', water_lighting_quality: 'high', water_simulation_quality: 'high',
+  water_surface_wave_sim_quality: 'high', map_msaa: 'on', vrs_enabled: 'on', timecycle_quality: 'medium',
+  decoration_texture_shift: '0', directional_screen_space_shadow_quality: '2', people_texture_limit: 'high',
+  people_props_texture_limit: 'high', vehicle_texture_limit: 'ultra', vehicle_hd_count: '2', weapon_texture_limit: 'medium',
+  ray_reconstruction: 'on', reflex: 'boost',
+}
 const PRESETS: Preset[] = [
-  { id: 'max', title: 'Max FPS', text: 'FSR Performance, XeSS frame generation 2x', rtx: false, set: { upscaler: 'fsr', upscaler_mode: 'performance', frame_generation: '2x', frame_generator: 'xess' } },
+  { id: 'max', title: 'Max FPS', text: 'FSR Performance, XeSS frame generation 2x, draw distance 50%, crowds and traffic 40%, textures one level down', rtx: false,
+    set: { upscaler: 'fsr', upscaler_mode: 'performance', frame_generation: '2x', frame_generator: 'xess', draw_scale: '50%', object_detail_distance: 'default', crowd_density: '40%', traffic_density: '40%', texture_detail: '1 level down' } },
   { id: 'gtx', title: 'GTX 16 tuned', text: 'FSR Quality, XeSS frame generation 2x: the measured setup', rtx: false, set: { upscaler: 'fsr', upscaler_mode: 'quality', frame_generation: '2x', frame_generator: 'xess' } },
-  { id: 'rtx', title: 'RTX Balanced', text: 'DLSS Quality, DLSS frame generation 2x', rtx: true, set: { upscaler: 'dlss', upscaler_mode: 'quality', frame_generation: '2x', frame_generator: 'dlss' } },
-  { id: 'rtxq', title: 'RTX Quality', text: 'DLAA (native), DLSS frame generation 2x', rtx: true, set: { upscaler: 'dlss', upscaler_mode: 'native', frame_generation: '2x', frame_generator: 'dlss' } },
+  { id: 'rtx', title: 'RTX Balanced', text: 'DLSS Quality, DLSS frame generation 2x, draw distance 80%, crowds and traffic 75%, full textures', rtx: true,
+    set: { upscaler: 'dlss', upscaler_mode: 'quality', frame_generation: '2x', frame_generator: 'dlss', draw_scale: '80%', object_detail_distance: 'default', crowd_density: '75%', traffic_density: '75%', texture_detail: 'full' } },
+  { id: 'rtxq', title: 'RTX Quality', text: 'DLAA (native), DLSS frame generation 2x, full draw distance, crowds, traffic and textures', rtx: true,
+    set: { upscaler: 'dlss', upscaler_mode: 'native', frame_generation: '2x', frame_generator: 'dlss', draw_scale: '100%', object_detail_distance: 'default', crowd_density: '100%', traffic_density: '100%', texture_detail: 'full' } },
+  { id: 'rtxu', title: 'RTX Ultra', text: 'RTX Quality plus high shadows, light, reflections and water, ultra BVH, ray reconstruction, Reflex Boost, Series X', rtx: true,
+    set: { upscaler: 'dlss', upscaler_mode: 'native', frame_generation: '2x', frame_generator: 'dlss', draw_scale: '100%', object_detail_distance: 'default', crowd_density: '100%', traffic_density: '100%', texture_detail: 'full', ...ULTRA_DETAIL },
+    opts: { console: 'series-x' } },
 ]
 
 function renderPresets() {
@@ -195,13 +223,16 @@ function renderPresets() {
     ...PRESETS.map((p) => {
       const b = document.createElement('button')
       b.className = 'preset'
-      const on = Object.entries(p.set).every(([k, v]) => (game[k] ?? '') === v)
+      const on = Object.entries(p.set).every(([k, v]) => (game[k] ?? 'default') === v) && Object.entries(p.opts ?? {}).every(([k, v]) => (opts[k] ?? '') === v)
       b.setAttribute('aria-pressed', String(on))
       const title = document.createElement('b')
       title.textContent = p.title
       if (p.id === mine) title.append(Object.assign(document.createElement('em'), { className: 'tag', textContent: 'THIS CARD' }))
       b.append(title, Object.assign(document.createElement('span'), { textContent: p.text }))
-      b.onclick = () => saveGame(p.set, `${p.title} set`)
+      b.onclick = async () => {
+        if (p.opts) await saveOptions(p.opts, `${p.title}: Series X`)
+        await saveGame(p.set, `${p.title} set`)
+      }
       return b
     }),
   )

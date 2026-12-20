@@ -104,10 +104,10 @@ main { position: relative; z-index: 1; flex: 1; min-height: 0; }
 .gfx-main { flex: 1; min-width: 0; padding: 8px 40px 28px 16px; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; }
 .gfx-main h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.3px; }
 .gfx-main .sub { margin: 6px 0 0; font-size: 13px; color: #c9a9bf; }
-.presets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.presets { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
 .preset { text-align: left; border-radius: 14px; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; cursor: pointer; transition: background .25s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease), transform .2s var(--ease); }
 .preset:hover { transform: translateY(-2px); border-color: var(--line-2); }
-.preset b { font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.preset b { font-size: 14px; font-weight: 600; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; white-space: nowrap; }
 .preset span { font-size: 12px; color: var(--muted); }
 .preset .tag { font-style: normal; font-size: 10px; font-weight: 600; color: var(--pink); border: 1px solid rgba(255,143,176,.5); border-radius: 999px; padding: 1px 6px; }
 .preset[aria-pressed="true"] { background: linear-gradient(180deg, rgba(255,59,107,.16), rgba(255,59,107,.05)); border-color: rgba(255,92,134,.55); box-shadow: 0 6px 24px rgba(255,59,107,.18); }

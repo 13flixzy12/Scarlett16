@@ -436,6 +436,18 @@
   "when": "reset"
  },
  {
+  "key": "desired_fps",
+  "page": "untested",
+  "label": "Desired frame rate",
+  "about": "A frame rate the title keeps beside the cap; no reader of it was found.",
+  "choices": [
+   "30",
+   "40",
+   "60"
+  ],
+  "when": "now"
+ },
+ {
   "key": "directional_shadow_quality",
   "page": "untested",
   "label": "Sun shadow quality",
@@ -460,6 +472,19 @@
    "ultra"
   ],
   "when": "reset"
+ },
+ {
+  "key": "graphics_quality_preset",
+  "page": "untested",
+  "label": "Graphics quality preset",
+  "about": "The title's graphics preset number; no reader of it was found.",
+  "choices": [
+   "0",
+   "1",
+   "2",
+   "3"
+  ],
+  "when": "now"
  },
  {
   "key": "lighting_quality",
@@ -653,6 +678,19 @@
   "when": "now"
  },
  {
+  "key": "decoration_texture_shift",
+  "page": "untested",
+  "label": "Decoration texture shift",
+  "about": "Resolution of decoration textures, as a power-of-two shift down.",
+  "choices": [
+   "0",
+   "1",
+   "2",
+   "3"
+  ],
+  "when": "reset"
+ },
+ {
   "key": "deepsurface_quality",
   "page": "untested",
   "label": "Deep surface quality",
@@ -666,6 +704,19 @@
   "when": "reset"
  },
  {
+  "key": "directional_screen_space_shadow_quality",
+  "page": "untested",
+  "label": "Sun screen-space shadows",
+  "about": "Quality of the sun's screen-space shadows.",
+  "choices": [
+   "0",
+   "1",
+   "2",
+   "3"
+  ],
+  "when": "now"
+ },
+ {
   "key": "fur_display_quality",
   "page": "untested",
   "label": "Fur display quality",
@@ -675,6 +726,22 @@
    "medium",
    "high",
    "ultra"
+  ],
+  "when": "now"
+ },
+ {
+  "key": "grass_lod",
+  "page": "untested",
+  "label": "Grass detail distance",
+  "about": "Distance scale of grass detail.",
+  "choices": [
+   "0.25",
+   "0.5",
+   "0.75",
+   "1",
+   "1.5",
+   "2",
+   "4"
   ],
   "when": "now"
  },
@@ -705,6 +772,259 @@
   "when": "now"
  },
  {
+  "key": "object_detail_distance",
+  "page": "untested",
+  "label": "Object detail distance",
+  "about": "Distance scale of object detail.",
+  "choices": [
+   "0.25",
+   "0.5",
+   "0.75",
+   "1",
+   "1.5",
+   "2",
+   "4"
+  ],
+  "when": "now"
+ },
+ {
+  "key": "texture_distance_all",
+  "page": "untested",
+  "label": "Texture distance, all",
+  "about": "Texture detail distance scale, all textures.",
+  "choices": [
+   "0.25",
+   "0.5",
+   "0.75",
+   "1",
+   "1.5",
+   "2",
+   "4"
+  ],
+  "when": "now"
+ },
+ {
+  "key": "texture_distance_high_mat",
+  "page": "untested",
+  "label": "Texture distance, high mat.",
+  "about": "Texture detail distance scale, high-detail materials.",
+  "choices": [
+   "0.0625",
+   "0.125",
+   "0.1875",
+   "0.25",
+   "0.375",
+   "0.5",
+   "1"
+  ],
+  "when": "now"
+ },
+ {
+  "key": "texture_distance_medium_mat",
+  "page": "untested",
+  "label": "Texture distance, medium mat.",
+  "about": "Texture detail distance scale, medium-detail materials.",
+  "choices": [
+   "0.125",
+   "0.25",
+   "0.375",
+   "0.5",
+   "0.75",
+   "1",
+   "2"
+  ],
+  "when": "now"
+ },
+ {
+  "key": "texture_distance_low_mat",
+  "page": "untested",
+  "label": "Texture distance, low mat.",
+  "about": "Texture detail distance scale, low-detail materials.",
+  "choices": [
+   "0.25",
+   "0.5",
+   "0.75",
+   "1",
+   "1.5",
+   "2",
+   "4"
+  ],
+  "when": "now"
+ },
+ {
+  "key": "texture_distance_buildings",
+  "page": "untested",
+  "label": "Texture distance, buildings",
+  "about": "Texture detail distance scale, buildings.",
+  "choices": [
+   "0.25",
+   "0.5",
+   "0.75",
+   "1",
+   "1.5",
+   "2",
+   "4"
+  ],
+  "when": "now"
+ },
+ {
+  "key": "texture_distance_objects",
+  "page": "untested",
+  "label": "Texture distance, objects",
+  "about": "Texture detail distance scale, objects.",
+  "choices": [
+   "0.25",
+   "0.5",
+   "0.75",
+   "1",
+   "1.5",
+   "2",
+   "4"
+  ],
+  "when": "now"
+ },
+ {
+  "key": "texture_distance_hd_models",
+  "page": "untested",
+  "label": "Texture distance, HD models",
+  "about": "Texture detail distance scale, high-detail models.",
+  "choices": [
+   "0.25",
+   "0.5",
+   "0.75",
+   "1",
+   "1.5",
+   "2",
+   "4"
+  ],
+  "when": "now"
+ },
+ {
+  "key": "texture_distance_lone_hd",
+  "page": "untested",
+  "label": "Texture distance, lone HD",
+  "about": "Texture detail distance scale, high-detail models without a parent.",
+  "choices": [
+   "0.25",
+   "0.5",
+   "0.75",
+   "1",
+   "1.5",
+   "2",
+   "4"
+  ],
+  "when": "now"
+ },
+ {
+  "key": "texture_distance_distant",
+  "page": "untested",
+  "label": "Texture distance, distant",
+  "about": "Texture detail distance scale, distant models.",
+  "choices": [
+   "0.5",
+   "1",
+   "1.5",
+   "2",
+   "3",
+   "4",
+   "8"
+  ],
+  "when": "now"
+ },
+ {
+  "key": "texture_distance_far_1",
+  "page": "untested",
+  "label": "Texture distance, far 1",
+  "about": "Texture detail distance scale, far models, level 1.",
+  "choices": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "6",
+   "8",
+   "16"
+  ],
+  "when": "now"
+ },
+ {
+  "key": "texture_distance_far_2",
+  "page": "untested",
+  "label": "Texture distance, far 2",
+  "about": "Texture detail distance scale, far models, level 2.",
+  "choices": [
+   "2",
+   "4",
+   "6",
+   "8",
+   "12",
+   "16",
+   "32"
+  ],
+  "when": "now"
+ },
+ {
+  "key": "texture_distance_far_3",
+  "page": "untested",
+  "label": "Texture distance, far 3",
+  "about": "Texture detail distance scale, far models, level 3.",
+  "choices": [
+   "4",
+   "8",
+   "12",
+   "16",
+   "24",
+   "32",
+   "64"
+  ],
+  "when": "now"
+ },
+ {
+  "key": "texture_distance_far_4",
+  "page": "untested",
+  "label": "Texture distance, far 4",
+  "about": "Texture detail distance scale, far models, level 4.",
+  "choices": [
+   "8",
+   "16",
+   "24",
+   "32",
+   "48",
+   "64",
+   "128"
+  ],
+  "when": "now"
+ },
+ {
+  "key": "small_cull_threshold",
+  "page": "untested",
+  "label": "Small object cull size",
+  "about": "Size under which small objects are not drawn.",
+  "choices": [
+   "0",
+   "0.5",
+   "1",
+   "2",
+   "4"
+  ],
+  "when": "now"
+ },
+ {
+  "key": "texture_upgrades_a_frame",
+  "page": "untested",
+  "label": "Texture upgrades a frame",
+  "about": "Texture detail upgrades the streamer makes a frame at most.",
+  "choices": [
+   "1",
+   "2",
+   "5",
+   "10",
+   "20",
+   "40"
+  ],
+  "when": "now"
+ },
+ {
   "key": "texture_streaming_quality",
   "page": "untested",
   "label": "Texture streaming quality",
@@ -714,6 +1034,20 @@
    "medium",
    "high",
    "ultra"
+  ],
+  "when": "now"
+ },
+ {
+  "key": "lens_flares_screen_res_div_exponent",
+  "page": "untested",
+  "label": "Lens flare resolution shift",
+  "about": "Resolution of lens flares, as a power-of-two division of the screen.",
+  "choices": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4"
   ],
   "when": "now"
  },
@@ -877,6 +1211,36 @@
   "when": "reset"
  },
  {
+  "key": "sharpen_intensity",
+  "page": "untested",
+  "label": "Sharpening strength (adv.)",
+  "about": "A second sharpening strength, of the advanced part; no reader of it was found.",
+  "choices": [
+   "0",
+   "0.25",
+   "0.5",
+   "0.75",
+   "1",
+   "1.25",
+   "1.5",
+   "2"
+  ],
+  "when": "now"
+ },
+ {
+  "key": "ssro_sample_count",
+  "page": "untested",
+  "label": "Screen-space samples",
+  "about": "Samples of the screen-space reflection and occlusion.",
+  "choices": [
+   "1",
+   "2",
+   "4",
+   "8"
+  ],
+  "when": "now"
+ },
+ {
   "key": "transfer_queues_enabled",
   "page": "untested",
   "label": "Transfer queues",
@@ -925,6 +1289,20 @@
   "when": "now"
  },
  {
+  "key": "vehicle_lod_bias",
+  "page": "untested",
+  "label": "Vehicle detail bias",
+  "about": "Detail bias of vehicles.",
+  "choices": [
+   "-1",
+   "-0.5",
+   "0",
+   "0.5",
+   "1"
+  ],
+  "when": "now"
+ },
+ {
   "key": "vehicle_texture_limit",
   "page": "untested",
   "label": "Vehicle texture limit",
@@ -934,6 +1312,22 @@
    "medium",
    "high",
    "ultra"
+  ],
+  "when": "now"
+ },
+ {
+  "key": "vehicle_hd_count",
+  "page": "untested",
+  "label": "High-detail vehicles",
+  "about": "Vehicles in high detail at once.",
+  "choices": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "6",
+   "8"
   ],
   "when": "now"
  },
@@ -973,6 +1367,32 @@
    "ultra"
   ],
   "when": "reset"
+ },
+ {
+  "key": "water_reflection_res_x",
+  "page": "untested",
+  "label": "Water reflection width",
+  "about": "Width of the water reflection.",
+  "choices": [
+   "256",
+   "512",
+   "1024",
+   "2048"
+  ],
+  "when": "now"
+ },
+ {
+  "key": "water_reflection_res_y",
+  "page": "untested",
+  "label": "Water reflection height",
+  "about": "Height of the water reflection.",
+  "choices": [
+   "128",
+   "256",
+   "512",
+   "1024"
+  ],
+  "when": "now"
  },
  {
   "key": "water_reflection_ssr",
@@ -1038,6 +1458,19 @@
   "when": "now"
  },
  {
+  "key": "world_height_shadow_quality",
+  "page": "untested",
+  "label": "Height-map shadow quality",
+  "about": "Quality of the world height-map shadows.",
+  "choices": [
+   "0",
+   "1",
+   "2",
+   "3"
+  ],
+  "when": "now"
+ },
+ {
   "key": "map_msaa",
   "page": "untested",
   "label": "Map multisampling",
@@ -1069,6 +1502,21 @@
    "medium",
    "high",
    "ultra"
+  ],
+  "when": "now"
+ },
+ {
+  "key": "texture_level_bias",
+  "page": "untested",
+  "label": "Texture level bias",
+  "about": "Texture level bias added by hand (below 0 sharper, above 0 blurrier).",
+  "choices": [
+   "-2",
+   "-1",
+   "-0.5",
+   "0",
+   "0.5",
+   "1"
   ],
   "when": "now"
  }

@@ -29,8 +29,9 @@ for m in re.finditer(r'Setting \{\s*key: "([^"]+)",\s*page: Page::(\w+),\s*label
     when = re.search(r"when: When::(\w+)", rest)
     defs.append({"key": key, "page": page.lower(), "label": label, "about": about.replace('\\"', '"'),
                  "choices": choices(ch.group(1)) if ch else [], "when": when.group(1).lower() if when else ""})
-for key, label, about, ch, when in re.findall(r'untested\("([^"]+)", "([^"]+)", "([^"]*)", 0x[0-9a-f]+, Kind::\w+, (\w+), When::(\w+)\)', src):
-    defs.append({"key": key, "page": "untested", "label": label, "about": about, "choices": consts.get(ch, []), "when": when.lower()})
+# Their choices are a named list (QUALITY) or one written in place (&[c("0", 0.0), ...]).
+for key, label, about, ch, when in re.findall(r'untested\("([^"]+)", "([^"]+)", "([^"]*)", 0x[0-9a-f]+, Kind::\w+, (&\[.*?\]|\w+), When::(\w+)\)', src):
+    defs.append({"key": key, "page": "untested", "label": label, "about": about, "choices": choices(ch), "when": when.lower()})
 
 out = repo / "launcher/src/settings-defs.json"
 out.write_text(json.dumps(defs, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
