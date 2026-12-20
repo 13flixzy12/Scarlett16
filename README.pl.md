@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="Scarlett16: warstwa zgodności Xbox Series dla Windows, dostrojona pod karty GTX 16" width="100%">
+  <img src="docs/assets/banner.svg" alt="Scarlett16: warstwa zgodności Xbox Series dla Windows, dostrojona pod karty GTX 16, z programowym i sprzętowym ray tracingiem" width="100%">
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
 <p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <b>Polski</b> &nbsp;|&nbsp; <a href="https://github.com/13flixzy12/Scarlett16">GitHub</a> &nbsp;·&nbsp; <a href="https://codeberg.org/13flixzy12/Scarlett16">Codeberg</a> &nbsp;·&nbsp; <a href="https://scarlett16.pages.dev/">Strona</a></p>
 
 **Scarlett16** uruchamia wersję gry z Xbox Series natywnie na Windowsie, z Twojej własnej kopii. Rozwijany pod karty **NVIDIA GTX 16**: programowy ray tracing dla kart
-bez rdzeni RT, światło we wnętrzach bez RT, budżety streamingu pod 6 GB VRAM i kompilacja pipeline'ów, która mieści się
+bez rdzeni RT (karty RTX używają własnego, z DLSS), światło we wnętrzach bez RT, budżety streamingu pod 6 GB VRAM i kompilacja pipeline'ów, która mieści się
 w 16 GB RAM. Grę odpalasz z pełnoekranowej aplikacji w terminalu, **po polsku albo po angielsku**, która przy okazji
 wszystko konfiguruje: sprawdza pliki gry, ustawia profil konsoli, rozdzielczość, skalowanie i generowanie klatek
 przed startem gry, pokazuje na żywo FPS i obciążenie karty w trakcie gry i sama się aktualizuje, nie ruszając
@@ -65,7 +65,7 @@ cache shaderów, ustawień ani zapisów.
 
 ## Co jest w Scarlett16
 
-<p align="center"><img src="docs/assets/features-pl.svg" alt="Co jest w Scarlett16: programowy ray tracing (tłumaczy się 2682 z 2682 programów compute), światło we wnętrzach, 6 GB VRAM (budżet 1700 MB), 16 GB RAM (8 wątków kompilacji), sprawdzanie plików (208,6 GB w 5 s), aktualizacje bez strat, 11 ustawień gry, podgląd na żywo, English i Polski" width="100%"></p>
+<p align="center"><img src="docs/assets/features-pl.svg" alt="Co jest w Scarlett16: programowy i sprzętowy ray tracing (tłumaczy się 2682 z 2682 programów compute; w shaderach na GTX 16, na rdzeniach RT karty RTX), światło we wnętrzach, 6 GB VRAM (budżet 1700 MB), 16 GB RAM (8 wątków kompilacji), sprawdzanie plików (208,6 GB w 5 s), aktualizacje bez strat, 11 ustawień gry, podgląd na żywo, English i Polski" width="100%"></p>
 
 ## Jak to działa
 
@@ -151,7 +151,7 @@ każdego logu. Jak dobieramy numery: [docs/releasing.md](docs/releasing.md).
 
 | Menu | Co robi |
 |---|---|
-| **Graj** | Uruchamia grę z programowym ray tracingiem: poprawny obraz na GTX 16, bez czarno-białych plam. |
+| **Graj** | Uruchamia grę: na GTX 16 z programowym ray tracingiem (poprawny obraz, bez czarno-białych plam), na RTX ze sprzętowym ray tracingiem i DLSS. |
 | **Ustawienia gry** | Profil konsoli (Series S albo X), rozdzielczość, skalowanie obrazu i jego tryb, generowanie klatek i generator, limit klatek, wyostrzanie, ulepszenia tekstur na klatkę, rozmycie ruchu i okno, jeszcze przed startem gry. Trafiają do `settings.ini` gry, tego samego, który zapisuje F10 (konsola i limit klatek do `options.ini`). |
 | **Ustawienia** | Język aplikacji i gry, budżet streamingu i wątki kompilacji, zapisywane od razu. |
 | **Aktualizacja** | Sprawdza na GitHubie, czy jest nowsza wersja, i instaluje ją po sprawdzeniu SHA-256; cache shaderów, ustawienia, zapisy, logi i folder gry zostają. |

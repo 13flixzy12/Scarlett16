@@ -1,9 +1,9 @@
 # AGENTS.md — Contributor & AI Agent Rules for Scarlett16
 
 Scarlett16 is a standalone repo, tuned for NVIDIA GTX 16 cards (software ray tracing, 6 GB VRAM
-budgets, 16 GB RAM machines) with an English and Polish player package. Keep work focused, verified and
-lightweight. These rules apply to every contributor and AI agent before changing code, opening a PR or
-filing an issue.
+budgets, 16 GB RAM machines), with hardware ray tracing and DLSS on RTX cards and an English and Polish player
+package. Keep work focused, verified and lightweight. These rules apply to every contributor and AI agent before
+changing code, opening a PR or filing an issue.
 
 ## Read Before You Act
 - Before writing or changing code, or preparing a PR, read `docs/agents/coding.md` and follow it.

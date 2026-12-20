@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="Scarlett16: an Xbox Series compatibility layer for Windows, tuned for GTX 16 cards" width="100%">
+  <img src="docs/assets/banner.svg" alt="Scarlett16: an Xbox Series compatibility layer for Windows, tuned for GTX 16 cards, with software and hardware ray tracing" width="100%">
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
 <p align="center"><b>English</b> &nbsp;·&nbsp; <a href="README.pl.md">Polski</a> &nbsp;|&nbsp; <a href="https://github.com/13flixzy12/Scarlett16">GitHub</a> &nbsp;·&nbsp; <a href="https://codeberg.org/13flixzy12/Scarlett16">Codeberg</a> &nbsp;·&nbsp; <a href="https://scarlett16.pages.dev/">Website</a></p>
 
 **Scarlett16** runs the Xbox Series version of a game natively on Windows, from a copy you supply. Developed for **NVIDIA GTX 16** cards: software ray tracing for cards
-without RT cores, light indoors without RT, streaming budgets for 6 GB of VRAM and pipeline compilation that fits in
+without RT cores (RTX cards use their own, with DLSS), light indoors without RT, streaming budgets for 6 GB of VRAM and pipeline compilation that fits in
 16 GB of RAM. You start it from a full-window terminal app in **English or Polish**, which also sets everything up:
 it checks your game files, sets the console profile, resolution, upscaler and frame generation before the game
 starts, shows the frame rate and the card's load live while you play, and updates itself without touching your
@@ -67,7 +67,7 @@ shader cache, settings or saves.
 
 ## What's in Scarlett16
 
-<p align="center"><img src="docs/assets/features.svg" alt="What’s in Scarlett16: software ray tracing (2682 of 2682 compute programs translate), light indoors, 6 GB VRAM (1700 MB streaming budget), 16 GB RAM (8 compile workers), game file check (208.6 GB in 5 s), updates that keep it all, 11 game settings, live game screen, English and Polski" width="100%"></p>
+<p align="center"><img src="docs/assets/features.svg" alt="What’s in Scarlett16: software and hardware ray tracing (2682 of 2682 compute programs translate; in shaders on GTX 16, on the RT cores of an RTX), light indoors, 6 GB VRAM (1700 MB streaming budget), 16 GB RAM (8 compile workers), game file check (208.6 GB in 5 s), updates that keep it all, 11 game settings, live game screen, English and Polski" width="100%"></p>
 
 ## How it works
 
@@ -152,7 +152,7 @@ version you run is in the menu's corner, on the F9 panel and at the top of each 
 
 | Menu | What it does |
 |---|---|
-| **Play** | Starts the game with software ray tracing: the right picture on GTX 16, no black and white patches. |
+| **Play** | Starts the game: software ray tracing on GTX 16 (the right picture, no black and white patches), hardware ray tracing and DLSS on RTX. |
 | **Game settings** | Console profile (Series S or X), resolution, upscaler and its mode, frame generation and its generator, frame rate cap, sharpening, texture upgrades a frame, motion blur and the window, before the game starts. They go to the game's own `settings.ini`, the file F10 writes (the console and the frame rate cap to `options.ini`). |
 | **Settings** | Message language, game language, streaming budget and compile workers, saved at once. |
 | **Update** | Checks GitHub for a newer version and installs it with its SHA-256 checked; the shader cache, settings, saves, logs and game folder stay. |
