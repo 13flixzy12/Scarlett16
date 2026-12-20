@@ -127,6 +127,10 @@ pre code { background: none; border: 0; padding: 0; white-space: pre; }
 }
 .top nav a.lang:hover { border-color: var(--neon); box-shadow: 0 0 10px rgba(255, 90, 120, 0.35); }
 .top nav a[aria-current="page"] { color: var(--neon); text-shadow: 0 0 10px rgba(255, 90, 120, 0.7); border-bottom-color: var(--neon-pink); }
+/* Support: a small warm pill, apart from the menu's plain links. */
+.top nav a.support { color: #ffd9a0; }
+.top nav a.support::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #f5c26b; box-shadow: 0 0 8px rgba(245, 194, 107, 0.8); vertical-align: 2px; }
+.top nav a.support:hover { color: #fff3dd; }
 
 /* Buttons: the main one is a neon tube like the logo's script, the others glass with a chrome edge. */
 .btn {
@@ -362,7 +366,7 @@ table.data td code { white-space: nowrap; }
   .top .in { padding: 0 14px; height: 58px; }
   .top nav { gap: 0; }
   .top nav a { padding: 8px 5px; font-size: 12px; }
-  .top nav a.code { display: none; }
+  .top nav a.code, .top nav a.support::before { display: none; }
   .top nav a.lang { margin-left: 4px; padding: 3px 6px 2px; font-size: 11px; }
   .scene { padding: 36px 16px 0; }
   .brand img { height: 34px; }
