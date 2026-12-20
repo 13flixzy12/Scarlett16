@@ -8,6 +8,7 @@ mod files;
 mod game;
 mod ini;
 mod session;
+mod setup;
 mod tools;
 
 use serde::Serialize;
@@ -37,6 +38,8 @@ struct Info {
     version: String,
     game_dir: Option<String>,
     package_ok: bool,
+    /// Started outside a Scarlett16 folder: the installer.
+    setup: Option<String>,
 }
 
 /// The app version the launcher script carries (`$script:AppVersion = '…'`).
@@ -57,8 +60,29 @@ fn info() -> Info {
         version: app_version(&r),
         package_ok: r.join("scarlett16.cmd").is_file() && r.join("engine").join("larp.exe").is_file(),
         game_dir,
+        setup: (!setup::is_package(&r)).then(|| setup::VERSION.to_owned()),
         root: r.display().to_string(),
     }
+}
+
+#[tauri::command]
+fn setup_default_dir() -> String {
+    setup::default_dir()
+}
+
+#[tauri::command]
+async fn setup_install(dir: String, desktop: bool) -> Result<String, String> {
+    setup::install(&dir, desktop)
+}
+
+/// Starts the installed app and closes the installer.
+#[tauri::command]
+fn setup_finish(app: tauri::AppHandle, exe: String) {
+    let exe = PathBuf::from(exe);
+    if exe.is_file() {
+        let _ = Command::new(&exe).current_dir(exe.parent().unwrap_or(Path::new("."))).spawn();
+    }
+    app.exit(0);
 }
 
 #[derive(Serialize, Clone, Default)]
@@ -158,6 +182,8 @@ fn open(what: String) -> Result<(), String> {
         "saves" => files::saves_dir(&r),
         "backups" => r.join("backups"),
         "bindings" => r.join("engine").join("bindings.ini"),
+        // The project's Buy Me a Coffee page, in the default browser.
+        "support" => PathBuf::from("https://buymeacoffee.com/13flixzy12"),
         _ => return Err(format!("nothing to open as {what}")),
     };
     Command::new("explorer").arg(target).spawn().map(|_| ()).map_err(|e| e.to_string())
@@ -386,6 +412,9 @@ fn main() {
             update_install,
             update_progress,
             restart_app,
+            setup_default_dir,
+            setup_install,
+            setup_finish,
             open,
             bindings,
             set_bindings,

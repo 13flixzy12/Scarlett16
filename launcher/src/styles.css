@@ -258,3 +258,23 @@ code { font: 500 12px var(--mono); color: #e8d7e2; background: rgba(255,255,255,
 #v-settings .tool-cards { max-width: 900px; }
 .playing .session { border-color: rgba(255,92,134,.4); box-shadow: 0 0 0 1px rgba(255,92,134,.15), 0 20px 60px rgba(255,59,107,.15); }
 .playing #s-ok { color: var(--pink); animation: listen 1.6s ease-in-out infinite; }
+
+/* Support: the last thing in the header, a warm pill */
+header .support { position: absolute; right: 140px; top: 21px; height: 30px; display: flex; align-items: center; gap: 7px; padding: 0 13px; border-radius: 999px; border: 1px solid rgba(245,194,107,.35); background: rgba(245,194,107,.08); color: #ffd9a0; font: 600 12.5px var(--sans); cursor: pointer; transition: background .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease), opacity .3s var(--ease); }
+header .support:hover { background: rgba(245,194,107,.16); border-color: rgba(245,194,107,.6); transform: translateY(-1px); }
+[data-view="graphics"] header .support { opacity: 0; pointer-events: none; }
+
+/* The installer screen */
+.setup { position: fixed; inset: 72px 0 0; z-index: 3; display: grid; place-items: center; background: var(--bg, #0b0710); }
+.setup[hidden] { display: none; }
+.setup-in { width: min(620px, 90vw); display: flex; flex-direction: column; gap: 16px; }
+.setup-logo { width: 300px; margin-bottom: 8px; }
+.setup h1 { margin: 0; font-size: 26px; }
+.setup h1 .mono { font-size: 15px; color: var(--muted); margin-left: 6px; }
+.su-row { display: flex; gap: 10px; }
+.su-row input { flex: 1; height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.05); color: var(--text); font: 13px var(--mono); outline: 0; }
+.su-row input:focus { border-color: var(--scarlet-2); }
+.su-check { display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--text-2); }
+.su-check input { accent-color: #ff3b6b; width: 15px; height: 15px; }
+#su-go { align-self: flex-start; display: inline-flex; align-items: center; padding: 0 30px; min-height: 42px; font-size: 14px; }
+body.installing header nav, body.installing header .support, body.installing header .search { display: none; }

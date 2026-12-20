@@ -1,3 +1,4 @@
+import { open as pickFolder } from '@tauri-apps/plugin-dialog'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/jetbrains-mono'
 import './styles.css'
@@ -11,7 +12,7 @@ import { checkFiles, checkUpdate, clearCache, loadSettings, nvidiaFix } from './
 import DEFS from './settings-defs.json'
 
 type Map = Record<string, string>
-type Info = { root: string; version: string; game_dir: string | null; package_ok: boolean }
+type Info = { root: string; version: string; game_dir: string | null; package_ok: boolean; setup: string | null }
 type Hardware = { gpu: string; vram_gb: number | null; driver: string | null; cpu: string; ram_gb: number | null }
 type Session = { started: string; ended: string; samples: number; median_fps: number | null; p10_fps: number | null; version: string }
 type Def = { key: string; page: string; label: string; about: string; choices: string[]; when: string }
@@ -348,7 +349,47 @@ window.addEventListener('resize', () => {
 })
 
 // ---- start ---------------------------------------------------------------------------------
+// ---- the installer: this program started outside a Scarlett16 folder ---------------------------
+async function setup(version: string) {
+  document.body.classList.add('installing')
+  $('#setup').hidden = false
+  $('#su-ver').textContent = version
+  const dir = $<HTMLInputElement>('#su-dir')
+  dir.value = await invoke<string>('setup_default_dir')
+  $('#su-pick').onclick = async () => {
+    const d = await pickFolder({ directory: true, title: 'Where to install Scarlett16' }).catch(() => null)
+    if (d && !Array.isArray(d)) dir.value = d.toLowerCase().endsWith('scarlett16') ? d : `${d.replace(/[\\/]$/, '')}\\Scarlett16`
+  }
+  const go_ = $<HTMLButtonElement>('#su-go')
+  go_.onclick = async () => {
+    go_.disabled = true
+    const box = $('#r-setup')
+    const bar = el('span', { class: 'bar' }, el('span'))
+    box.className = 'result busy'
+    box.replaceChildren(el('span', { class: 'spin' }), el('span', { text: `Downloading Scarlett16 ${version} and installing it…` }), bar)
+    const timer = window.setInterval(async () => {
+      const got = await invoke<number>('update_progress').catch(() => 0)
+      ;(bar.firstChild as HTMLElement).style.width = `${Math.min(100, got / 1.9e6)}%`
+    }, 400)
+    try {
+      const exe = await invoke<string>('setup_install', { dir: dir.value, desktop: $<HTMLInputElement>('#su-desk').checked })
+      const open = el('button', { class: 'cta-small inline', text: 'Open Scarlett16' })
+      open.onclick = () => invoke('setup_finish', { exe })
+      box.className = 'result ok'
+      box.replaceChildren(el('i'), el('span', { text: `Installed in ${dir.value}, with shortcuts. You can delete this setup file.` }), open)
+    } catch (e) {
+      box.className = 'result err'
+      box.replaceChildren(el('i'), el('span', { text: String(e) }))
+      go_.disabled = false
+    } finally {
+      clearInterval(timer)
+    }
+  }
+}
+
 async function start() {
+  const first_ = await invoke<Info>('info')
+  if (first_.setup) return setup(first_.setup)
   go('play')
   const [info, o, g] = await Promise.all([invoke<Info>('info'), invoke<Map>('options'), invoke<Map>('game_settings')])
   lastInfo = info
