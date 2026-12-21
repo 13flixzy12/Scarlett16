@@ -7,7 +7,8 @@
   crowds and traffic 40% and textures one level down; RTX Balanced 80%, 75% and full textures; RTX Quality 100%. A
   new RTX Ultra adds the full detail set of tequila v0.3.0 (49973e7, GPL-3.0), as VODKA's console profile sets it:
   high shadows, light, reflections and water, ultra BVH, ray reconstruction, Reflex Boost and the Series X profile.
-  GTX 16 tuned is unchanged. The Graphics page lists all 111 settings of the engine's table (30 were left out: their
+  GTX 16 tuned is unchanged. Choosing another preset first puts back what the last one changed, except what the
+  player changed since. The Graphics page lists all 111 settings of the engine's table (30 were left out: their
   choices are written in place). `Cache: NONE`.
 - A new app, `Scarlett16.exe`, in place of the terminal menu: Play with the live FPS, frame time and VRAM while the
   game runs, every graphics setting with presets for GTX 16 and RTX cards, the controls, saves with backups, the logs

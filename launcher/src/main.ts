@@ -217,6 +217,47 @@ const PRESETS: Preset[] = [
     opts: { console: 'series-x' } },
 ]
 
+// What the last preset changed: each key's value before it and the one it set. The next preset first
+// puts back those still as the last one left them, so RTX Ultra's shadows or Max FPS's draw distance
+// do not stay under a preset that does not name them; what the player changed since is kept.
+type Undo = Record<string, [before: string, set: string]>
+const UNDO_KEY = 'preset-undo'
+
+function presetChanges(p: Preset): { game: Map; opts: Map; undo: { game: Undo; opts: Undo } } {
+  let last: { game: Undo; opts: Undo } = { game: {}, opts: {} }
+  try {
+    last = JSON.parse(localStorage.getItem(UNDO_KEY) ?? '') ?? last
+  } catch {
+    // No preset used yet.
+  }
+  const one = (now: Map, old: Undo, set: Map, none: string): [Map, Undo] => {
+    const base: Map = {}
+    for (const [k, [before, was]] of Object.entries(old)) if ((now[k] ?? none) === was) base[k] = before
+    const undo: Undo = {}
+    for (const [k, v] of Object.entries(set)) undo[k] = [base[k] ?? now[k] ?? none, v]
+    return [{ ...base, ...set }, undo]
+  }
+  const [g, gu] = one(game, last.game, p.set, 'default')
+  const [o, ou] = one(opts, last.opts, p.opts ?? {}, 'series-s')
+  return { game: g, opts: o, undo: { game: gu, opts: ou } }
+}
+
+async function applyPreset(p: Preset) {
+  const c = presetChanges(p)
+  try {
+    if (Object.keys(c.opts).length) await invoke('set_options', { changes: c.opts })
+    Object.assign(opts, c.opts)
+    await invoke('set_game_settings', { changes: c.game })
+    Object.assign(game, c.game)
+    localStorage.setItem(UNDO_KEY, JSON.stringify(c.undo))
+    renderGraphics()
+    if (lastInfo) renderHome(lastInfo)
+    toast(`${p.title} set · applies at the next start`)
+  } catch (e) {
+    fail(e)
+  }
+}
+
 function renderPresets() {
   const mine = isRtx() ? 'rtx' : 'gtx'
   $('#presets').replaceChildren(
@@ -229,10 +270,7 @@ function renderPresets() {
       title.textContent = p.title
       if (p.id === mine) title.append(Object.assign(document.createElement('em'), { className: 'tag', textContent: 'THIS CARD' }))
       b.append(title, Object.assign(document.createElement('span'), { textContent: p.text }))
-      b.onclick = async () => {
-        if (p.opts) await saveOptions(p.opts, `${p.title}: Series X`)
-        await saveGame(p.set, `${p.title} set`)
-      }
+      b.onclick = () => applyPreset(p)
       return b
     }),
   )
